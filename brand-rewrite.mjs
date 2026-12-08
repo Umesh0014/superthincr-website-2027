@@ -79,6 +79,56 @@ const additionalTrustedLogos = `
 const hrWorkCyclesOriginalHero =
   '<img src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/69663b102b0145648f19c923_Image%20(1).avif" loading="eager" fetchpriority="high" alt="" sizes="(max-width: 767px) 100vw, (max-width: 991px) 727px, 940px" srcset="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/69663b102b0145648f19c923_Image%20(1)-p-500.avif 500w, https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/69663b102b0145648f19c923_Image%20(1)-p-800.avif 800w, https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/69663b102b0145648f19c923_Image%20(1).avif 1702w" class="cs-hero-image"/>';
 
+const hrWorkCyclesAboutPanelStyles = `
+<style data-superthincr-eightfold-panel>
+.cs_about-gallery figure:first-child > div {
+  position: relative;
+}
+.superthincr-eightfold-panel-message {
+  align-items: center;
+  background:
+    radial-gradient(circle at 50% 100%, rgba(71, 145, 255, 0.94), transparent 58%),
+    linear-gradient(120deg, #310098 0%, #2c12d1 54%, #2439f2 100%);
+  border-radius: 2.4rem;
+  box-sizing: border-box;
+  color: #fff;
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  left: 0;
+  padding: clamp(2rem, 4vw, 6rem);
+  position: absolute;
+  top: 0;
+  width: 100%;
+  z-index: 2;
+}
+.superthincr-eightfold-panel-message p {
+  -webkit-text-fill-color: #fff;
+  color: #fff !important;
+  font-size: clamp(2.4rem, 3vw, 4.2rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  margin: 0;
+  max-width: 17ch;
+  opacity: 1 !important;
+  text-align: center;
+}
+@media (max-width: 767px) {
+  .superthincr-eightfold-panel-message {
+    border-radius: 1.2rem;
+    padding: 1rem;
+  }
+  .superthincr-eightfold-panel-message p {
+    font-size: 1.6rem;
+    max-width: 16ch;
+  }
+}
+</style>`;
+
+const hrWorkCyclesAboutPanel =
+  '<div class="superthincr-eightfold-panel-message"><p>Eightfold found the right talent, but hiring required five other tools.</p></div>';
+
 function removeElementWithClass(html, tagName, className) {
   const escapedClass = className.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const openingTag = new RegExp(
@@ -231,6 +281,30 @@ function removeHrWorkCyclesSections(html) {
       /<div class="cs-hero-image superthincr-eightfold-message"[^>]*>[\s\S]*?<\/div>/,
       hrWorkCyclesOriginalHero,
     );
+
+  if (updated.includes('data-superthincr-eightfold-panel')) {
+    updated = updated.replace(
+      /<style data-superthincr-eightfold-panel>[\s\S]*?<\/style>/,
+      hrWorkCyclesAboutPanelStyles.trim(),
+    );
+  } else {
+    updated = updated.replace(
+      '</head>',
+      `${hrWorkCyclesAboutPanelStyles}</head>`,
+    );
+  }
+
+  if (updated.includes('<div class="superthincr-eightfold-panel-message"')) {
+    updated = updated.replace(
+      /<div class="superthincr-eightfold-panel-message"[^>]*>[\s\S]*?<\/div>/,
+      hrWorkCyclesAboutPanel,
+    );
+  } else {
+    updated = updated.replace(
+      /(<img\b(?=[^>]*6b11a857032b0de109315ffd_6b11a1ead20bc9d2ee98fb3c_Frame%25201991422618\.avif)[^>]*>)/,
+      `$1${hrWorkCyclesAboutPanel}`,
+    );
+  }
 
   return updated;
 }
