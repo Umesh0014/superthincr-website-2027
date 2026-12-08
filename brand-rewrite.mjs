@@ -149,7 +149,7 @@ const hrWorkCyclesAboutPanel =
   '<div class="superthincr-eightfold-panel-message"><p>Eightfold found the right talent, but hiring required five other tools.</p></div>';
 
 const hrWorkCyclesTeamImage =
-  '<img alt="Four people built it quietly. Demo in week 14." src="/assets/eightfold-team-demo.png" loading="lazy" class="superthincr-eightfold-team-image">';
+  '<img alt="Four people. Demo in 14 weeks." src="/assets/eightfold-team-demo-v2.png" loading="lazy" class="superthincr-eightfold-team-image">';
 
 function removeElementWithClass(html, tagName, className) {
   const escapedClass = className.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
