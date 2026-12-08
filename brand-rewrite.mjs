@@ -102,6 +102,28 @@ function removeLandingPageSections(html) {
   );
 }
 
+function disableLandingPageServiceLinks(html) {
+  const normalized = html.replaceAll(
+    'data-superthincr-static-service class="home-services-content-item-link is-static" style="cursor:default;pointer-events:none"',
+    'data-superthincr-static-service class="home-services-content-item-link is-static" style="cursor:default;pointer-events:none;color:#141515"',
+  );
+
+  return normalized.replace(
+    /<a\b[^>]*\bclass="([^"]*\bhome-services-content-item-link\b[^"]*)"[^>]*>([\s\S]*?)<\/a>/gi,
+    function(_match, classes, content) {
+      const staticClasses = classes
+        .split(/\s+/)
+        .filter((className) => className && className !== 'w-inline-block')
+        .join(' ');
+      const textOnlyContent = content.replace(
+        /<div\b[^>]*\bclass="[^"]*\bhome-services-content-item-icon\b[^"]*"[^>]*>[\s\S]*?<\/div>/i,
+        '',
+      );
+      return `<div data-superthincr-static-service class="${staticClasses} is-static" style="cursor:default;pointer-events:none;color:#141515">${textOnlyContent}</div>`;
+    },
+  );
+}
+
 export function applyBranding(html, { landingPage = false } = {}) {
   let branded = html
     .replaceAll('AROUNDA', 'SUPERTHINCR')
@@ -159,6 +181,7 @@ export function applyBranding(html, { landingPage = false } = {}) {
         /(<img\b(?=[^>]*\bsrc="\/assets\/eightfold\.svg")[^>]*>)/i,
         `$1${additionalTrustedLogos}`,
       );
+    branded = disableLandingPageServiceLinks(branded);
     return removeLandingPageSections(branded);
   }
 
