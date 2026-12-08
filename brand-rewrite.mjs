@@ -112,6 +112,60 @@ function removeElementContainingText(html, tagName, text) {
   throw new Error(`Could not find closing </${tagName}> containing "${text}"`);
 }
 
+function removeElementWithClassContainingText(html, tagName, className, text) {
+  const escapedClass = className.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const openingTag = new RegExp(
+    `<${tagName}\\b[^>]*\\bclass=(['"])[^>]*?\\b${escapedClass}\\b[^>]*?\\1[^>]*>`,
+    'gi',
+  );
+
+  let openingMatch;
+  while ((openingMatch = openingTag.exec(html))) {
+    const tag = new RegExp(`<\\/?${tagName}\\b[^>]*>`, 'gi');
+    tag.lastIndex = openingMatch.index;
+    let depth = 0;
+    let match;
+
+    while ((match = tag.exec(html))) {
+      if (match[0].startsWith('</')) depth -= 1;
+      else depth += 1;
+
+      if (depth === 0) {
+        const element = html.slice(openingMatch.index, tag.lastIndex);
+        if (element.includes(text)) {
+          return html.slice(0, openingMatch.index) + html.slice(tag.lastIndex);
+        }
+        openingTag.lastIndex = tag.lastIndex;
+        break;
+      }
+    }
+  }
+
+  return html;
+}
+
+function cleanFooter(html) {
+  let cleaned = removeElementWithClassContainingText(
+    html,
+    'div',
+    'footer_navbar-block',
+    '<div class="footer_content-label">Company</div>',
+  );
+
+  cleaned = removeElementWithClass(cleaned, 'div', 'footer_socials');
+  cleaned = removeElementWithClass(cleaned, 'div', 'footer_policy-terms');
+
+  for (const industry of ['fintech', 'healthcare', 'cybersecurity']) {
+    const footerIndustryLink = new RegExp(
+      `<a\\b(?=[^>]*\\bhref="/industries/${industry}")(?=[^>]*\\bclass="[^"]*\\bfooter_link\\b[^"]*")[^>]*>[\\s\\S]*?<\\/a>`,
+      'gi',
+    );
+    cleaned = cleaned.replace(footerIndustryLink, '');
+  }
+
+  return cleaned;
+}
+
 function removeLandingPageSections(html) {
   const targets = [
     ['section', 'home-results-section'],
@@ -190,6 +244,8 @@ export function applyBranding(html, { landingPage = false } = {}) {
   branded = branded.replace(/\b(alt|title|aria-label|aria-description)=(['"])(.*?)\2/gi, function(match, attribute, quote, value){
     return `${attribute}=${quote}${value.replace(/arounda/gi, 'superthincr')}${quote}`;
   });
+
+  branded = cleanFooter(branded);
 
   if (branded.includes('data-superthincr-brand')) {
     branded = branded.replace(
