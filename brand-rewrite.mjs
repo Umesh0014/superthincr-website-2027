@@ -54,7 +54,49 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 </script>`;
 
-export function applyBranding(html) {
+function removeElementWithClass(html, tagName, className) {
+  const escapedClass = className.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const openingTag = new RegExp(
+    `<${tagName}\\b[^>]*\\bclass=(['"])[^>]*?\\b${escapedClass}\\b[^>]*?\\1[^>]*>`,
+    'i',
+  );
+  const openingMatch = openingTag.exec(html);
+  if (!openingMatch) return html;
+
+  const tag = new RegExp(`<\\/?${tagName}\\b[^>]*>`, 'gi');
+  tag.lastIndex = openingMatch.index;
+  let depth = 0;
+  let match;
+
+  while ((match = tag.exec(html))) {
+    if (match[0].startsWith('</')) depth -= 1;
+    else depth += 1;
+
+    if (depth === 0) {
+      return html.slice(0, openingMatch.index) + html.slice(tag.lastIndex);
+    }
+  }
+
+  throw new Error(`Could not find closing </${tagName}> for .${className}`);
+}
+
+function removeLandingPageSections(html) {
+  const targets = [
+    ['section', 'home-results-section'],
+    ['div', 'home-about-bottom'],
+    ['section', 'home-awards-section'],
+    ['section', 'home-blog-section'],
+    ['div', 'home-ready-to-scale__logos'],
+    ['div', 'footer_awards'],
+  ];
+
+  return targets.reduce(
+    (result, [tagName, className]) => removeElementWithClass(result, tagName, className),
+    html,
+  );
+}
+
+export function applyBranding(html, { landingPage = false } = {}) {
   let branded = html
     .replaceAll('AROUNDA', 'SUPERTHINCR')
     .replaceAll('Arounda', 'Superthincr')
@@ -96,17 +138,17 @@ export function applyBranding(html) {
     branded = branded.replace('</body>', `${brandMarkup}</body>`);
   }
 
-  return branded;
+  return landingPage ? removeLandingPageSections(branded) : branded;
 }
 
-function rewriteDirectory(directory) {
+function rewriteDirectory(directory, rootDirectory = directory) {
   let changed = 0;
   let scanned = 0;
 
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
     const path = join(directory, entry.name);
     if (entry.isDirectory()) {
-      const result = rewriteDirectory(path);
+      const result = rewriteDirectory(path, rootDirectory);
       changed += result.changed;
       scanned += result.scanned;
       continue;
@@ -115,7 +157,9 @@ function rewriteDirectory(directory) {
 
     scanned += 1;
     const original = readFileSync(path, 'utf8');
-    const branded = applyBranding(original);
+    const branded = applyBranding(original, {
+      landingPage: path === join(rootDirectory, 'index.html'),
+    });
     if (branded !== original) {
       writeFileSync(path, branded);
       changed += 1;
