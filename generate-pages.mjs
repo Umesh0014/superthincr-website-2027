@@ -7,7 +7,7 @@ const out = join(root, 'dist');
 const template = readFileSync(join(root, 'page-template.html'), 'utf8');
 
 const routes = [
-  'works','pricing','about','blog','contact','referral','sitemap','privacy-policy','cookie-policy','editorial-policy','ai-instructions',
+  'works','services','industries','solutions','blog-categories','works-categories','blog-authors','pricing','about','blog','contact','referral','sitemap','privacy-policy','cookie-policy','editorial-policy','ai-instructions',
   'solutions/product-redesign','solutions/mvp','solutions/team-extension',
   ...['fintech','web3','hr-tech','cybersecurity','healthcare','saas','ai'].map(x=>`industries/${x}`),
   ...['branding','brand-identity','logo-design','pitch-deck','rebranding','graphic-design','ui-ux-design','ux-audit','ux-research-services','ui-concept','mobile-design','customer-experience-design','financial-services-design-agency','product-discovery','proof-of-concept','web-design','b2b-web-design-agency','enterprise-website-design-agency','website-redesign','landing-page-design','web-design-consulting-services','bank-web-design','custom-wordpress-theme-design','ecommerce-web-design-company','responsive-web-design','startup-web-design-agency','wordpress-web-design-agency','wow-web-design','web-development','mvp-development','mobile-development','webflow','corporate-website-development','design-engineering'].map(x=>`services/${x}`),
