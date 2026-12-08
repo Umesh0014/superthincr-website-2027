@@ -143,6 +143,10 @@ export function applyBranding(html, { landingPage = false } = {}) {
       'Partnering with enterprise platforms across global markets',
       'Trusted by leading brands.',
     );
+    branded = branded.replace(
+      /<img\b(?=[^>]*\bsrc="(?:https:\/\/cdn\.prod\.website-files\.com\/65647bbe0d57c8abad78e939\/6a155b3ed75d065fa8afe229_Greif\.avif|\/assets\/eightfold\.svg)")[^>]*>/i,
+      '<img loading="eager" src="/assets/eightfold.svg" alt="Eightfold logo" class="trusted_logo" style="width:clamp(150px,17%,190px);height:auto">',
+    );
     return removeLandingPageSections(branded);
   }
 
