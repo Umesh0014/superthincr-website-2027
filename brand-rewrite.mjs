@@ -76,6 +76,49 @@ const additionalTrustedLogos = `
 <img data-superthincr-trusted-logo loading="eager" src="/assets/amazon-white.svg" alt="Amazon logo" class="trusted_logo" style="height:28px;width:auto;max-width:190px;object-fit:contain">
 <img data-superthincr-trusted-logo loading="eager" src="/assets/discovery-white.svg" alt="Discovery logo" class="trusted_logo" style="height:28px;width:auto;max-width:190px;object-fit:contain">`;
 
+const hrWorkCyclesHeroMarkup = `
+<style data-superthincr-hr-hero>
+.superthincr-eightfold-message {
+  align-items: center;
+  aspect-ratio: 3 / 2;
+  background:
+    radial-gradient(circle at 50% 100%, rgba(71, 145, 255, 0.92), transparent 52%),
+    linear-gradient(120deg, #310098 0%, #2c12d1 52%, #2439f2 100%);
+  border-radius: 2.4rem;
+  box-sizing: border-box;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  min-height: 32rem;
+  padding: clamp(3rem, 7vw, 8rem);
+  width: 100%;
+}
+.superthincr-eightfold-message p {
+  font-size: clamp(2.8rem, 4.2vw, 5.6rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  margin: 0;
+  max-width: 22ch;
+  text-align: center;
+}
+@media (max-width: 767px) {
+  .superthincr-eightfold-message {
+    aspect-ratio: auto;
+    border-radius: 1.8rem;
+    min-height: 28rem;
+    padding: 3rem 2rem;
+  }
+  .superthincr-eightfold-message p {
+    font-size: clamp(2.4rem, 8vw, 3.6rem);
+    max-width: 17ch;
+  }
+}
+</style>`;
+
+const hrWorkCyclesHeroCard =
+  '<div class="cs-hero-image superthincr-eightfold-message"><p>Eightfold found the right talent, but hiring required five other tools.</p></div>';
+
 function removeElementWithClass(html, tagName, className) {
   const escapedClass = className.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const openingTag = new RegExp(
@@ -217,10 +260,36 @@ function removeHrWorkCyclesSections(html) {
     ['div', 'footer_company-location'],
   ];
 
-  return targets.reduce(
+  let updated = targets.reduce(
     (result, [tagName, className]) => removeElementWithClass(result, tagName, className),
     html,
   );
+
+  if (updated.includes('data-superthincr-hr-hero')) {
+    updated = updated.replace(
+      /<style data-superthincr-hr-hero>[\s\S]*?<\/style>/,
+      hrWorkCyclesHeroMarkup.trim(),
+    );
+  } else {
+    updated = updated.replace(
+      '</head>',
+      `${hrWorkCyclesHeroMarkup}</head>`,
+    );
+  }
+
+  if (updated.includes('<div class="cs-hero-image superthincr-eightfold-message"')) {
+    updated = updated.replace(
+      /<div class="cs-hero-image superthincr-eightfold-message"[^>]*>[\s\S]*?<\/div>/,
+      hrWorkCyclesHeroCard,
+    );
+  } else {
+    updated = updated.replace(
+      /<img\b(?=[^>]*\bclass="[^"]*\bcs-hero-image\b[^"]*")[^>]*>/i,
+      hrWorkCyclesHeroCard,
+    );
+  }
+
+  return updated;
 }
 
 function disableLandingPageServiceLinks(html) {
