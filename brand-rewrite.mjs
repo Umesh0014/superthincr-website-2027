@@ -30,6 +30,22 @@ const brandMarkup = `
 .navbar_logo-wrapper {
   min-width: 15rem;
 }
+.footer_email-wrapper {
+  align-items: center !important;
+  gap: 10px !important;
+  max-width: none !important;
+  width: max-content !important;
+}
+.footer_email {
+  flex: 0 0 auto !important;
+  max-width: none !important;
+  width: auto !important;
+}
+.copy-email_wrapper {
+  flex: 0 0 1rem !important;
+  margin-left: 0 !important;
+  transform: none !important;
+}
 @media (max-width: 767px) {
   .nabar_logo-white::after,
   .nabar_logo-black::after,
