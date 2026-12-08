@@ -17,7 +17,7 @@ const uniqueRoutes = [...new Set(routes)];
 const failures = [];
 let completed = 0;
 
-function rewrite(html) {
+function rewrite(html, route) {
   const localSafety = `
 <script data-replica-safety>
 document.addEventListener('submit',function(event){
@@ -28,6 +28,28 @@ document.addEventListener('submit',function(event){
 });
 </script>`;
 
+  const homepageShowreelSafety = route ? '' : `
+<style data-homepage-showreel-safety>
+.home-hero-title-decor-play {
+  cursor: default !important;
+}
+.home-hero-title-decor-play:hover .home-hero-title-decor-play_btn {
+  transform: none !important;
+}
+</style>
+<script data-homepage-showreel-safety>
+document.addEventListener('DOMContentLoaded',function(){
+  var showreel=document.querySelector('.home-hero-title-decor-play');
+  if(!showreel)return;
+  showreel.setAttribute('aria-disabled','true');
+  showreel.setAttribute('data-click-disabled','true');
+  showreel.addEventListener('click',function(event){
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  },true);
+});
+</script>`;
+
   return html
     .replaceAll('https://www.arounda.agency', '')
     .replaceAll('http://www.arounda.agency', '')
@@ -35,7 +57,7 @@ document.addEventListener('submit',function(event){
     .replaceAll('http://arounda.agency', '')
     .replace(/<script[^>]+src=["'][^"']*googletagmanager[^"']*["'][^>]*><\/script>/gi, '')
     .replace(/<iframe[^>]+googletagmanager[\s\S]*?<\/iframe>/gi, '')
-    .replace('</body>', `${localSafety}</body>`);
+    .replace('</body>', `${homepageShowreelSafety}${localSafety}</body>`);
 }
 
 async function mirrorRoute(route) {
@@ -54,7 +76,7 @@ async function mirrorRoute(route) {
 
   const directory = route ? join(output, route) : output;
   mkdirSync(directory, { recursive: true });
-  writeFileSync(join(directory, 'index.html'), rewrite(await response.text()));
+  writeFileSync(join(directory, 'index.html'), rewrite(await response.text(), route));
   completed += 1;
   if (completed % 25 === 0 || completed === uniqueRoutes.length) {
     console.log(`Mirrored ${completed}/${uniqueRoutes.length}`);
