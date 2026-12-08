@@ -58,7 +58,15 @@ export function applyBranding(html) {
   let branded = html
     .replaceAll('AROUNDA', 'SUPERTHINCR')
     .replaceAll('Arounda', 'Superthincr')
-    .replaceAll('info@arounda.agency', 'info@superthincr.agency');
+    .replaceAll('info@arounda.agency', 'info@superthincr.agency')
+    .replaceAll(
+      'Works closely with reputable brands, businesses and fortune 500 companies',
+      'Works closely with reputable brands, businesses and fortune companies',
+    )
+    .replace(
+      /<a\b(?=[^>]*\bhref="\/blog")(?=[^>]*\bclass="[^"]*\bnavbar_link-main\b[^"]*")[^>]*>[\s\S]*?<\/a>/gi,
+      '',
+    );
 
   let rawTextTag = '';
   branded = branded.replace(/<[^>]+>|[^<]+/g, function(token){
