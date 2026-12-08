@@ -86,19 +86,53 @@ function removeElementWithClass(html, tagName, className) {
   throw new Error(`Could not find closing </${tagName}> for .${className}`);
 }
 
+function removeElementContainingText(html, tagName, text) {
+  const textIndex = html.indexOf(text);
+  if (textIndex === -1) return html;
+
+  const openingIndex = html.lastIndexOf(`<${tagName}`, textIndex);
+  if (openingIndex === -1) {
+    throw new Error(`Could not find opening <${tagName}> containing "${text}"`);
+  }
+
+  const tag = new RegExp(`<\\/?${tagName}\\b[^>]*>`, 'gi');
+  tag.lastIndex = openingIndex;
+  let depth = 0;
+  let match;
+
+  while ((match = tag.exec(html))) {
+    if (match[0].startsWith('</')) depth -= 1;
+    else depth += 1;
+
+    if (depth === 0) {
+      return html.slice(0, openingIndex) + html.slice(tag.lastIndex);
+    }
+  }
+
+  throw new Error(`Could not find closing </${tagName}> containing "${text}"`);
+}
+
 function removeLandingPageSections(html) {
   const targets = [
     ['section', 'home-results-section'],
     ['div', 'home-about-bottom'],
+    ['div', 'home-about-ai'],
     ['section', 'home-awards-section'],
     ['section', 'home-blog-section'],
     ['div', 'home-ready-to-scale__logos'],
     ['div', 'footer_awards'],
+    ['div', 'footer_company-location'],
   ];
 
-  return targets.reduce(
+  const withoutClassTargets = targets.reduce(
     (result, [tagName, className]) => removeElementWithClass(result, tagName, className),
     html,
+  );
+
+  return removeElementContainingText(
+    withoutClassTargets,
+    'section',
+    'Join 250+ companies',
   );
 }
 
