@@ -125,7 +125,8 @@ const hrWorkCyclesAboutPanelStyles = `
   display: block !important;
   height: 100% !important;
   margin: 0 !important;
-  object-fit: contain !important;
+  object-fit: cover !important;
+  object-position: center !important;
   width: 100% !important;
 }
 @media (max-width: 767px) {
