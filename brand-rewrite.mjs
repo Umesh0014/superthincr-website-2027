@@ -54,6 +54,12 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 </script>`;
 
+const additionalTrustedLogos = `
+<img data-superthincr-trusted-logo loading="eager" src="/assets/unacademy-white.svg" alt="Unacademy logo" class="trusted_logo" style="width:clamp(140px,13%,180px);height:auto">
+<img data-superthincr-trusted-logo loading="eager" src="/assets/uber-white.svg" alt="Uber logo" class="trusted_logo" style="width:clamp(90px,9%,130px);height:auto">
+<img data-superthincr-trusted-logo loading="eager" src="/assets/amazon-white.svg" alt="Amazon logo" class="trusted_logo" style="width:clamp(110px,11%,150px);height:auto">
+<img data-superthincr-trusted-logo loading="eager" src="/assets/discovery-white.svg" alt="Discovery logo" class="trusted_logo" style="width:clamp(120px,12%,165px);height:auto">`;
+
 function removeElementWithClass(html, tagName, className) {
   const escapedClass = className.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const openingTag = new RegExp(
@@ -147,6 +153,12 @@ export function applyBranding(html, { landingPage = false } = {}) {
       /<img\b(?=[^>]*\bsrc="(?:https:\/\/cdn\.prod\.website-files\.com\/65647bbe0d57c8abad78e939\/6a155b3ed75d065fa8afe229_Greif\.avif|\/assets\/eightfold\.svg)")[^>]*>/i,
       '<img loading="eager" src="/assets/eightfold.svg" alt="Eightfold logo" class="trusted_logo" style="width:clamp(150px,17%,190px);height:auto">',
     );
+    branded = branded
+      .replace(/<img\b(?=[^>]*\bdata-superthincr-trusted-logo\b)[^>]*>\s*/gi, '')
+      .replace(
+        /(<img\b(?=[^>]*\bsrc="\/assets\/eightfold\.svg")[^>]*>)/i,
+        `$1${additionalTrustedLogos}`,
+      );
     return removeLandingPageSections(branded);
   }
 
