@@ -185,6 +185,12 @@ export function applyBranding(html, { landingPage = false } = {}) {
       /<img\b(?=[^>]*\balt="(?:interprefy logo|players health logo|automattic logo|wordpress logo|Chalhoub group logo)")[^>]*>\s*/gi,
       '',
     );
+    branded = branded
+      .replaceAll(
+        'https://cdn.prod.website-files.com/65647bbe0d57c8abad78e939/69204984a4de7da5c944faff_vlad.avif',
+        '/assets/profile-portrait.svg',
+      )
+      .replaceAll('alt="vlad&#x27;s photo"', 'alt="Team member portrait"');
     branded = disableLandingPageServiceLinks(branded);
     return removeLandingPageSections(branded);
   }
