@@ -138,7 +138,15 @@ export function applyBranding(html, { landingPage = false } = {}) {
     branded = branded.replace('</body>', `${brandMarkup}</body>`);
   }
 
-  return landingPage ? removeLandingPageSections(branded) : branded;
+  if (landingPage) {
+    branded = branded.replaceAll(
+      'Partnering with enterprise platforms across global markets',
+      'Trusted by leading brands.',
+    );
+    return removeLandingPageSections(branded);
+  }
+
+  return branded;
 }
 
 function rewriteDirectory(directory, rootDirectory = directory) {
