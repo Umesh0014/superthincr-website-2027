@@ -6,7 +6,7 @@ const root = dirname(fileURLToPath(import.meta.url));
 const out = join(root, 'dist');
 const template = readFileSync(join(root, 'page-template.html'), 'utf8');
 
-const routes = [
+const curatedRoutes = [
   'works','services','industries','solutions','blog-categories','works-categories','blog-authors','pricing','about','blog','contact','referral','sitemap','privacy-policy','cookie-policy','editorial-policy','ai-instructions',
   'solutions/product-redesign','solutions/mvp','solutions/team-extension',
   ...['fintech','web3','hr-tech','cybersecurity','healthcare','saas','ai'].map(x=>`industries/${x}`),
@@ -21,10 +21,23 @@ const routes = [
   ...['style-guide-vs-brand-guide','mental-health-app-design-principles-and-patterns','eu-ai-act-guide-for-design','brand-implementation','healthcare-branding','hipaa-compliant-website-design','healthcare-website-redesign','alignment-design-principle','global-branding','branding-process','brand-swot-analysis','website-convertion-rate','landing-page-examples','branding-examples','best-saas-websites','filter-ui-examples','explorer-brand-archetype','b2b-branding-in-saas','10-ux-design-quotes','how-to-design-a-saas-application','ux-statistics','dark-patterns','form-design','chatbot-ui','typography-in-app-design','product-onboarding'].map(x=>`blog/${x}`)
 ];
 
+const sourceRoutes = readFileSync(join(root, 'source-routes.txt'), 'utf8')
+  .split(/\r?\n/)
+  .map((route) => route.trim().replace(/^\/+|\/+$/g, ''))
+  .filter(Boolean);
+
+const routes = [...new Set([...sourceRoutes, ...curatedRoutes])].sort();
+
 for (const route of routes) {
   const directory = join(out, route);
   mkdirSync(directory, { recursive: true });
   writeFileSync(join(directory, 'index.html'), template);
 }
+
+writeFileSync(
+  join(out, 'routes.js'),
+  `window.AROUNDA_ROUTES=${JSON.stringify(routes.map((route) => `/${route}`))};\n`
+);
+writeFileSync(join(out, '404.html'), template);
 
 console.log(`Generated ${routes.length} inner pages.`);
