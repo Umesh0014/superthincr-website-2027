@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { applyBranding } from './brand-rewrite.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const output = join(root, 'dist');
@@ -50,14 +51,14 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 </script>`;
 
-  return html
+  return applyBranding(html
     .replaceAll('https://www.arounda.agency', '')
     .replaceAll('http://www.arounda.agency', '')
     .replaceAll('https://arounda.agency', '')
     .replaceAll('http://arounda.agency', '')
     .replace(/<script[^>]+src=["'][^"']*googletagmanager[^"']*["'][^>]*><\/script>/gi, '')
     .replace(/<iframe[^>]+googletagmanager[\s\S]*?<\/iframe>/gi, '')
-    .replace('</body>', `${homepageShowreelSafety}${localSafety}</body>`);
+    .replace('</body>', `${homepageShowreelSafety}${localSafety}</body>`));
 }
 
 async function mirrorRoute(route) {

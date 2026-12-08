@@ -1,0 +1,125 @@
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const brandMarkup = `
+<style data-superthincr-brand>
+.navbar_logo,
+.footer_logo {
+  display: none !important;
+}
+.nabar_logo-white::after,
+.nabar_logo-black::after,
+.footer_top-brand-logo::after {
+  content: "superthincr";
+  display: block;
+  font-family: inherit;
+  font-size: 2.8rem;
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.nabar_logo-white::after,
+.footer_top-brand-logo::after {
+  color: #fff;
+}
+.nabar_logo-black::after {
+  color: #0a0a0a;
+}
+.navbar_logo-wrapper {
+  min-width: 15rem;
+}
+@media (max-width: 767px) {
+  .nabar_logo-white::after,
+  .nabar_logo-black::after,
+  .footer_top-brand-logo::after {
+    font-size: 2.2rem;
+  }
+  .navbar_logo-wrapper {
+    min-width: 11.5rem;
+  }
+}
+</style>
+<script data-superthincr-brand>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('.footer_email').forEach(function(link){
+    link.href='mailto:info@superthincr.agency';
+    var label=link.querySelector('div');
+    if(label)label.textContent='info@superthincr.agency';
+  });
+  document.querySelectorAll('[fs-copyclip-text]').forEach(function(button){
+    button.setAttribute('fs-copyclip-text','info@superthincr.agency');
+  });
+});
+</script>`;
+
+export function applyBranding(html) {
+  let branded = html
+    .replaceAll('AROUNDA', 'SUPERTHINCR')
+    .replaceAll('Arounda', 'Superthincr')
+    .replaceAll('info@arounda.agency', 'info@superthincr.agency');
+
+  let rawTextTag = '';
+  branded = branded.replace(/<[^>]+>|[^<]+/g, function(token){
+    if (token.startsWith('<')) {
+      const tag = token.match(/^<\/?\s*([a-z0-9-]+)/i);
+      const name = tag ? tag[1].toLowerCase() : '';
+      if (token.startsWith('</') && name === rawTextTag) rawTextTag = '';
+      else if (!token.startsWith('</') && (name === 'script' || name === 'style')) rawTextTag = name;
+      return token;
+    }
+    if (rawTextTag) return token;
+    return token
+      .replaceAll('arounda.agency', 'superthincr.agency')
+      .replace(/\barounda\b/g, 'superthincr');
+  });
+
+  branded = branded.replace(/\b(alt|title|aria-label|aria-description)=(['"])(.*?)\2/gi, function(match, attribute, quote, value){
+    return `${attribute}=${quote}${value.replace(/arounda/gi, 'superthincr')}${quote}`;
+  });
+
+  if (branded.includes('data-superthincr-brand')) {
+    branded = branded.replace(
+      /<style data-superthincr-brand>[\s\S]*?<\/style>\s*<script data-superthincr-brand>[\s\S]*?<\/script>/,
+      brandMarkup.trim(),
+    );
+  } else {
+    branded = branded.replace('</body>', `${brandMarkup}</body>`);
+  }
+
+  return branded;
+}
+
+function rewriteDirectory(directory) {
+  let changed = 0;
+  let scanned = 0;
+
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) {
+      const result = rewriteDirectory(path);
+      changed += result.changed;
+      scanned += result.scanned;
+      continue;
+    }
+    if (!entry.isFile() || !entry.name.endsWith('.html')) continue;
+
+    scanned += 1;
+    const original = readFileSync(path, 'utf8');
+    const branded = applyBranding(original);
+    if (branded !== original) {
+      writeFileSync(path, branded);
+      changed += 1;
+    }
+  }
+
+  return { changed, scanned };
+}
+
+const currentFile = fileURLToPath(import.meta.url);
+if (resolve(process.argv[1] || '') === currentFile) {
+  const target = resolve(process.argv[2] || join(dirname(currentFile), 'dist'));
+  const result = rewriteDirectory(target);
+  console.log(`Applied Superthincr branding to ${result.changed}/${result.scanned} HTML files.`);
+}

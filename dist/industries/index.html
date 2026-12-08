@@ -2,6 +2,56 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="refresh" content="0;url=/industries/saas/">
-<title>Opening Arounda</title></head>
+<title>Opening Superthincr</title></head>
 <body><p>Opening <a href="/industries/saas/">/industries/saas/</a>…</p>
-<script>location.replace("/industries/saas/");</script></body></html>
+<script>location.replace("/industries/saas/");</script>
+<style data-superthincr-brand>
+.navbar_logo,
+.footer_logo {
+  display: none !important;
+}
+.nabar_logo-white::after,
+.nabar_logo-black::after,
+.footer_top-brand-logo::after {
+  content: "superthincr";
+  display: block;
+  font-family: inherit;
+  font-size: 2.8rem;
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.nabar_logo-white::after,
+.footer_top-brand-logo::after {
+  color: #fff;
+}
+.nabar_logo-black::after {
+  color: #0a0a0a;
+}
+.navbar_logo-wrapper {
+  min-width: 15rem;
+}
+@media (max-width: 767px) {
+  .nabar_logo-white::after,
+  .nabar_logo-black::after,
+  .footer_top-brand-logo::after {
+    font-size: 2.2rem;
+  }
+  .navbar_logo-wrapper {
+    min-width: 11.5rem;
+  }
+}
+</style>
+<script data-superthincr-brand>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('.footer_email').forEach(function(link){
+    link.href='mailto:info@superthincr.agency';
+    var label=link.querySelector('div');
+    if(label)label.textContent='info@superthincr.agency';
+  });
+  document.querySelectorAll('[fs-copyclip-text]').forEach(function(button){
+    button.setAttribute('fs-copyclip-text','info@superthincr.agency');
+  });
+});
+</script></body></html>
