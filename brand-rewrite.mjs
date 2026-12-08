@@ -413,6 +413,10 @@ export function applyBranding(
   }
 
   if (hrWorkCyclesPage) {
+    branded = branded.replace(
+      /(<div\b[^>]*\bclass="[^"]*\bbreadcrumbs_link\b[^"]*\bis-current\b[^"]*"[^>]*>)HRWorkCycles(<\/div>)/i,
+      '$1TALENT TRACKING SYSTEM$2',
+    );
     branded = removeHrWorkCyclesSections(branded);
   }
 
