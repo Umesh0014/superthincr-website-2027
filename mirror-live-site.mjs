@@ -76,6 +76,27 @@ const workers = Array.from({ length: 8 }, async () => {
 
 await Promise.all(workers);
 
+const legacyRedirects = {
+  services: '/services/ui-ux-design/',
+  industries: '/industries/saas/',
+  solutions: '/solutions/mvp/',
+  'blog-categories': '/blog/',
+  'works-categories': '/works/',
+  'blog-authors': '/blog/',
+};
+
+for (const [route, destination] of Object.entries(legacyRedirects)) {
+  const directory = join(output, route);
+  mkdirSync(directory, { recursive: true });
+  writeFileSync(join(directory, 'index.html'), `<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="refresh" content="0;url=${destination}">
+<title>Opening Arounda</title></head>
+<body><p>Opening <a href="${destination}">${destination}</a>…</p>
+<script>location.replace(${JSON.stringify(destination)});</script></body></html>`);
+}
+
 writeFileSync(join(root, 'mirror-report.json'), JSON.stringify({
   expected: uniqueRoutes.length,
   completed,
