@@ -206,6 +206,23 @@ function removeLandingPageSections(html) {
   );
 }
 
+function removeHrWorkCyclesSections(html) {
+  const targets = [
+    ['section', 'cs-process-section'],
+    ['section', 'cs-flow-section'],
+    ['section', 'cs-wireframing-section'],
+    ['section', 'cs-graphic-design-section'],
+    ['section', 'cs-design-system-section'],
+    ['div', 'footer_awards'],
+    ['div', 'footer_company-location'],
+  ];
+
+  return targets.reduce(
+    (result, [tagName, className]) => removeElementWithClass(result, tagName, className),
+    html,
+  );
+}
+
 function disableLandingPageServiceLinks(html) {
   const normalized = html.replaceAll(
     'data-superthincr-static-service class="home-services-content-item-link is-static" style="cursor:default;pointer-events:none"',
@@ -228,7 +245,10 @@ function disableLandingPageServiceLinks(html) {
   );
 }
 
-export function applyBranding(html, { landingPage = false } = {}) {
+export function applyBranding(
+  html,
+  { landingPage = false, hrWorkCyclesPage = false } = {},
+) {
   let branded = html
     .replaceAll('AROUNDA', 'SUPERTHINCR')
     .replaceAll('Arounda', 'Superthincr')
@@ -270,6 +290,10 @@ export function applyBranding(html, { landingPage = false } = {}) {
     );
   } else {
     branded = branded.replace('</body>', `${brandMarkup}</body>`);
+  }
+
+  if (hrWorkCyclesPage) {
+    branded = removeHrWorkCyclesSections(branded);
   }
 
   if (landingPage) {
@@ -327,6 +351,8 @@ function rewriteDirectory(directory, rootDirectory = directory) {
     const original = readFileSync(path, 'utf8');
     const branded = applyBranding(original, {
       landingPage: path === join(rootDirectory, 'index.html'),
+      hrWorkCyclesPage:
+        path === join(rootDirectory, 'works', 'hrworkcycles', 'index.html'),
     });
     if (branded !== original) {
       writeFileSync(path, branded);
