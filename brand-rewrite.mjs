@@ -106,7 +106,7 @@ const hrWorkCyclesAboutPanelStyles = `
   -webkit-text-fill-color: #fff;
   color: #fff !important;
   font-size: clamp(2.4rem, 3vw, 4.2rem);
-  font-weight: 600;
+  font-weight: 600 !important;
   letter-spacing: -0.04em;
   line-height: 1.08;
   margin: 0;
