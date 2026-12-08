@@ -114,6 +114,20 @@ const hrWorkCyclesAboutPanelStyles = `
   opacity: 1 !important;
   text-align: center;
 }
+.cs_about-gallery figure:nth-child(2) > div {
+  aspect-ratio: 3 / 2;
+  background: #f4f2ef;
+  border-radius: 2.4rem;
+  overflow: hidden;
+}
+.superthincr-eightfold-team-image {
+  border-radius: inherit;
+  display: block !important;
+  height: 100% !important;
+  margin: 0 !important;
+  object-fit: contain !important;
+  width: 100% !important;
+}
 @media (max-width: 767px) {
   .superthincr-eightfold-panel-message {
     border-radius: 1.2rem;
@@ -123,11 +137,17 @@ const hrWorkCyclesAboutPanelStyles = `
     font-size: 1.6rem;
     max-width: 16ch;
   }
+  .cs_about-gallery figure:nth-child(2) > div {
+    border-radius: 1.2rem;
+  }
 }
 </style>`;
 
 const hrWorkCyclesAboutPanel =
   '<div class="superthincr-eightfold-panel-message"><p>Eightfold found the right talent, but hiring required five other tools.</p></div>';
+
+const hrWorkCyclesTeamImage =
+  '<img alt="Four people built it quietly. Demo in week 14." src="/assets/eightfold-team-demo.png" loading="lazy" class="superthincr-eightfold-team-image">';
 
 function removeElementWithClass(html, tagName, className) {
   const escapedClass = className.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -303,6 +323,18 @@ function removeHrWorkCyclesSections(html) {
     updated = updated.replace(
       /(<img\b(?=[^>]*6b11a857032b0de109315ffd_6b11a1ead20bc9d2ee98fb3c_Frame%25201991422618\.avif)[^>]*>)/,
       `$1${hrWorkCyclesAboutPanel}`,
+    );
+  }
+
+  if (updated.includes('class="superthincr-eightfold-team-image"')) {
+    updated = updated.replace(
+      /<img\b(?=[^>]*\bclass="[^"]*\bsuperthincr-eightfold-team-image\b[^"]*")[^>]*>/,
+      hrWorkCyclesTeamImage,
+    );
+  } else {
+    updated = updated.replace(
+      /<img\b(?=[^>]*6b11a857032b0de109315ffa_6b11a1f11d83d2e927fd4100_Frame%25201991422619\.avif)[^>]*>/,
+      hrWorkCyclesTeamImage,
     );
   }
 
