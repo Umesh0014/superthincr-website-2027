@@ -105,12 +105,13 @@ const hrWorkCyclesAboutPanelStyles = `
 .superthincr-eightfold-panel-message p {
   -webkit-text-fill-color: #fff;
   color: #fff !important;
-  font-size: clamp(2.4rem, 3vw, 4.2rem);
+  font-family: Gordita, Arial, sans-serif !important;
+  font-size: clamp(2.6rem, 2.5vw, 3.4rem);
   font-weight: 600 !important;
-  letter-spacing: -0.04em;
-  line-height: 1.08;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
   margin: 0;
-  max-width: 17ch;
+  max-width: 20ch;
   opacity: 1 !important;
   text-align: center;
 }
@@ -135,8 +136,8 @@ const hrWorkCyclesAboutPanelStyles = `
     padding: 1rem;
   }
   .superthincr-eightfold-panel-message p {
-    font-size: 1.6rem;
-    max-width: 16ch;
+    font-size: 1.8rem;
+    max-width: 18ch;
   }
   .cs_about-gallery figure:nth-child(2) > div {
     border-radius: 1.2rem;
