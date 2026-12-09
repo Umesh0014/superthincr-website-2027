@@ -599,6 +599,27 @@ export function applyBranding(
         'Designed a unified Talent Tracking System that brings position creation, approvals and offer management into one platform. Configurable templates, automated compensation calculations and standardized workflows simplify enterprise hiring while ensuring flexibility and scalability.',
       );
     branded = branded
+      .replace(
+        '<h2><strong><em>Results</em></strong></h2>',
+        '<h2><strong><em>Results &amp; impact</em></strong></h2>',
+      )
+      .replace(
+        '<h3 class="cs-results_card-heading">+28%</h3><h4 class="cs-results_card-subheading">Conversion </h4><p class="cs-results_card-text">Product visual storytelling and clear entry points helped decision-makers move faster from evaluation to adoption.</p>',
+        '<h3 class="cs-results_card-heading">35%</h3><h4 class="cs-results_card-subheading">FASTER HIRING TARGET</h4><p class="cs-results_card-text">Designed to reduce hiring time through automated workflows, streamlined approvals and offer generation.</p>',
+      )
+      .replace(
+        '<h3 class="cs-results_card-heading">91%</h3><h4 class="cs-results_card-subheading">User satisfaction score </h4><p class="cs-results_card-text">HR managers and employees rated the platform high for clarity, ease of use, and confidence in actions.</p>',
+        '<h3 class="cs-results_card-heading">5 → 1</h3><h4 class="cs-results_card-subheading">UNIFIED HIRING EXPERIENCE</h4><p class="cs-results_card-text">Consolidated fragmented recruitment workflows into one connected enterprise platform.</p>',
+      )
+      .replace(
+        '<h3 class="cs-results_card-heading">+35%</h3><h4 class="cs-results_card-subheading">Brand recognition </h4><p class="cs-results_card-text">Consistent branding and shared visual logic improved recognition of HRWorkCycles as one ecosystem.</p>',
+        '<h3 class="cs-results_card-heading">2+</h3><h4 class="cs-results_card-subheading">BETA CUSTOMER ADOPTION</h4><p class="cs-results_card-text">Initially rolled out to two enterprise customers under NDA, alongside Eightfold’s internal recruitment team.</p>',
+      )
+      .replace(
+        '<h3 class="cs-results_card-heading">Awards</h3><h4 class="cs-results_card-subheading">Winning UI &amp; UX Design</h4><p class="cs-results_card-text">Our design project received two Behance awards in UI Design and Experience Design (XD). </p>',
+        '<h3 class="cs-results_card-heading">4</h3><h4 class="cs-results_card-subheading">EXISTING CUSTOMER REQUESTS</h4><p class="cs-results_card-text">Four existing customers expressed interest in the ATS, demonstrating early demand and upselling potential.</p>',
+      );
+    branded = branded
       .replaceAll(
         'https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b11a858032b0de10931605b_6b11a20fb9f865b1c4b3b9eb_3%2520(1).avif',
         '/assets/eightfold-built-to-scale-v3.png',
