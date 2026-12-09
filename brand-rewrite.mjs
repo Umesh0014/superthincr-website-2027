@@ -60,12 +60,12 @@ const brandMarkup = `
 <script data-superthincr-brand>
 document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('.footer_email').forEach(function(link){
-    link.href='mailto:info@superthincr.agency';
+    link.href='mailto:hello@superthincr.com';
     var label=link.querySelector('div');
-    if(label)label.textContent='info@superthincr.agency';
+    if(label)label.textContent='hello@superthincr.com';
   });
   document.querySelectorAll('[fs-copyclip-text]').forEach(function(button){
-    button.setAttribute('fs-copyclip-text','info@superthincr.agency');
+    button.setAttribute('fs-copyclip-text','hello@superthincr.com');
   });
 });
 </script>`;
@@ -418,7 +418,8 @@ export function applyBranding(
   let branded = html
     .replaceAll('AROUNDA', 'SUPERTHINCR')
     .replaceAll('Arounda', 'Superthincr')
-    .replaceAll('info@arounda.agency', 'info@superthincr.agency')
+    .replaceAll('info@arounda.agency', 'hello@superthincr.com')
+    .replaceAll('info@superthincr.agency', 'hello@superthincr.com')
     .replaceAll(
       'Works closely with reputable brands, businesses and fortune 500 companies',
       'Works closely with reputable brands, businesses and fortune companies',
