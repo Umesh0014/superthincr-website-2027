@@ -517,8 +517,8 @@ export function applyBranding(
       '<h1><strong>Eightfold Applicant Tracking System (ATS)</strong></h1>',
     );
     branded = branded.replace(
-      /(<div\b[^>]*\bclass="[^"]*\bbreadcrumbs_link\b[^"]*\bis-current\b[^"]*"[^>]*>)HRWorkCycles(<\/div>)/i,
-      '$1TALENT TRACKING SYSTEM$2',
+      /(<div\b[^>]*\bclass="[^"]*\bbreadcrumbs_link\b[^"]*\bis-current\b[^"]*"[^>]*>)(?:HRWorkCycles|TALENT TRACKING SYSTEM|APPLICATION TRACKING SYSTEM)(<\/div>)/i,
+      '$1APPLICATION TRACKING SYSTEM$2',
     );
     branded = branded
       .replaceAll(
