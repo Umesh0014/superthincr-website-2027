@@ -553,11 +553,15 @@ export function applyBranding(
     );
     branded = branded.replaceAll(
       'https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b11a857032b0de109316000_6b11a1f91d83d2e927fd43ea_3%2520(1).avif',
-      '/assets/eightfold-about-entry-plan-v5.png',
+      '/assets/eightfold-about-entry-plan-features-v6.png',
     );
     branded = branded.replaceAll(
       '/assets/eightfold-about-built-to-scale-v4.png',
+      '/assets/eightfold-about-entry-plan-features-v6.png',
+    );
+    branded = branded.replaceAll(
       '/assets/eightfold-about-entry-plan-v5.png',
+      '/assets/eightfold-about-entry-plan-features-v6.png',
     );
     branded = branded
       .replaceAll(
