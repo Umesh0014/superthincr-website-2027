@@ -300,6 +300,7 @@ function removeLandingPageSections(html) {
 
 function removeHrWorkCyclesSections(html) {
   const targets = [
+    ['div', 'summarise-ai-buttons-wrapper'],
     ['section', 'cs-process-section'],
     ['section', 'cs-flow-section'],
     ['section', 'cs-wireframing-section'],
