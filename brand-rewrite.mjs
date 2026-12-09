@@ -626,15 +626,19 @@ export function applyBranding(
     branded = branded
       .replaceAll(
         'https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b11a858032b0de10931605b_6b11a20fb9f865b1c4b3b9eb_3%2520(1).avif',
-        '/assets/eightfold-built-to-scale-v3.png',
+        '/assets/eightfold-ui-positions.png',
       )
       .replaceAll(
         '/assets/eightfold-accessible-growth.png',
-        '/assets/eightfold-built-to-scale-v3.png',
+        '/assets/eightfold-ui-positions.png',
       )
       .replaceAll(
         '/assets/eightfold-accessible-growth-v2.png',
+        '/assets/eightfold-ui-positions.png',
+      )
+      .replaceAll(
         '/assets/eightfold-built-to-scale-v3.png',
+        '/assets/eightfold-ui-positions.png',
       );
     branded = removeHrWorkCyclesSections(branded);
   }
