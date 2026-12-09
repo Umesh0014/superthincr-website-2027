@@ -527,6 +527,23 @@ export function applyBranding(
       '$1APPLICATION TRACKING SYSTEM$2',
     );
     branded = branded
+      .replace(
+        '<div class="cs_subhero-label-new">client</div><div class="cs_card-vert-line"></div><div class="cs_subhero-card-value-new">HRWC</div>',
+        '<div class="cs_subhero-label-new">INDUSTRY</div><div class="cs_card-vert-line"></div><div class="cs_subhero-card-value-new">HR TECH ATS</div>',
+      )
+      .replace(
+        '<div class="cs_subhero-label-new">industry</div><div class="cs_card-vert-line"></div><a aria-label="case URL" href="/industries/hr-tech" class="cs_subhero-card-value-new">HR Tech</a>',
+        '<div class="cs_subhero-label-new">ROLE</div><div class="cs_card-vert-line"></div><div class="cs_subhero-card-value-new">PRINCIPAL PRODUCT DESIGNER</div>',
+      )
+      .replace(
+        '<div class="cs_subhero-label-new">headquarter</div><div class="cs_card-vert-line"></div><div class="cs_subhero-card-value-new">USA</div>',
+        '<div class="cs_subhero-label-new">TIME</div><div class="cs_card-vert-line"></div><div class="cs_subhero-card-value-new">48 WEEKS</div>',
+      )
+      .replace(
+        '<div class="cs_subhero-label-new">Services</div><div class="cs_card-vert-line"></div><div class="cs_subhero-card-value-new">UI/UX, Branding</div>',
+        '<div class="cs_subhero-label-new">STATUS</div><div class="cs_card-vert-line"></div><div class="cs_subhero-card-value-new">SHIPPED</div>',
+      );
+    branded = branded
       .replaceAll(
         'https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b11a858032b0de10931605b_6b11a20fb9f865b1c4b3b9eb_3%2520(1).avif',
         '/assets/eightfold-accessible-growth-v2.png',
