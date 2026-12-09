@@ -545,7 +545,11 @@ export function applyBranding(
       );
     branded = branded.replace(
       '<p><em>HRWorkCycles</em> is a digital HR platform that manages the full employee lifecycle. The team partnered with Superthincr to design a <em>unified product experience and brand system</em> that replaces fragmented HR tools with a clear, people-first platform.</p>',
+      '<p><em>Eightfold’s Talent Tracking System (T3S)</em> is an end-to-end recruitment platform designed for global enterprises. It brings position creation, approval workflows, compensation calculations and offer management into a single system, replacing fragmented tools with a <em>seamless, configurable hiring experience</em>.</p>',
+    );
+    branded = branded.replace(
       '<p>Eightfold’s Talent Tracking System (T3S) is an end-to-end recruitment platform designed for global enterprises. It brings position creation, approval workflows, compensation calculations and offer management into a single system, replacing fragmented tools with a seamless, configurable hiring experience.</p>',
+      '<p><em>Eightfold’s Talent Tracking System (T3S)</em> is an end-to-end recruitment platform designed for global enterprises. It brings position creation, approval workflows, compensation calculations and offer management into a single system, replacing fragmented tools with a <em>seamless, configurable hiring experience</em>.</p>',
     );
     branded = branded
       .replaceAll(
