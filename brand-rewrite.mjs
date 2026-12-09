@@ -505,12 +505,18 @@ export function applyBranding(
 
   if (hrWorkCyclesPage) {
     branded = branded.replace(
-      /<div class="cs_hero-bottom-left"><div class="cs-hero-sub-title_rich-text w-richtext"><h2>.*?<\/h2><\/div><\/div>/i,
-      '',
+      '<h2><em>People-first</em> HR experience</h2>',
+      '<h2><em>Seamless</em> hiring experience</h2>',
     );
+    if (!branded.includes('<div class="cs_hero-bottom-left">')) {
+      branded = branded.replace(
+        '<div class="cs_hero-bottom">',
+        '<div class="cs_hero-bottom"><div class="cs_hero-bottom-left"><div class="cs-hero-sub-title_rich-text w-richtext"><h2><em>Seamless</em> hiring experience</h2></div></div>',
+      );
+    }
     branded = branded.replace(
       /<img\b(?=[^>]*\bclass="[^"]*\bcs-hero-image\b[^"]*")[^>]*>/i,
-      '<img src="/assets/eightfold-hero-logo.png" loading="eager" fetchpriority="high" alt="Eightfold applicant tracking system interface on a laptop" class="cs-hero-image" style="width:100%;max-width:none">',
+      '<img src="/assets/eightfold-hero-logo.png" loading="eager" fetchpriority="high" alt="Eightfold applicant tracking system interface on a laptop" class="cs-hero-image">',
     );
     branded = branded.replace(
       /<h1><strong><em>HRWorkCycles:\s*<\/em>UI\/UX Design and Branding for\s*<em>HR Platform<\/em><\/strong><\/h1>/i,
