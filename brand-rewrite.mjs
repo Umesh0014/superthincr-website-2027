@@ -543,6 +543,10 @@ export function applyBranding(
         '<div class="cs_subhero-label-new">Services</div><div class="cs_card-vert-line"></div><div class="cs_subhero-card-value-new">UI/UX, Branding</div>',
         '<div class="cs_subhero-label-new">STATUS</div><div class="cs_card-vert-line"></div><div class="cs_subhero-card-value-new">SHIPPED</div>',
       );
+    branded = branded.replace(
+      '<p><em>HRWorkCycles</em> is a digital HR platform that manages the full employee lifecycle. The team partnered with Superthincr to design a <em>unified product experience and brand system</em> that replaces fragmented HR tools with a clear, people-first platform.</p>',
+      '<p>Eightfold’s Talent Tracking System (T3S) is an end-to-end recruitment platform designed for global enterprises. It brings position creation, approval workflows, compensation calculations and offer management into a single system, replacing fragmented tools with a seamless, configurable hiring experience.</p>',
+    );
     branded = branded
       .replaceAll(
         'https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b11a858032b0de10931605b_6b11a20fb9f865b1c4b3b9eb_3%2520(1).avif',
