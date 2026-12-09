@@ -555,32 +555,49 @@ export function applyBranding(
     );
     branded = branded.replaceAll(
       'https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b11a857032b0de109316000_6b11a1f91d83d2e927fd43ea_3%2520(1).avif',
-      '/assets/eightfold-about-core-plans-v10.png',
+      '/assets/eightfold-about-centered-plans-v11.png',
     );
     branded = branded.replaceAll(
       '/assets/eightfold-about-built-to-scale-v4.png',
-      '/assets/eightfold-about-core-plans-v10.png',
+      '/assets/eightfold-about-centered-plans-v11.png',
     );
     branded = branded.replaceAll(
       '/assets/eightfold-about-entry-plan-v5.png',
-      '/assets/eightfold-about-core-plans-v10.png',
+      '/assets/eightfold-about-centered-plans-v11.png',
     );
     branded = branded.replaceAll(
       '/assets/eightfold-about-entry-plan-features-v6.png',
-      '/assets/eightfold-about-core-plans-v10.png',
+      '/assets/eightfold-about-centered-plans-v11.png',
     );
     branded = branded.replaceAll(
       '/assets/eightfold-about-entry-plan-ats-v7.png',
-      '/assets/eightfold-about-core-plans-v10.png',
+      '/assets/eightfold-about-centered-plans-v11.png',
     );
     branded = branded.replaceAll(
       '/assets/eightfold-about-entry-plan-refined-v8.png',
-      '/assets/eightfold-about-core-plans-v10.png',
+      '/assets/eightfold-about-centered-plans-v11.png',
     );
     branded = branded.replaceAll(
       '/assets/eightfold-about-ats-features-v9.png',
-      '/assets/eightfold-about-core-plans-v10.png',
+      '/assets/eightfold-about-centered-plans-v11.png',
     );
+    branded = branded.replaceAll(
+      '/assets/eightfold-about-core-plans-v10.png',
+      '/assets/eightfold-about-centered-plans-v11.png',
+    );
+    branded = branded
+      .replace(
+        'HRWorkCycles maintained three HR products, each with its own website and inconsistent visual designs that damaged brand awareness. The task was to merge branding and UI/UX design into a single unified system, yet retain each product\'s unique role and value.',
+        'Eightfold’s AI could find the right talent, but hiring relied on five disconnected tools. Fragmented data, email-based approvals, manual offer creation and inconsistent global workflows made recruitment complex, inefficient and difficult to scale.',
+      )
+      .replace(
+        'HRWorkCycles maintained three HR products, each with its own website and inconsistent visual designs that damaged brand awareness. The task was to merge branding and UI/UX design into a single unified system, yet retain each product&#x27;s unique role and value.',
+        'Eightfold’s AI could find the right talent, but hiring relied on five disconnected tools. Fragmented data, email-based approvals, manual offer creation and inconsistent global workflows made recruitment complex, inefficient and difficult to scale.',
+      )
+      .replace(
+        'We created a unified brand system with shared colors, typography, and logo logic across all products. Flexible layouts and distinct pattern shapes allowed each product to express its role, but stay visually connected within one ecosystem.',
+        'Designed a unified Talent Tracking System that brings position creation, approvals and offer management into one platform. Configurable templates, automated compensation calculations and standardized workflows simplify enterprise hiring while ensuring flexibility and scalability.',
+      );
     branded = branded
       .replaceAll(
         'https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b11a858032b0de10931605b_6b11a20fb9f865b1c4b3b9eb_3%2520(1).avif',
