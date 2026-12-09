@@ -414,6 +414,10 @@ export function applyBranding(
 
   if (hrWorkCyclesPage) {
     branded = branded.replace(
+      /<img\b(?=[^>]*\bclass="[^"]*\bcs-hero-image\b[^"]*")[^>]*>/i,
+      '<img src="/assets/eightfold-hero-no-badges.png" loading="eager" fetchpriority="high" alt="Eightfold applicant tracking system interface on a laptop" class="cs-hero-image">',
+    );
+    branded = branded.replace(
       /<h1><strong><em>HRWorkCycles:\s*<\/em>UI\/UX Design and Branding for\s*<em>HR Platform<\/em><\/strong><\/h1>/i,
       '<h1><strong>Eightfold Applicant Tracking System (ATS)</strong></h1>',
     );
