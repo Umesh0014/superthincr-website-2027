@@ -260,6 +260,8 @@ function cleanFooter(html) {
 function removeLandingPageSections(html) {
   const targets = [
     ['section', 'home-results-section'],
+    ['section', 'home-about-section'],
+    ['section', 'home-experience-section'],
     ['div', 'home-about-bottom'],
     ['div', 'home-about-ai'],
     ['section', 'home-awards-section'],
