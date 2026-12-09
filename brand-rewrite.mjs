@@ -414,6 +414,10 @@ export function applyBranding(
 
   if (hrWorkCyclesPage) {
     branded = branded.replace(
+      /<h1><strong><em>HRWorkCycles:\s*<\/em>UI\/UX Design and Branding for\s*<em>HR Platform<\/em><\/strong><\/h1>/i,
+      '<h1><strong>Eightfold Applicant Tracking System (ATS)</strong></h1>',
+    );
+    branded = branded.replace(
       /(<div\b[^>]*\bclass="[^"]*\bbreadcrumbs_link\b[^"]*\bis-current\b[^"]*"[^>]*>)HRWorkCycles(<\/div>)/i,
       '$1TALENT TRACKING SYSTEM$2',
     );
