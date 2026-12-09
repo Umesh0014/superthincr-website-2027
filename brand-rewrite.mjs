@@ -411,6 +411,18 @@ function removeNavbarDropdownByLabel(html, label) {
   return updated;
 }
 
+function removeNavbarIndustryLinks(html) {
+  let updated = html;
+  for (const industry of ['fintech', 'healthcare', 'cybersecurity']) {
+    const link = new RegExp(
+      `<a\\b(?=[^>]*\\bhref="/industries/${industry}")(?=[^>]*\\bclass="[^"]*\\bnavbar_dropmenu-link\\b[^"]*")[^>]*>[\\s\\S]*?<\\/a>`,
+      'gi',
+    );
+    updated = updated.replace(link, '');
+  }
+  return updated;
+}
+
 export function applyBranding(
   html,
   { landingPage = false, hrWorkCyclesPage = false } = {},
@@ -444,6 +456,8 @@ export function applyBranding(
       .replaceAll('arounda.agency', 'superthincr.agency')
       .replace(/\barounda\b/g, 'superthincr');
   });
+
+  branded = removeNavbarIndustryLinks(branded);
 
   branded = branded.replace(/\b(alt|title|aria-label|aria-description)=(['"])(.*?)\2/gi, function(match, attribute, quote, value){
     return `${attribute}=${quote}${value.replace(/arounda/gi, 'superthincr')}${quote}`;
