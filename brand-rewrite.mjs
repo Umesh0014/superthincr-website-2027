@@ -420,6 +420,7 @@ export function applyBranding(
     .replaceAll('Arounda', 'Superthincr')
     .replaceAll('info@arounda.agency', 'hello@superthincr.com')
     .replaceAll('info@superthincr.agency', 'hello@superthincr.com')
+    .replaceAll('© 2016–2026', '© 2026')
     .replaceAll(
       'Works closely with reputable brands, businesses and fortune 500 companies',
       'Works closely with reputable brands, businesses and fortune companies',
