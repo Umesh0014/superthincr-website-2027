@@ -551,6 +551,10 @@ export function applyBranding(
       '<p>Eightfold’s Talent Tracking System (T3S) is an end-to-end recruitment platform designed for global enterprises. It brings position creation, approval workflows, compensation calculations and offer management into a single system, replacing fragmented tools with a seamless, configurable hiring experience.</p>',
       '<p><em>Eightfold’s Talent Tracking System (T3S)</em> is an end-to-end recruitment platform designed for global enterprises. It brings position creation, approval workflows, compensation calculations and offer management into a single system, replacing fragmented tools with a <em>seamless, configurable hiring experience</em>.</p>',
     );
+    branded = branded.replaceAll(
+      'https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b11a857032b0de109316000_6b11a1f91d83d2e927fd43ea_3%2520(1).avif',
+      '/assets/eightfold-about-built-to-scale-v4.png',
+    );
     branded = branded
       .replaceAll(
         'https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b11a858032b0de10931605b_6b11a20fb9f865b1c4b3b9eb_3%2520(1).avif',
