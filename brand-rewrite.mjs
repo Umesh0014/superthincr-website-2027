@@ -365,6 +365,50 @@ function disableLandingPageServiceLinks(html) {
   );
 }
 
+function removeNavbarDropdownByLabel(html, label) {
+  const labelMarkup = `<div class="navbar_link-title">${label}</div>`;
+  let updated = html;
+
+  while (updated.includes(labelMarkup)) {
+    const labelIndex = updated.indexOf(labelMarkup);
+    let openingIndex = updated.lastIndexOf('<div', labelIndex);
+
+    while (openingIndex !== -1) {
+      const openingEnd = updated.indexOf('>', openingIndex);
+      const openingTag = updated.slice(openingIndex, openingEnd + 1);
+      if (
+        /class="[^"]*\bnavbar_link-main\b[^"]*\bw-dropdown\b[^"]*"/.test(
+          openingTag,
+        )
+      ) {
+        break;
+      }
+      openingIndex = updated.lastIndexOf('<div', openingIndex - 1);
+    }
+
+    if (openingIndex === -1) break;
+
+    const divTag = /<\/?div\b[^>]*>/gi;
+    divTag.lastIndex = openingIndex;
+    let depth = 0;
+    let closingEnd = -1;
+    let match;
+
+    while ((match = divTag.exec(updated))) {
+      depth += match[0].startsWith('</') ? -1 : 1;
+      if (depth === 0) {
+        closingEnd = divTag.lastIndex;
+        break;
+      }
+    }
+
+    if (closingEnd === -1) break;
+    updated = updated.slice(0, openingIndex) + updated.slice(closingEnd);
+  }
+
+  return updated;
+}
+
 export function applyBranding(
   html,
   { landingPage = false, hrWorkCyclesPage = false } = {},
@@ -442,6 +486,7 @@ export function applyBranding(
   }
 
   if (landingPage) {
+    branded = removeNavbarDropdownByLabel(branded, 'Services');
     branded = branded.replaceAll(
       'Partnering with enterprise platforms across global markets',
       'Trusted by leading brands.',
