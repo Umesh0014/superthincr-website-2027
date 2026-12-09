@@ -304,6 +304,8 @@ function removeHrWorkCyclesSections(html) {
     ['section', 'cs-process-section'],
     ['section', 'cs-flow-section'],
     ['section', 'cs-wireframing-section'],
+    ['section', 'cs-moodboard-section'],
+    ['section', 'cs-redesign-section'],
     ['section', 'cs-graphic-design-section'],
     ['section', 'cs-design-system-section'],
     ['div', 'footer_awards'],
