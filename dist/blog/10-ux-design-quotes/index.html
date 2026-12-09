@@ -55,6 +55,21 @@
   margin-left: 0 !important;
   transform: none !important;
 }
+@media (min-width: 992px) {
+  .navbar_dropmenu.superthincr-industries-grid.is-desktop .navbar_dropmenu-section-wrapper {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: clamp(3rem, 7vw, 8rem) !important;
+    row-gap: 2rem !important;
+    width: 100% !important;
+  }
+  .navbar_dropmenu.superthincr-industries-grid.is-desktop .navbar_dropmenu-section-wrapper > .navbar_dropmenu-section {
+    display: contents !important;
+  }
+  .navbar_dropmenu.superthincr-industries-grid.is-desktop .navbar_dropmenu-link {
+    width: 100% !important;
+  }
+}
 @media (max-width: 767px) {
   .nabar_logo-white::after,
   .nabar_logo-black::after,

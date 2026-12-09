@@ -46,6 +46,21 @@ const brandMarkup = `
   margin-left: 0 !important;
   transform: none !important;
 }
+@media (min-width: 992px) {
+  .navbar_dropmenu.superthincr-industries-grid.is-desktop .navbar_dropmenu-section-wrapper {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: clamp(3rem, 7vw, 8rem) !important;
+    row-gap: 2rem !important;
+    width: 100% !important;
+  }
+  .navbar_dropmenu.superthincr-industries-grid.is-desktop .navbar_dropmenu-section-wrapper > .navbar_dropmenu-section {
+    display: contents !important;
+  }
+  .navbar_dropmenu.superthincr-industries-grid.is-desktop .navbar_dropmenu-link {
+    width: 100% !important;
+  }
+}
 @media (max-width: 767px) {
   .nabar_logo-white::after,
   .nabar_logo-black::after,
@@ -423,6 +438,19 @@ function removeNavbarIndustryLinks(html) {
   return updated;
 }
 
+function markNavbarIndustryMenus(html) {
+  return html.replace(
+    /<nav\s+class="([^"]*\bnavbar_dropmenu\b[^"]*)"([^>]*)>([\s\S]*?)<\/nav>/gi,
+    function(match, classes, attributes, content) {
+      if (!content.includes('href="/industries/ai"')) return match;
+      const markedClasses = classes.includes('superthincr-industries-grid')
+        ? classes
+        : `${classes} superthincr-industries-grid`;
+      return `<nav class="${markedClasses}"${attributes}>${content}</nav>`;
+    },
+  );
+}
+
 export function applyBranding(
   html,
   { landingPage = false, hrWorkCyclesPage = false } = {},
@@ -457,7 +485,7 @@ export function applyBranding(
       .replace(/\barounda\b/g, 'superthincr');
   });
 
-  branded = removeNavbarIndustryLinks(branded);
+  branded = markNavbarIndustryMenus(removeNavbarIndustryLinks(branded));
 
   branded = branded.replace(/\b(alt|title|aria-label|aria-description)=(['"])(.*?)\2/gi, function(match, attribute, quote, value){
     return `${attribute}=${quote}${value.replace(/arounda/gi, 'superthincr')}${quote}`;
