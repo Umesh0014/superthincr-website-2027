@@ -103,6 +103,9 @@ const hrWorkCyclesAboutPanelStyles = `
 .cs-about-card .cs_subhero-card-value-new {
   font-size: 24px !important;
 }
+.superthincr-related-cases-dimmed {
+  opacity: 0.2 !important;
+}
 .cs_about-gallery figure:first-child > div {
   position: relative;
 }
@@ -436,6 +439,15 @@ function removeHrWorkCyclesSections(html) {
     '<div class="cs-web-design_images-rich-text w-richtext">',
     `${hrWorkCyclesUiLayoutFeature}<div class="cs-web-design_images-rich-text w-richtext">`,
   );
+  updated = updated
+    .replace(
+      'class="cs-section is-dark superthincr-related-cases-dimmed"',
+      'class="cs-section is-dark"',
+    )
+    .replace(
+      '<section class="cs-section is-dark"><div class="w-layout-blockcontainer cs-container-new w-container"><h2 class="heading-style-h2 is-cs-cases">',
+      '<section class="cs-section is-dark superthincr-related-cases-dimmed"><div class="w-layout-blockcontainer cs-container-new w-container"><h2 class="heading-style-h2 is-cs-cases">',
+    );
 
   return updated;
 }
