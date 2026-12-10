@@ -200,6 +200,9 @@ const hrWorkCyclesTeamImage =
 const hrWorkCyclesUiLayoutFeature =
   '<figure class="superthincr-ui-layout-feature w-richtext-figure-type-image w-richtext-align-fullwidth" data-rt-type="image" data-rt-align="fullwidth"><div><img alt="Eightfold applicant tracking system interface displayed on a laptop" src="/assets/eightfold-ui-layout-feature.png" loading="lazy"></div></figure>';
 
+const hrWorkCyclesOfferCreationImage =
+  '<img alt="Eightfold position and offer creation workflow" src="/assets/eightfold-ui-offer-creation.png" width="auto" height="auto" loading="lazy">';
+
 function removeElementWithClass(html, tagName, className) {
   const escapedClass = className.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const openingTag = new RegExp(
@@ -452,6 +455,10 @@ function removeHrWorkCyclesSections(html) {
   updated = updated.replace(
     '<div class="cs-web-design_images-rich-text w-richtext">',
     `${hrWorkCyclesUiLayoutFeature}<div class="cs-web-design_images-rich-text w-richtext">`,
+  );
+  updated = updated.replace(
+    /<img\b(?=[^>]*6b11a858032b0de109316054_6b11a21445b6f352240c859f_Frame%25201991422618\.avif)[^>]*>/,
+    hrWorkCyclesOfferCreationImage,
   );
   updated = updated
     .replace(
