@@ -259,7 +259,38 @@ fs-list
   height: auto;
   width: 100%;
 }
+.cs-web-design_images-rich-text {
+  display: grid !important;
+  gap: 0.3rem !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cs-web-design_images-rich-text figure {
+  margin: 0 !important;
+  max-width: none !important;
+  width: 100% !important;
+}
+.cs-web-design_images-rich-text figure:nth-child(odd) {
+  grid-column: 1 / span 1 !important;
+}
+.cs-web-design_images-rich-text figure:nth-child(even) {
+  grid-column: 2 / span 1 !important;
+}
+.cs-web-design_images-rich-text figure > div,
+.cs-web-design_images-rich-text img {
+  width: 100% !important;
+}
+.cs-web-design_images-rich-text img {
+  border-radius: clamp(1rem, 2.4vw, 2.5rem);
+  display: block;
+  height: auto !important;
+}
 @media (max-width: 767px) {
+  .cs-web-design_images-rich-text {
+    grid-template-columns: 1fr;
+  }
+  .cs-web-design_images-rich-text figure {
+    grid-column: 1 !important;
+  }
   .superthincr-eightfold-panel-message {
     border-radius: 1.2rem;
     padding: 1rem;
