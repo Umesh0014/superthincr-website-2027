@@ -326,6 +326,13 @@ function removeHrWorkCyclesSections(html) {
     html,
   );
 
+  updated = removeElementWithClassContainingText(
+    updated,
+    'div',
+    'cs_about-gallery',
+    '<figure',
+  );
+
   updated = updated.replace(
     '<section class="cs-empower-section">',
     `${hrWorkCyclesBrandGuidelinesSection}<section class="cs-empower-section">`,
