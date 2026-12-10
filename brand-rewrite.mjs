@@ -201,47 +201,19 @@ const hrWorkCyclesAboutPanelStyles = `
   display: block;
   height: auto !important;
 }
-.superthincr-configuration-mockup {
+.superthincr-configuration-visual {
   aspect-ratio: 26 / 15;
   border-radius: clamp(1rem, 2.4vw, 2.5rem);
   overflow: hidden;
-  position: relative;
   width: 100%;
 }
-.cs-web-design_images-rich-text .superthincr-configuration-mockup-base {
-  border-radius: 0;
+.cs-web-design_images-rich-text .superthincr-configuration-visual img {
+  border-radius: inherit;
   display: block;
-  height: 100% !important;
-  object-fit: cover;
-  width: 100% !important;
-}
-.superthincr-configuration-screen {
-  background: #fff;
-  clip-path: polygon(1.4% 0, 98.6% 0, 100% 100%, 0 100%);
-  height: 59.3%;
-  left: 21.5%;
-  overflow: hidden;
-  position: absolute;
-  top: 15.2%;
-  width: 55.7%;
-  z-index: 1;
-}
-.cs-web-design_images-rich-text .superthincr-configuration-screen img {
-  border-radius: 0;
   height: 100% !important;
   object-fit: cover;
   object-position: top center;
   width: 100% !important;
-}
-.superthincr-configuration-notch {
-  background: #111;
-  border-radius: 0 0 0.35rem 0.35rem;
-  height: 2.1%;
-  left: 46.2%;
-  position: absolute;
-  top: 15.15%;
-  width: 6.4%;
-  z-index: 2;
 }
 @media (max-width: 767px) {
   .cs-web-design_images-rich-text {
@@ -277,7 +249,7 @@ const hrWorkCyclesOfferCreationImage =
   '<img alt="Eightfold position and offer creation workflow" src="/assets/eightfold-ui-offer-creation.png" width="auto" height="auto" loading="lazy">';
 
 const hrWorkCyclesConfigurationMockup =
-  '<div class="superthincr-configuration-mockup"><img alt="Laptop mockup" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b11a858032b0de109316051_6b11a21f1d83d2e927fd5166_4.avif" loading="lazy" class="superthincr-configuration-mockup-base"><div class="superthincr-configuration-screen"><img alt="Eightfold position template configuration screen" src="/assets/eightfold-ui-configuration.png" loading="lazy"></div><span class="superthincr-configuration-notch" aria-hidden="true"></span></div>';
+  '<div class="superthincr-configuration-visual"><img alt="Eightfold position template configuration screen" src="/assets/eightfold-ui-configuration.png" loading="lazy"></div>';
 
 function removeElementWithClass(html, tagName, className) {
   const escapedClass = className.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -536,7 +508,12 @@ function removeHrWorkCyclesSections(html) {
     /<img\b(?=[^>]*6b11a858032b0de109316054_6b11a21445b6f352240c859f_Frame%25201991422618\.avif)[^>]*>/,
     hrWorkCyclesOfferCreationImage,
   );
-  if (!updated.includes('class="superthincr-configuration-mockup"')) {
+  if (updated.includes('class="superthincr-configuration-mockup"')) {
+    updated = updated.replace(
+      /<div class="superthincr-configuration-mockup">[\s\S]*?<span class="superthincr-configuration-notch"[^>]*><\/span><\/div>/,
+      hrWorkCyclesConfigurationMockup,
+    );
+  } else if (!updated.includes('class="superthincr-configuration-visual"')) {
     updated = updated.replace(
       /<img\b(?=[^>]*6b11a858032b0de109316051_6b11a21f1d83d2e927fd5166_4\.avif)[^>]*>/,
       hrWorkCyclesConfigurationMockup,
