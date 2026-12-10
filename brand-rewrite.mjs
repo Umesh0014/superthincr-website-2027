@@ -152,6 +152,20 @@ const hrWorkCyclesAboutPanelStyles = `
   object-position: center !important;
   width: 100% !important;
 }
+.superthincr-ui-layout-feature {
+  margin: clamp(2rem, 4vw, 4rem) 0 0;
+  max-width: none !important;
+  width: 100%;
+}
+.superthincr-ui-layout-feature > div {
+  width: 100%;
+}
+.superthincr-ui-layout-feature img {
+  border-radius: clamp(1rem, 2.4vw, 2.5rem);
+  display: block;
+  height: auto;
+  width: 100%;
+}
 @media (max-width: 767px) {
   .superthincr-eightfold-panel-message {
     border-radius: 1.2rem;
@@ -172,6 +186,9 @@ const hrWorkCyclesAboutPanel =
 
 const hrWorkCyclesTeamImage =
   '<img alt="Four people. Demo in 14 weeks." src="/assets/eightfold-team-demo-v2.png" loading="lazy" class="superthincr-eightfold-team-image">';
+
+const hrWorkCyclesUiLayoutFeature =
+  '<figure class="superthincr-ui-layout-feature w-richtext-figure-type-image w-richtext-align-fullwidth" data-rt-type="image" data-rt-align="fullwidth"><div><img alt="Eightfold applicant tracking system interface displayed on a laptop" src="/assets/eightfold-ui-layout-feature.png" loading="lazy"></div></figure>';
 
 function removeElementWithClass(html, tagName, className) {
   const escapedClass = className.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -367,6 +384,11 @@ function removeHrWorkCyclesSections(html) {
     'div',
     'superthincr-brand-guidelines-visual',
   );
+  updated = removeElementWithClass(
+    updated,
+    'figure',
+    'superthincr-ui-layout-feature',
+  );
   updated = updated
     .replace(/<style data-superthincr-hr-hero>[\s\S]*?<\/style>/, '')
     .replace(
@@ -409,6 +431,11 @@ function removeHrWorkCyclesSections(html) {
       hrWorkCyclesTeamImage,
     );
   }
+
+  updated = updated.replace(
+    '<div class="cs-web-design_images-rich-text w-richtext">',
+    `${hrWorkCyclesUiLayoutFeature}<div class="cs-web-design_images-rich-text w-richtext">`,
+  );
 
   return updated;
 }
