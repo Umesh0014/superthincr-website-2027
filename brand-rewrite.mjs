@@ -96,6 +96,13 @@ const hrWorkCyclesOriginalHero =
 
 const hrWorkCyclesAboutPanelStyles = `
 <style data-superthincr-eightfold-panel>
+.cs-about-card .cs_subhero-label-new,
+.cs-about-card .cs_subhero-card-value-new {
+  text-transform: none !important;
+}
+.cs-about-card .cs_subhero-card-value-new {
+  font-size: 24px !important;
+}
 .cs_about-gallery figure:first-child > div {
   position: relative;
 }
@@ -531,19 +538,35 @@ export function applyBranding(
     branded = branded
       .replace(
         '<div class="cs_subhero-label-new">client</div><div class="cs_card-vert-line"></div><div class="cs_subhero-card-value-new">HRWC</div>',
-        '<div class="cs_subhero-label-new">INDUSTRY</div><div class="cs_card-vert-line"></div><div class="cs_subhero-card-value-new">HR TECH ATS</div>',
+        '<div class="cs_subhero-label-new">Industry</div><div class="cs_card-vert-line"></div><div class="cs_subhero-card-value-new">HR Tech ATS</div>',
       )
       .replace(
         '<div class="cs_subhero-label-new">industry</div><div class="cs_card-vert-line"></div><a aria-label="case URL" href="/industries/hr-tech" class="cs_subhero-card-value-new">HR Tech</a>',
-        '<div class="cs_subhero-label-new">ROLE</div><div class="cs_card-vert-line"></div><div class="cs_subhero-card-value-new">PRINCIPAL PRODUCT DESIGNER</div>',
+        '<div class="cs_subhero-label-new">Role</div><div class="cs_card-vert-line"></div><div class="cs_subhero-card-value-new">Principal Product Designer</div>',
       )
       .replace(
         '<div class="cs_subhero-label-new">headquarter</div><div class="cs_card-vert-line"></div><div class="cs_subhero-card-value-new">USA</div>',
-        '<div class="cs_subhero-label-new">TIME</div><div class="cs_card-vert-line"></div><div class="cs_subhero-card-value-new">48 WEEKS</div>',
+        '<div class="cs_subhero-label-new">Time</div><div class="cs_card-vert-line"></div><div class="cs_subhero-card-value-new">48 Weeks</div>',
       )
       .replace(
         '<div class="cs_subhero-label-new">Services</div><div class="cs_card-vert-line"></div><div class="cs_subhero-card-value-new">UI/UX, Branding</div>',
+        '<div class="cs_subhero-label-new">Status</div><div class="cs_card-vert-line"></div><div class="cs_subhero-card-value-new">Shipped</div>',
+      )
+      .replace(
+        '<div class="cs_subhero-label-new">INDUSTRY</div><div class="cs_card-vert-line"></div><div class="cs_subhero-card-value-new">HR TECH ATS</div>',
+        '<div class="cs_subhero-label-new">Industry</div><div class="cs_card-vert-line"></div><div class="cs_subhero-card-value-new">HR Tech ATS</div>',
+      )
+      .replace(
+        '<div class="cs_subhero-label-new">ROLE</div><div class="cs_card-vert-line"></div><div class="cs_subhero-card-value-new">PRINCIPAL PRODUCT DESIGNER</div>',
+        '<div class="cs_subhero-label-new">Role</div><div class="cs_card-vert-line"></div><div class="cs_subhero-card-value-new">Principal Product Designer</div>',
+      )
+      .replace(
+        '<div class="cs_subhero-label-new">TIME</div><div class="cs_card-vert-line"></div><div class="cs_subhero-card-value-new">48 WEEKS</div>',
+        '<div class="cs_subhero-label-new">Time</div><div class="cs_card-vert-line"></div><div class="cs_subhero-card-value-new">48 Weeks</div>',
+      )
+      .replace(
         '<div class="cs_subhero-label-new">STATUS</div><div class="cs_card-vert-line"></div><div class="cs_subhero-card-value-new">SHIPPED</div>',
+        '<div class="cs_subhero-label-new">Status</div><div class="cs_card-vert-line"></div><div class="cs_subhero-card-value-new">Shipped</div>',
       );
     branded = branded.replace(
       '<p><em>HRWorkCycles</em> is a digital HR platform that manages the full employee lifecycle. The team partnered with Superthincr to design a <em>unified product experience and brand system</em> that replaces fragmented HR tools with a clear, people-first platform.</p>',
