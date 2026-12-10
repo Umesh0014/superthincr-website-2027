@@ -94,6 +94,8 @@ const additionalTrustedLogos = `
 const hrWorkCyclesOriginalHero =
   '<img src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/69663b102b0145648f19c923_Image%20(1).avif" loading="eager" fetchpriority="high" alt="" sizes="(max-width: 767px) 100vw, (max-width: 991px) 727px, 940px" srcset="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/69663b102b0145648f19c923_Image%20(1)-p-500.avif 500w, https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/69663b102b0145648f19c923_Image%20(1)-p-800.avif 800w, https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/69663b102b0145648f19c923_Image%20(1).avif 1702w" class="cs-hero-image"/>';
 
+const hrWorkCyclesBrandGuidelinesSection = `<section class="cs-section cs-moodboard-section"><div class="w-layout-blockcontainer cs-container-new w-container"><div class="cs-competitor-top"><div class="cs-competitor-title-wrapper"><div data-wf--cs-brackets-title--variant="base" class="cs-brackets-title-wrapper"><div class="cs-brackets-title-decoration">{/}</div><div class="cs-brackets-title-rich-text w-richtext"><h2><strong>Brand <em>guidelines</em></strong></h2></div></div></div><p class="cs-main-description cs-competitor-description cs-moodboard-description">Brand guidelines involve logo usage, color hierarchy, typography, spacing, and user interface rules. These principles assist internal teams and partners in applying the brand consistently across product UI, marketing assets, and future modules.</p></div><div class="main-image-wrapper-with-margin-top"><div class="main-rounded-image is-rich w-richtext"><figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:3120px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="3120px"><div><img alt="__wf_reserved_inherit" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b11a858032b0de109316034_6b11a2041d83d2e927fd47d2_Frame%25201991422753%2520(1).avif" loading="lazy"></div></figure></div></div></div></section>`;
+
 const hrWorkCyclesAboutPanelStyles = `
 <style data-superthincr-eightfold-panel>
 .cs-about-card .cs_subhero-label-new,
@@ -322,6 +324,11 @@ function removeHrWorkCyclesSections(html) {
   let updated = targets.reduce(
     (result, [tagName, className]) => removeElementWithClass(result, tagName, className),
     html,
+  );
+
+  updated = updated.replace(
+    '<section class="cs-empower-section">',
+    `${hrWorkCyclesBrandGuidelinesSection}<section class="cs-empower-section">`,
   );
 
   updated = updated
