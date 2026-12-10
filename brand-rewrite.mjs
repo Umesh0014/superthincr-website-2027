@@ -435,6 +435,13 @@ function removeHrWorkCyclesSections(html) {
     );
   }
 
+  updated = removeElementWithClassContainingText(
+    updated,
+    'figure',
+    'w-richtext-figure-type-image',
+    '/assets/eightfold-ui-positions.png',
+  );
+
   updated = updated.replace(
     '<div class="cs-web-design_images-rich-text w-richtext">',
     `${hrWorkCyclesUiLayoutFeature}<div class="cs-web-design_images-rich-text w-richtext">`,
