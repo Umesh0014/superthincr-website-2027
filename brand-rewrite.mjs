@@ -94,7 +94,7 @@ const additionalTrustedLogos = `
 const hrWorkCyclesOriginalHero =
   '<img src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/69663b102b0145648f19c923_Image%20(1).avif" loading="eager" fetchpriority="high" alt="" sizes="(max-width: 767px) 100vw, (max-width: 991px) 727px, 940px" srcset="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/69663b102b0145648f19c923_Image%20(1)-p-500.avif 500w, https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/69663b102b0145648f19c923_Image%20(1)-p-800.avif 800w, https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/69663b102b0145648f19c923_Image%20(1).avif 1702w" class="cs-hero-image"/>';
 
-const hrWorkCyclesBrandGuidelinesVisual = `<div class="main-image-wrapper-with-margin-top superthincr-brand-guidelines-visual"><div class="main-rounded-image is-rich w-richtext"><figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:3120px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="3120px"><div><img alt="Eightfold brand guidelines" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b11a858032b0de109316034_6b11a2041d83d2e927fd47d2_Frame%25201991422753%2520(1).avif" loading="lazy"></div></figure></div></div>`;
+const hrWorkCyclesBrandGuidelinesVisual = `<div class="main-image-wrapper-with-margin-top superthincr-brand-guidelines-visual" style="grid-column:1 / -1;width:100%;max-width:none"><div class="main-rounded-image is-rich w-richtext"><figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:3120px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="3120px"><div><img alt="Eightfold brand guidelines" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b11a858032b0de109316034_6b11a2041d83d2e927fd47d2_Frame%25201991422753%2520(1).avif" loading="lazy"></div></figure></div></div>`;
 
 const hrWorkCyclesAboutPanelStyles = `
 <style data-superthincr-eightfold-panel>
@@ -371,8 +371,8 @@ function removeHrWorkCyclesSections(html) {
   );
   updated = appendToElementWithClass(
     updated,
-    'section',
-    'cs-web-design-section',
+    'div',
+    'cs-web-design_images-rich-text',
     hrWorkCyclesBrandGuidelinesVisual,
   );
 
