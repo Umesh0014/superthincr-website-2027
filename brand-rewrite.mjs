@@ -94,7 +94,7 @@ const additionalTrustedLogos = `
 const hrWorkCyclesOriginalHero =
   '<img src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/69663b102b0145648f19c923_Image%20(1).avif" loading="eager" fetchpriority="high" alt="" sizes="(max-width: 767px) 100vw, (max-width: 991px) 727px, 940px" srcset="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/69663b102b0145648f19c923_Image%20(1)-p-500.avif 500w, https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/69663b102b0145648f19c923_Image%20(1)-p-800.avif 800w, https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/69663b102b0145648f19c923_Image%20(1).avif 1702w" class="cs-hero-image"/>';
 
-const hrWorkCyclesBrandGuidelinesSection = `<section class="cs-section cs-moodboard-section"><div class="w-layout-blockcontainer cs-container-new w-container"><div class="cs-competitor-top"><div class="cs-competitor-title-wrapper"><div data-wf--cs-brackets-title--variant="base" class="cs-brackets-title-wrapper"><div class="cs-brackets-title-decoration">{/}</div><div class="cs-brackets-title-rich-text w-richtext"><h2><strong>Brand <em>guidelines</em></strong></h2></div></div></div><p class="cs-main-description cs-competitor-description cs-moodboard-description">Brand guidelines involve logo usage, color hierarchy, typography, spacing, and user interface rules. These principles assist internal teams and partners in applying the brand consistently across product UI, marketing assets, and future modules.</p></div><div class="main-image-wrapper-with-margin-top"><div class="main-rounded-image is-rich w-richtext"><figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:3120px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="3120px"><div><img alt="__wf_reserved_inherit" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b11a858032b0de109316034_6b11a2041d83d2e927fd47d2_Frame%25201991422753%2520(1).avif" loading="lazy"></div></figure></div></div></div></section>`;
+const hrWorkCyclesBrandGuidelinesVisual = `<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth superthincr-brand-guidelines-visual" style="max-width:3120px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="3120px"><div><img alt="Eightfold brand guidelines" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b11a858032b0de109316034_6b11a2041d83d2e927fd47d2_Frame%25201991422753%2520(1).avif" loading="lazy"></div></figure>`;
 
 const hrWorkCyclesAboutPanelStyles = `
 <style data-superthincr-eightfold-panel>
@@ -195,6 +195,32 @@ function removeElementWithClass(html, tagName, className) {
 
     if (depth === 0) {
       return html.slice(0, openingMatch.index) + html.slice(tag.lastIndex);
+    }
+  }
+
+  throw new Error(`Could not find closing </${tagName}> for .${className}`);
+}
+
+function appendToElementWithClass(html, tagName, className, markup) {
+  const escapedClass = className.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const openingTag = new RegExp(
+    `<${tagName}\\b[^>]*\\bclass=(['"])[^>]*?\\b${escapedClass}\\b[^>]*?\\1[^>]*>`,
+    'i',
+  );
+  const openingMatch = openingTag.exec(html);
+  if (!openingMatch) return html;
+
+  const tag = new RegExp(`<\\/?${tagName}\\b[^>]*>`, 'gi');
+  tag.lastIndex = openingMatch.index;
+  let depth = 0;
+  let match;
+
+  while ((match = tag.exec(html))) {
+    if (match[0].startsWith('</')) depth -= 1;
+    else depth += 1;
+
+    if (depth === 0) {
+      return html.slice(0, match.index) + markup + html.slice(match.index);
     }
   }
 
@@ -333,10 +359,14 @@ function removeHrWorkCyclesSections(html) {
     '<figure',
   );
 
-  updated = updated.replace(
-    '<section class="cs-empower-section">',
-    `${hrWorkCyclesBrandGuidelinesSection}<section class="cs-empower-section">`,
-  );
+  if (!updated.includes('superthincr-brand-guidelines-visual')) {
+    updated = appendToElementWithClass(
+      updated,
+      'div',
+      'cs-web-design_images-rich-text',
+      hrWorkCyclesBrandGuidelinesVisual,
+    );
+  }
 
   updated = updated
     .replace(/<style data-superthincr-hr-hero>[\s\S]*?<\/style>/, '')
