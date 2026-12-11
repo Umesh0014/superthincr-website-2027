@@ -178,13 +178,24 @@ const hrWorkCyclesAboutPanelStyles = `
   width: 100%;
 }
 .cs-web-design_images-rich-text {
-  display: block !important;
+  display: grid !important;
+  gap: 8px !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .cs-web-design_images-rich-text figure {
   line-height: 0 !important;
   margin: 0 !important;
   max-width: none !important;
   width: 100% !important;
+}
+.cs-web-design_images-rich-text figure:nth-child(odd) {
+  grid-column: 1 / span 1 !important;
+}
+.cs-web-design_images-rich-text figure:nth-child(even) {
+  grid-column: 2 / span 1 !important;
+}
+.cs-web-design_images-rich-text figure.superthincr-ui-layout-feature {
+  grid-column: 1 / -1 !important;
 }
 .cs-web-design_images-rich-text figure > div,
 .cs-web-design_images-rich-text img {
@@ -198,6 +209,17 @@ const hrWorkCyclesAboutPanelStyles = `
   border-radius: clamp(1rem, 2.4vw, 2.5rem);
   display: block;
   height: auto !important;
+}
+@media (min-width: 768px) {
+  .cs-web-design_images-rich-text figure:nth-child(-n + 2) > div {
+    height: 100%;
+    overflow: hidden;
+    border-radius: clamp(1rem, 2.4vw, 2.5rem);
+  }
+  .cs-web-design_images-rich-text figure:nth-child(-n + 2) img {
+    height: 100% !important;
+    object-fit: cover;
+  }
 }
 .superthincr-built-growth-composite {
   aspect-ratio: 26 / 15;
@@ -696,16 +718,28 @@ function removeHrWorkCyclesSections(html) {
     '<div class="cs-web-design_images-rich-text w-richtext">',
     `${hrWorkCyclesWorkflowGrid}<div class="cs-web-design_images-rich-text w-richtext">`,
   );
-  for (const galleryCard of [
-    '6b11a858032b0de109316054_6b11a21445b6f352240c859f_Frame%25201991422618.avif',
-    '/assets/eightfold-ui-layout-feature.png',
-    '/assets/eightfold-ui-offer-creation.png',
-  ]) {
-    updated = removeElementWithClassContainingText(
+  if (updated.includes('/assets/eightfold-ui-offer-creation.png')) {
+    updated = updated.replace(
+      /<img\b(?=[^>]*src="\/assets\/eightfold-ui-offer-creation\.png")[^>]*>/,
+      hrWorkCyclesOfferCreationImage,
+    );
+  } else {
+    updated = updated.replace(
+      /<img\b(?=[^>]*6b11a858032b0de109316054_6b11a21445b6f352240c859f_Frame%25201991422618\.avif)[^>]*>/,
+      hrWorkCyclesOfferCreationImage,
+    );
+  }
+  if (updated.includes('class="superthincr-ui-layout-feature')) {
+    updated = updated.replace(
+      /<figure\b(?=[^>]*class="[^"]*\bsuperthincr-ui-layout-feature\b[^"]*")[\s\S]*?<\/figure>/,
+      hrWorkCyclesUiLayoutFeature,
+    );
+  } else {
+    updated = appendToElementWithClass(
       updated,
-      'figure',
-      'w-richtext-figure-type-image',
-      galleryCard,
+      'div',
+      'cs-web-design_images-rich-text',
+      hrWorkCyclesUiLayoutFeature,
     );
   }
   if (updated.includes(resultsMarker)) {
