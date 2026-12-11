@@ -179,7 +179,7 @@ const hrWorkCyclesAboutPanelStyles = `
 }
 .cs-web-design_images-rich-text {
   display: grid !important;
-  gap: 16px !important;
+  gap: 8px !important;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .cs-web-design_images-rich-text figure {
@@ -209,6 +209,17 @@ const hrWorkCyclesAboutPanelStyles = `
   border-radius: clamp(1rem, 2.4vw, 2.5rem);
   display: block;
   height: auto !important;
+}
+@media (min-width: 768px) {
+  .cs-web-design_images-rich-text figure:nth-child(-n + 2) > div {
+    height: 100%;
+    overflow: hidden;
+    border-radius: clamp(1rem, 2.4vw, 2.5rem);
+  }
+  .cs-web-design_images-rich-text figure:nth-child(-n + 2) img {
+    height: 100% !important;
+    object-fit: cover;
+  }
 }
 .superthincr-built-growth-composite {
   aspect-ratio: 26 / 15;
