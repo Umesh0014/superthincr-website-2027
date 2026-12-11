@@ -201,6 +201,34 @@ const hrWorkCyclesAboutPanelStyles = `
   display: block;
   height: auto !important;
 }
+.superthincr-built-growth-composite {
+  border-radius: clamp(1rem, 2.4vw, 2.5rem);
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+.cs-web-design_images-rich-text .superthincr-built-growth-composite-base {
+  border-radius: 0;
+  display: block;
+  width: 100% !important;
+}
+.superthincr-built-growth-screen {
+  height: 77%;
+  left: 4.8%;
+  overflow: hidden;
+  position: absolute;
+  top: 23%;
+  width: 305px !important;
+  z-index: 1;
+}
+.cs-web-design_images-rich-text .superthincr-built-growth-screen img {
+  border-radius: 0 !important;
+  display: block;
+  height: auto !important;
+  max-width: none !important;
+  transform: none !important;
+  width: 305px !important;
+}
 .superthincr-configuration-mockup {
   aspect-ratio: 26 / 15;
   border-radius: clamp(1rem, 2.4vw, 2.5rem);
@@ -282,6 +310,9 @@ const hrWorkCyclesOfferCreationImage =
 
 const hrWorkCyclesConfigurationMockup =
   '<div class="superthincr-configuration-mockup"><img alt="Laptop mockup" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b11a858032b0de109316051_6b11a21f1d83d2e927fd5166_4.avif" loading="lazy" class="superthincr-configuration-mockup-base"><div class="superthincr-configuration-screen"><img alt="Eightfold position template configuration screen" src="/assets/eightfold-ui-configuration.png" loading="lazy"></div><span class="superthincr-configuration-notch" aria-hidden="true"></span></div>';
+
+const hrWorkCyclesBuiltForGrowthReplacement =
+  '<div class="superthincr-built-growth-composite"><img alt="HRWorkCycles website layouts" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b11a858032b0de109316057_6b11a224933e79e2e96cf126_5.avif" loading="lazy" class="superthincr-built-growth-composite-base"><div class="superthincr-built-growth-screen"><img alt="Eightfold calibration and position workflow" src="/assets/eightfold-calibration-screen-305.png" width="305" loading="lazy"></div></div>';
 
 function removeElementWithClass(html, tagName, className) {
   const escapedClass = className.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -544,6 +575,17 @@ function removeHrWorkCyclesSections(html) {
     updated = updated.replace(
       /<img\b(?=[^>]*6b11a858032b0de109316051_6b11a21f1d83d2e927fd5166_4\.avif)[^>]*>/,
       hrWorkCyclesConfigurationMockup,
+    );
+  }
+  if (updated.includes('class="superthincr-built-growth-composite"')) {
+    updated = updated.replace(
+      /<div class="superthincr-built-growth-composite">[\s\S]*?<\/div><\/div>/,
+      hrWorkCyclesBuiltForGrowthReplacement,
+    );
+  } else {
+    updated = updated.replace(
+      /<img\b(?=[^>]*6b11a858032b0de109316057_6b11a224933e79e2e96cf126_5\.avif)[^>]*>/,
+      hrWorkCyclesBuiltForGrowthReplacement,
     );
   }
   updated = updated
