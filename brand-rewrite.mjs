@@ -202,15 +202,32 @@ const hrWorkCyclesAboutPanelStyles = `
   height: auto !important;
 }
 .superthincr-built-growth-composite {
+  aspect-ratio: 26 / 15;
+  background:
+    radial-gradient(70% 78% at 50% 112%, rgba(91, 194, 255, 0.98) 0%, rgba(58, 144, 255, 0.72) 35%, rgba(44, 91, 255, 0) 70%),
+    radial-gradient(95% 105% at 84% 30%, #3042ff 0%, rgba(48, 66, 255, 0) 72%),
+    linear-gradient(135deg, #3300a8 0%, #2711c8 38%, #2735ff 72%, #1557ff 100%);
   border-radius: 40px;
   overflow: hidden;
   position: relative;
   width: 100%;
 }
 .cs-web-design_images-rich-text .superthincr-built-growth-composite-base {
-  border-radius: 0;
+  border-radius: 0 !important;
   display: block;
+  filter: drop-shadow(0 12px 18px rgba(25, 7, 111, 0.2));
+  height: 100% !important;
+  inset: 0;
+  max-width: none !important;
+  object-fit: cover;
+  position: absolute;
   width: 100% !important;
+}
+.superthincr-built-growth-composite-base.is-left {
+  clip-path: inset(23.9% 51.2% 0 10.25% round 16px 16px 0 0);
+}
+.superthincr-built-growth-composite-base.is-right {
+  clip-path: inset(10.1% 10.15% 0 51.25% round 16px 16px 0 0);
 }
 .superthincr-built-growth-screen {
   box-shadow: 16px 0 0 #fff;
@@ -314,7 +331,7 @@ const hrWorkCyclesConfigurationMockup =
   '<div class="superthincr-configuration-mockup"><img alt="Laptop mockup" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b11a858032b0de109316051_6b11a21f1d83d2e927fd5166_4.avif" loading="lazy" class="superthincr-configuration-mockup-base"><div class="superthincr-configuration-screen"><img alt="Eightfold position template configuration screen" src="/assets/eightfold-ui-configuration.png" loading="lazy"></div><span class="superthincr-configuration-notch" aria-hidden="true"></span></div>';
 
 const hrWorkCyclesBuiltForGrowthReplacement =
-  '<div class="superthincr-built-growth-composite"><img alt="Eightfold position calibration and offer creation workflows" src="/assets/eightfold-ui-layout-two-page.png" width="12480" height="7200" loading="lazy" class="superthincr-built-growth-composite-base"></div>';
+  '<div class="superthincr-built-growth-composite"><img alt="Eightfold position calibration workflow" src="/assets/eightfold-ui-layout-two-page.png" width="12480" height="7200" loading="lazy" class="superthincr-built-growth-composite-base is-left"><img alt="" aria-hidden="true" src="/assets/eightfold-ui-layout-two-page.png" width="12480" height="7200" loading="lazy" class="superthincr-built-growth-composite-base is-right"></div>';
 
 function removeElementWithClass(html, tagName, className) {
   const escapedClass = className.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
