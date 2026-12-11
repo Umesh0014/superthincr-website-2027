@@ -405,6 +405,9 @@ const hrWorkCyclesUiLayoutFeature =
 const hrWorkCyclesOfferCreationImage =
   '<img alt="Eightfold applicant tracking system interface displayed on a laptop" src="/assets/eightfold-ui-layout-feature.png" width="auto" height="auto" loading="lazy">';
 
+const hrWorkCyclesBlankScreenImage =
+  '<img alt="Blank screen on a blue gradient background" src="/assets/eightfold-ui-blank-screen.png" width="auto" height="auto" loading="lazy">';
+
 const hrWorkCyclesConfigurationMockup =
   '<div class="superthincr-configuration-mockup"><img alt="Laptop mockup" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b11a858032b0de109316051_6b11a21f1d83d2e927fd5166_4.avif" loading="lazy" class="superthincr-configuration-mockup-base"><div class="superthincr-configuration-screen"><img alt="Eightfold approval center screen" src="/assets/eightfold-ui-approval-center.png" loading="lazy"><div class="superthincr-approval-footer" aria-hidden="true"><span>Role : Creator</span><span class="superthincr-approval-footer-actions"><span class="superthincr-approval-footer-action">✎&nbsp; Edit offer</span><span class="superthincr-approval-footer-action is-primary">▣&nbsp; Candidate response</span></span></div></div><span class="superthincr-configuration-notch" aria-hidden="true"></span></div>';
 
@@ -727,6 +730,17 @@ function removeHrWorkCyclesSections(html) {
     updated = updated.replace(
       /<img\b(?=[^>]*6b11a858032b0de109316054_6b11a21445b6f352240c859f_Frame%25201991422618\.avif)[^>]*>/,
       hrWorkCyclesOfferCreationImage,
+    );
+  }
+  if (updated.includes('/assets/eightfold-ui-blank-screen.png')) {
+    updated = updated.replace(
+      /<img\b(?=[^>]*src="\/assets\/eightfold-ui-blank-screen\.png")[^>]*>/,
+      hrWorkCyclesBlankScreenImage,
+    );
+  } else {
+    updated = updated.replace(
+      /<img\b(?=[^>]*6b11a858032b0de10931604c_6b11a218f39944eca0f5e901_Frame%25201991422619\.avif)[^>]*>/,
+      hrWorkCyclesBlankScreenImage,
     );
   }
   if (updated.includes('class="superthincr-ui-layout-feature')) {
