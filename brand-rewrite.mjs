@@ -162,10 +162,8 @@ const hrWorkCyclesAboutPanelStyles = `
   object-position: center !important;
   width: 100% !important;
 }
-.superthincr-ui-layout-feature-container {
-  margin-top: clamp(2rem, 4vw, 4rem);
-}
 .superthincr-ui-layout-feature {
+  grid-column: 1 / -1 !important;
   margin: 0;
   max-width: none !important;
   width: 100%;
@@ -181,10 +179,11 @@ const hrWorkCyclesAboutPanelStyles = `
 }
 .cs-web-design_images-rich-text {
   display: grid !important;
-  gap: 0.3rem !important;
+  gap: 40px !important;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .cs-web-design_images-rich-text figure {
+  line-height: 0 !important;
   margin: 0 !important;
   max-width: none !important;
   width: 100% !important;
@@ -195,9 +194,16 @@ const hrWorkCyclesAboutPanelStyles = `
 .cs-web-design_images-rich-text figure:nth-child(even) {
   grid-column: 2 / span 1 !important;
 }
+.cs-web-design_images-rich-text figure.superthincr-ui-layout-feature {
+  grid-column: 1 / -1 !important;
+}
 .cs-web-design_images-rich-text figure > div,
 .cs-web-design_images-rich-text img {
   width: 100% !important;
+}
+.cs-web-design_images-rich-text figure > div {
+  display: block;
+  line-height: 0;
 }
 .cs-web-design_images-rich-text img {
   border-radius: clamp(1rem, 2.4vw, 2.5rem);
@@ -383,7 +389,7 @@ const hrWorkCyclesTeamImage =
   '<img alt="Four people. Demo in 14 weeks." src="/assets/eightfold-team-demo-v2.png" loading="lazy" class="superthincr-eightfold-team-image">';
 
 const hrWorkCyclesUiLayoutFeature =
-  '<div class="w-layout-blockcontainer cs-container-new superthincr-ui-layout-feature-container w-container"><figure class="superthincr-ui-layout-feature w-richtext-figure-type-image w-richtext-align-fullwidth" data-rt-type="image" data-rt-align="fullwidth"><div><img alt="Eightfold applicant tracking system interface displayed on a laptop" src="/assets/eightfold-ui-layout-feature.png" loading="lazy"></div></figure></div>';
+  '<figure class="superthincr-ui-layout-feature w-richtext-figure-type-image w-richtext-align-fullwidth" data-rt-type="image" data-rt-align="fullwidth"><div><img alt="Eightfold applicant tracking system interface displayed on a laptop" src="/assets/eightfold-ui-layout-feature.png" loading="lazy"></div></figure>';
 
 const hrWorkCyclesOfferCreationImage =
   '<img alt="Eightfold position and offer creation workflow" src="/assets/eightfold-ui-offer-creation.png" width="auto" height="auto" loading="lazy">';
@@ -705,15 +711,21 @@ function removeHrWorkCyclesSections(html) {
     /<img\b(?=[^>]*6b11a858032b0de109316054_6b11a21445b6f352240c859f_Frame%25201991422618\.avif)[^>]*>/,
     hrWorkCyclesOfferCreationImage,
   );
+  updated = appendToElementWithClass(
+    updated,
+    'div',
+    'cs-web-design_images-rich-text',
+    hrWorkCyclesUiLayoutFeature,
+  );
   if (updated.includes(resultsMarker)) {
     updated = updated.replace(
       resultsMarker,
-      `${hrWorkCyclesUiLayoutFeature}${hrWorkCyclesResultsSection}`,
+      hrWorkCyclesResultsSection,
     );
   } else {
     updated = updated.replace(
       '<section class="cs-section is-dark',
-      `${hrWorkCyclesUiLayoutFeature}${hrWorkCyclesResultsSection}<section class="cs-section is-dark`,
+      `${hrWorkCyclesResultsSection}<section class="cs-section is-dark`,
     );
   }
   updated = updated
