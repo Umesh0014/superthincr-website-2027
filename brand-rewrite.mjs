@@ -691,7 +691,7 @@ function removeHrWorkCyclesSections(html) {
 
   updated = updated.replace(
     '<div class="cs-web-design_images-rich-text w-richtext">',
-    `${hrWorkCyclesWorkflowGrid}${hrWorkCyclesUiLayoutFeature}<div class="cs-web-design_images-rich-text w-richtext">`,
+    `${hrWorkCyclesWorkflowGrid}<div class="cs-web-design_images-rich-text w-richtext">`,
   );
   updated = updated.replace(
     /<img\b(?=[^>]*6b11a858032b0de109316054_6b11a21445b6f352240c859f_Frame%25201991422618\.avif)[^>]*>/,
@@ -700,12 +700,12 @@ function removeHrWorkCyclesSections(html) {
   if (updated.includes(resultsMarker)) {
     updated = updated.replace(
       resultsMarker,
-      hrWorkCyclesResultsSection,
+      `${hrWorkCyclesUiLayoutFeature}${hrWorkCyclesResultsSection}`,
     );
   } else {
     updated = updated.replace(
       '<section class="cs-section is-dark',
-      `${hrWorkCyclesResultsSection}<section class="cs-section is-dark`,
+      `${hrWorkCyclesUiLayoutFeature}${hrWorkCyclesResultsSection}<section class="cs-section is-dark`,
     );
   }
   updated = updated
