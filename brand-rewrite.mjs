@@ -280,8 +280,7 @@ const hrWorkCyclesAboutPanelStyles = `
   image-rendering: -webkit-optimize-contrast;
   object-fit: cover;
   object-position: top center;
-  transform: scale(1.6);
-  transform-origin: 8% 5%;
+  transform: none;
   width: 100% !important;
 }
 .superthincr-configuration-notch {
