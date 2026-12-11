@@ -945,8 +945,8 @@ export function applyBranding(
       '<img src="/assets/eightfold-hero-logo.png" loading="eager" fetchpriority="high" alt="Eightfold applicant tracking system interface on a laptop" class="cs-hero-image">',
     );
     branded = branded.replace(
-      /<h1><strong><em>HRWorkCycles:\s*<\/em>UI\/UX Design and Branding for\s*<em>HR Platform<\/em><\/strong><\/h1>/i,
-      '<h1><strong>Eightfold Applicant Tracking System (ATS)</strong></h1>',
+      /(?:<h1><strong><em>HRWorkCycles:\s*<\/em>UI\/UX Design and Branding for\s*<em>HR Platform<\/em><\/strong><\/h1>|<h1><strong>Eightfold Applicant Tracking System \(ATS\)<\/strong><\/h1>)/i,
+      '<h1><strong>Eightfold Application Tracking System (ATS)</strong></h1>',
     );
     branded = branded.replace(
       /(<div\b[^>]*\bclass="[^"]*\bbreadcrumbs_link\b[^"]*\bis-current\b[^"]*"[^>]*>)(?:HRWorkCycles|TALENT TRACKING SYSTEM|APPLICATION TRACKING SYSTEM)(<\/div>)/i,
