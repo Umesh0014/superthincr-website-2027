@@ -918,6 +918,10 @@ export function applyBranding(
       /<img\b(?=[^>]*\bsrc="[^"]*6a996122c78704f513271aa9_hrwc[^\"]*")[^>]*>/i,
       '<img loading="lazy" src="/assets/hrtech-hrwc-scale-mockup.png" alt="Eightfold HR platform displayed on a laptop" class="industry-case_image">',
     );
+    branded = branded.replace(
+      '<h3><em>UI/UX Design and Branding</em> for HR Platform</h3>',
+      '<h3>Eightfold Application Tracking System (ATS)</h3>',
+    );
   }
 
   if (branded.includes('data-superthincr-brand')) {
