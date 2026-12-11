@@ -312,7 +312,7 @@ const hrWorkCyclesConfigurationMockup =
   '<div class="superthincr-configuration-mockup"><img alt="Laptop mockup" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b11a858032b0de109316051_6b11a21f1d83d2e927fd5166_4.avif" loading="lazy" class="superthincr-configuration-mockup-base"><div class="superthincr-configuration-screen"><img alt="Eightfold position template configuration screen" src="/assets/eightfold-ui-configuration.png" loading="lazy"></div><span class="superthincr-configuration-notch" aria-hidden="true"></span></div>';
 
 const hrWorkCyclesBuiltForGrowthReplacement =
-  '<div class="superthincr-built-growth-composite"><img alt="HRWorkCycles website layouts" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b11a858032b0de109316057_6b11a224933e79e2e96cf126_5.avif" loading="lazy" class="superthincr-built-growth-composite-base"><div class="superthincr-built-growth-screen"><img alt="Eightfold calibration and position workflow" src="/assets/eightfold-calibration-screen-305.png" width="305" loading="lazy"></div></div>';
+  '<div class="superthincr-built-growth-composite"><img alt="HRWorkCycles website layouts" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b11a858032b0de109316057_6b11a224933e79e2e96cf126_5.avif" loading="lazy" class="superthincr-built-growth-composite-base"><div class="superthincr-built-growth-screen"><img alt="Eightfold calibration and position workflow" src="/assets/eightfold-calibration-screen-full.png" width="305" loading="lazy"></div></div>';
 
 function removeElementWithClass(html, tagName, className) {
   const escapedClass = className.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
