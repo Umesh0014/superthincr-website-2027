@@ -873,7 +873,7 @@ function markNavbarIndustryMenus(html) {
 
 export function applyBranding(
   html,
-  { landingPage = false, hrWorkCyclesPage = false } = {},
+  { landingPage = false, hrTechPage = false, hrWorkCyclesPage = false } = {},
 ) {
   let branded = html
     .replaceAll('AROUNDA', 'SUPERTHINCR')
@@ -912,6 +912,13 @@ export function applyBranding(
   });
 
   branded = cleanFooter(branded);
+
+  if (hrTechPage) {
+    branded = branded.replace(
+      /<img\b(?=[^>]*\bsrc="[^"]*6a996122c78704f513271aa9_hrwc[^\"]*")[^>]*>/i,
+      '<img loading="lazy" src="/assets/hrtech-hrwc-scale-mockup.png" alt="Eightfold HR platform displayed on a laptop" class="industry-case_image">',
+    );
+  }
 
   if (branded.includes('data-superthincr-brand')) {
     branded = branded.replace(
@@ -1136,6 +1143,8 @@ function rewriteDirectory(directory, rootDirectory = directory) {
     const original = readFileSync(path, 'utf8');
     const branded = applyBranding(original, {
       landingPage: path === join(rootDirectory, 'index.html'),
+      hrTechPage:
+        path === join(rootDirectory, 'industries', 'hr-tech', 'index.html'),
       hrWorkCyclesPage:
         path === join(rootDirectory, 'works', 'hrworkcycles', 'index.html'),
     });
