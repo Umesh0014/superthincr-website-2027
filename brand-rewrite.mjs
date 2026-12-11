@@ -162,8 +162,11 @@ const hrWorkCyclesAboutPanelStyles = `
   object-position: center !important;
   width: 100% !important;
 }
+.superthincr-ui-layout-feature-container {
+  margin-top: clamp(2rem, 4vw, 4rem);
+}
 .superthincr-ui-layout-feature {
-  margin: clamp(2rem, 4vw, 4rem) 0 0;
+  margin: 0;
   max-width: none !important;
   width: 100%;
 }
@@ -380,7 +383,7 @@ const hrWorkCyclesTeamImage =
   '<img alt="Four people. Demo in 14 weeks." src="/assets/eightfold-team-demo-v2.png" loading="lazy" class="superthincr-eightfold-team-image">';
 
 const hrWorkCyclesUiLayoutFeature =
-  '<figure class="superthincr-ui-layout-feature w-richtext-figure-type-image w-richtext-align-fullwidth" data-rt-type="image" data-rt-align="fullwidth"><div><img alt="Eightfold applicant tracking system interface displayed on a laptop" src="/assets/eightfold-ui-layout-feature.png" loading="lazy"></div></figure>';
+  '<div class="w-layout-blockcontainer cs-container-new superthincr-ui-layout-feature-container w-container"><figure class="superthincr-ui-layout-feature w-richtext-figure-type-image w-richtext-align-fullwidth" data-rt-type="image" data-rt-align="fullwidth"><div><img alt="Eightfold applicant tracking system interface displayed on a laptop" src="/assets/eightfold-ui-layout-feature.png" loading="lazy"></div></figure></div>';
 
 const hrWorkCyclesOfferCreationImage =
   '<img alt="Eightfold position and offer creation workflow" src="/assets/eightfold-ui-offer-creation.png" width="auto" height="auto" loading="lazy">';
@@ -590,6 +593,11 @@ function removeHrWorkCyclesSections(html) {
     updated,
     'div',
     'superthincr-brand-guidelines-visual',
+  );
+  updated = removeElementWithClass(
+    updated,
+    'div',
+    'superthincr-ui-layout-feature-container',
   );
   updated = removeElementWithClass(
     updated,
