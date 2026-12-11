@@ -219,7 +219,7 @@ const hrWorkCyclesAboutPanelStyles = `
   overflow: hidden;
   position: absolute;
   top: 23%;
-  width: 45.2% !important;
+  width: 47.2% !important;
   z-index: 1;
 }
 .cs-web-design_images-rich-text .superthincr-built-growth-screen img {
