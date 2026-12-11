@@ -332,6 +332,25 @@ const hrWorkCyclesAboutPanelStyles = `
   width: 6.4%;
   z-index: 2;
 }
+.superthincr-workflow-grid {
+  margin-bottom: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  margin-top: clamp(1rem, 2.4vw, 2rem) !important;
+  max-width: none !important;
+  width: 100% !important;
+}
+.superthincr-workflow-grid > div {
+  width: 100% !important;
+}
+.superthincr-workflow-grid img {
+  aspect-ratio: 26 / 15;
+  border-radius: clamp(1rem, 2.4vw, 2.5rem);
+  display: block;
+  height: auto !important;
+  object-fit: cover;
+  width: 100% !important;
+}
 @media (max-width: 767px) {
   .cs-web-design_images-rich-text {
     grid-template-columns: 1fr;
@@ -370,6 +389,9 @@ const hrWorkCyclesConfigurationMockup =
 
 const hrWorkCyclesBuiltForGrowthReplacement =
   '<div class="superthincr-built-growth-composite"><img alt="Eightfold position calibration workflow" src="/assets/eightfold-ui-layout-two-page.png" width="12480" height="7200" loading="lazy" class="superthincr-built-growth-composite-base is-left"><img alt="" aria-hidden="true" src="/assets/eightfold-ui-layout-two-page.png" width="12480" height="7200" loading="lazy" class="superthincr-built-growth-composite-base is-right"></div>';
+
+const hrWorkCyclesWorkflowGrid =
+  '<figure class="superthincr-workflow-grid w-richtext-figure-type-image w-richtext-align-fullwidth" data-rt-type="image" data-rt-align="fullwidth"><div><img alt="Eightfold recruitment workflow interface overview" src="/assets/eightfold-workflow-grid.png" width="4096" height="2362" loading="lazy"></div></figure>';
 
 function removeElementWithClass(html, tagName, className) {
   const escapedClass = className.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -417,6 +439,32 @@ function appendToElementWithClass(html, tagName, className, markup) {
 
     if (depth === 0) {
       return html.slice(0, match.index) + markup + html.slice(match.index);
+    }
+  }
+
+  throw new Error(`Could not find closing </${tagName}> for .${className}`);
+}
+
+function insertAfterElementWithClass(html, tagName, className, markup) {
+  const escapedClass = className.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const openingTag = new RegExp(
+    `<${tagName}\\b[^>]*\\bclass=(['"])[^>]*?\\b${escapedClass}\\b[^>]*?\\1[^>]*>`,
+    'i',
+  );
+  const openingMatch = openingTag.exec(html);
+  if (!openingMatch) return html;
+
+  const tag = new RegExp(`<\\/?${tagName}\\b[^>]*>`, 'gi');
+  tag.lastIndex = openingMatch.index;
+  let depth = 0;
+  let match;
+
+  while ((match = tag.exec(html))) {
+    if (match[0].startsWith('</')) depth -= 1;
+    else depth += 1;
+
+    if (depth === 0) {
+      return html.slice(0, tag.lastIndex) + markup + html.slice(tag.lastIndex);
     }
   }
 
@@ -570,6 +618,11 @@ function removeHrWorkCyclesSections(html) {
     'figure',
     'superthincr-ui-layout-feature',
   );
+  updated = removeElementWithClass(
+    updated,
+    'figure',
+    'superthincr-workflow-grid',
+  );
   updated = updated
     .replace(/<style data-superthincr-hr-hero>[\s\S]*?<\/style>/, '')
     .replace(
@@ -650,6 +703,12 @@ function removeHrWorkCyclesSections(html) {
       hrWorkCyclesBuiltForGrowthReplacement,
     );
   }
+  updated = insertAfterElementWithClass(
+    updated,
+    'div',
+    'cs-web-design_images-rich-text',
+    hrWorkCyclesWorkflowGrid,
+  );
   updated = updated
     .replace(
       /class="cs-section is-dark superthincr-related-cases-dimmed"(?:\s+inert)?(?:\s+aria-disabled="true")?/,
