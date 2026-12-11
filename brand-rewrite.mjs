@@ -179,7 +179,7 @@ const hrWorkCyclesAboutPanelStyles = `
 }
 .cs-web-design_images-rich-text {
   display: grid !important;
-  gap: 40px !important;
+  gap: 16px !important;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .cs-web-design_images-rich-text figure {
