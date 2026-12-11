@@ -213,6 +213,7 @@ const hrWorkCyclesAboutPanelStyles = `
   width: 100% !important;
 }
 .superthincr-built-growth-screen {
+  box-shadow: 16px 0 0 #fff;
   height: 77%;
   left: 4.8%;
   max-width: 305px;
