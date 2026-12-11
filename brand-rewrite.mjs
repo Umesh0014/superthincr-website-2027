@@ -283,6 +283,45 @@ const hrWorkCyclesAboutPanelStyles = `
   transform: none;
   width: 100% !important;
 }
+.superthincr-approval-footer {
+  align-items: center;
+  background: #fff;
+  bottom: 0;
+  box-shadow: 0 -0.18rem 0.5rem rgba(17, 24, 39, 0.14);
+  box-sizing: border-box;
+  color: #455066;
+  display: flex;
+  font-family: Figtree, Arial, sans-serif;
+  font-size: clamp(2px, 0.42vw, 6px);
+  font-weight: 600;
+  height: 6.5%;
+  justify-content: space-between;
+  left: 0;
+  padding: 0 2.4%;
+  position: absolute;
+  right: 0;
+  z-index: 2;
+}
+.superthincr-approval-footer-actions {
+  align-items: center;
+  display: flex;
+  gap: 0.3rem;
+}
+.superthincr-approval-footer-action {
+  align-items: center;
+  border: 1px solid #0b87bd;
+  border-radius: 999px;
+  color: #086798;
+  display: inline-flex;
+  line-height: 1;
+  padding: 0.22rem 0.42rem;
+  white-space: nowrap;
+}
+.superthincr-approval-footer-action.is-primary {
+  background: #a9edfb;
+  border-color: #a9edfb;
+  color: #07527a;
+}
 .superthincr-configuration-notch {
   background: #111;
   border-radius: 0 0 0.35rem 0.35rem;
@@ -327,7 +366,7 @@ const hrWorkCyclesOfferCreationImage =
   '<img alt="Eightfold position and offer creation workflow" src="/assets/eightfold-ui-offer-creation.png" width="auto" height="auto" loading="lazy">';
 
 const hrWorkCyclesConfigurationMockup =
-  '<div class="superthincr-configuration-mockup"><img alt="Laptop mockup" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b11a858032b0de109316051_6b11a21f1d83d2e927fd5166_4.avif" loading="lazy" class="superthincr-configuration-mockup-base"><div class="superthincr-configuration-screen"><img alt="Eightfold approval center screen" src="/assets/eightfold-ui-approval-center.png" loading="lazy"></div><span class="superthincr-configuration-notch" aria-hidden="true"></span></div>';
+  '<div class="superthincr-configuration-mockup"><img alt="Laptop mockup" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b11a858032b0de109316051_6b11a21f1d83d2e927fd5166_4.avif" loading="lazy" class="superthincr-configuration-mockup-base"><div class="superthincr-configuration-screen"><img alt="Eightfold approval center screen" src="/assets/eightfold-ui-approval-center.png" loading="lazy"><div class="superthincr-approval-footer" aria-hidden="true"><span>Role : Creator</span><span class="superthincr-approval-footer-actions"><span class="superthincr-approval-footer-action">✎&nbsp; Edit offer</span><span class="superthincr-approval-footer-action is-primary">▣&nbsp; Candidate response</span></span></div></div><span class="superthincr-configuration-notch" aria-hidden="true"></span></div>';
 
 const hrWorkCyclesBuiltForGrowthReplacement =
   '<div class="superthincr-built-growth-composite"><img alt="Eightfold position calibration workflow" src="/assets/eightfold-ui-layout-two-page.png" width="12480" height="7200" loading="lazy" class="superthincr-built-growth-composite-base is-left"><img alt="" aria-hidden="true" src="/assets/eightfold-ui-layout-two-page.png" width="12480" height="7200" loading="lazy" class="superthincr-built-growth-composite-base is-right"></div>';
