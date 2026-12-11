@@ -275,12 +275,13 @@ const hrWorkCyclesAboutPanelStyles = `
 }
 .cs-web-design_images-rich-text .superthincr-configuration-screen img {
   border-radius: 0;
-  filter: contrast(1.08) saturate(1.02);
+  filter: contrast(1.16) saturate(1.05);
   height: 100% !important;
   image-rendering: -webkit-optimize-contrast;
   object-fit: cover;
-  object-position: top center;
-  transform: none;
+  object-position: top left;
+  transform: scale(1.42);
+  transform-origin: top left;
   width: 100% !important;
 }
 .superthincr-approval-footer {
