@@ -214,13 +214,13 @@ const hrWorkCyclesAboutPanelStyles = `
 }
 .superthincr-built-growth-screen {
   box-shadow: 16px 0 0 #fff;
-  height: 77%;
-  left: 4.8%;
-  max-width: 305px;
+  height: 77.055556%;
+  left: 5.032051%;
+  max-width: 1339px;
   overflow: hidden;
   position: absolute;
-  top: 23%;
-  width: 47.2% !important;
+  top: 22.944444%;
+  width: 42.916667% !important;
   z-index: 1;
 }
 .cs-web-design_images-rich-text .superthincr-built-growth-screen img {
@@ -314,7 +314,7 @@ const hrWorkCyclesConfigurationMockup =
   '<div class="superthincr-configuration-mockup"><img alt="Laptop mockup" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b11a858032b0de109316051_6b11a21f1d83d2e927fd5166_4.avif" loading="lazy" class="superthincr-configuration-mockup-base"><div class="superthincr-configuration-screen"><img alt="Eightfold position template configuration screen" src="/assets/eightfold-ui-configuration.png" loading="lazy"></div><span class="superthincr-configuration-notch" aria-hidden="true"></span></div>';
 
 const hrWorkCyclesBuiltForGrowthReplacement =
-  '<div class="superthincr-built-growth-composite"><img alt="HRWorkCycles website layouts" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b11a858032b0de109316057_6b11a224933e79e2e96cf126_5.avif" loading="lazy" class="superthincr-built-growth-composite-base"><div class="superthincr-built-growth-screen"><img alt="Eightfold calibration and position workflow" src="/assets/eightfold-calibration-screen-full.png" width="305" loading="lazy"></div></div>';
+  '<div class="superthincr-built-growth-composite"><img alt="HRWorkCycles website layouts" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b11a858032b0de109316057_6b11a224933e79e2e96cf126_5.avif" loading="lazy" class="superthincr-built-growth-composite-base"><div class="superthincr-built-growth-screen"><img alt="Eightfold calibration and position workflow" src="/assets/eightfold-calibration-screen-full.png" width="1339" loading="lazy"></div></div>';
 
 function removeElementWithClass(html, tagName, className) {
   const escapedClass = className.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
