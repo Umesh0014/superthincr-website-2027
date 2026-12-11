@@ -391,7 +391,10 @@ const hrWorkCyclesBuiltForGrowthReplacement =
   '<div class="superthincr-built-growth-composite"><img alt="Eightfold position calibration workflow" src="/assets/eightfold-ui-layout-two-page.png" width="12480" height="7200" loading="lazy" class="superthincr-built-growth-composite-base is-left"><img alt="" aria-hidden="true" src="/assets/eightfold-ui-layout-two-page.png" width="12480" height="7200" loading="lazy" class="superthincr-built-growth-composite-base is-right"></div>';
 
 const hrWorkCyclesWorkflowGrid =
-  '<figure class="superthincr-workflow-grid w-richtext-figure-type-image w-richtext-align-fullwidth" data-rt-type="image" data-rt-align="fullwidth"><div><img alt="Eightfold recruitment workflow interface overview" src="/assets/eightfold-workflow-grid.png" width="4096" height="2362" loading="lazy"></div></figure>';
+  '<div class="w-layout-blockcontainer cs-container-new w-container superthincr-workflow-grid-container"><figure class="superthincr-workflow-grid w-richtext-figure-type-image w-richtext-align-fullwidth" data-rt-type="image" data-rt-align="fullwidth"><div><img alt="Eightfold recruitment workflow interface overview" src="/assets/eightfold-workflow-grid.png" width="4096" height="2362" loading="lazy"></div></figure></div>';
+
+const hrWorkCyclesResultsSection =
+  '<section class="cs-results-section cs-section"><div class="cs-container-new cs-results-container"><div class="cs-brackets-title-wrapper cs-results-title"><div class="cs-brackets-title-decoration cs-design-system-title-brackets">{/}</div><div class="cs-brackets-title-rich-text cs-results-title w-richtext"><h2><strong><em>Results &amp; impact</em></strong></h2></div></div><div class="collection-list-wrapper-4 w-dyn-list"><div role="list" class="cs-results_grid w-dyn-items"><div role="listitem" class="cs-results_card-wrapper w-dyn-item"><div style="background-color:#f1f8ff" class="cs-results_card"><h3 class="cs-results_card-heading">35%</h3><h4 class="cs-results_card-subheading">FASTER HIRING TARGET</h4><p class="cs-results_card-text">Designed to reduce hiring time through automated workflows, streamlined approvals and offer generation.</p></div></div><div role="listitem" class="cs-results_card-wrapper w-dyn-item"><div style="background-color:#f1f8ff" class="cs-results_card"><h3 class="cs-results_card-heading">5 → 1</h3><h4 class="cs-results_card-subheading">UNIFIED HIRING EXPERIENCE</h4><p class="cs-results_card-text">Consolidated fragmented recruitment workflows into one connected enterprise platform.</p></div></div><div role="listitem" class="cs-results_card-wrapper w-dyn-item"><div style="background-color:#f1f8ff" class="cs-results_card"><h3 class="cs-results_card-heading">2+</h3><h4 class="cs-results_card-subheading">BETA CUSTOMER ADOPTION</h4><p class="cs-results_card-text">Initially rolled out to two enterprise customers under NDA, alongside Eightfold’s internal recruitment team.</p></div></div><div role="listitem" class="cs-results_card-wrapper w-dyn-item"><div style="background-color:#f1f8ff" class="cs-results_card"><h3 class="cs-results_card-heading">4</h3><h4 class="cs-results_card-subheading">EXISTING CUSTOMER REQUESTS</h4><p class="cs-results_card-text">Four existing customers expressed interest in the ATS, demonstrating early demand and upselling potential.</p></div></div></div></div></div></section>';
 
 function removeElementWithClass(html, tagName, className) {
   const escapedClass = className.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -439,32 +442,6 @@ function appendToElementWithClass(html, tagName, className, markup) {
 
     if (depth === 0) {
       return html.slice(0, match.index) + markup + html.slice(match.index);
-    }
-  }
-
-  throw new Error(`Could not find closing </${tagName}> for .${className}`);
-}
-
-function insertAfterElementWithClass(html, tagName, className, markup) {
-  const escapedClass = className.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const openingTag = new RegExp(
-    `<${tagName}\\b[^>]*\\bclass=(['"])[^>]*?\\b${escapedClass}\\b[^>]*?\\1[^>]*>`,
-    'i',
-  );
-  const openingMatch = openingTag.exec(html);
-  if (!openingMatch) return html;
-
-  const tag = new RegExp(`<\\/?${tagName}\\b[^>]*>`, 'gi');
-  tag.lastIndex = openingMatch.index;
-  let depth = 0;
-  let match;
-
-  while ((match = tag.exec(html))) {
-    if (match[0].startsWith('</')) depth -= 1;
-    else depth += 1;
-
-    if (depth === 0) {
-      return html.slice(0, tag.lastIndex) + markup + html.slice(tag.lastIndex);
     }
   }
 
@@ -620,9 +597,26 @@ function removeHrWorkCyclesSections(html) {
   );
   updated = removeElementWithClass(
     updated,
+    'div',
+    'superthincr-workflow-grid-container',
+  );
+  updated = removeElementWithClass(
+    updated,
     'figure',
     'superthincr-workflow-grid',
   );
+  const resultsMarker = '<!--superthincr-results-marker-->';
+  if (updated.includes(hrWorkCyclesResultsSection)) {
+    updated = updated.replace(hrWorkCyclesResultsSection, resultsMarker);
+  }
+  updated = updated.replaceAll(hrWorkCyclesResultsSection, '');
+  while (updated.includes('class="cs-results_card-wrapper')) {
+    updated = removeElementWithClass(
+      updated,
+      'div',
+      'cs-results_card-wrapper',
+    );
+  }
   updated = updated
     .replace(/<style data-superthincr-hr-hero>[\s\S]*?<\/style>/, '')
     .replace(
@@ -681,34 +675,29 @@ function removeHrWorkCyclesSections(html) {
     /<img\b(?=[^>]*6b11a858032b0de109316054_6b11a21445b6f352240c859f_Frame%25201991422618\.avif)[^>]*>/,
     hrWorkCyclesOfferCreationImage,
   );
-  if (updated.includes('class="superthincr-configuration-mockup"')) {
-    updated = updated.replace(
-      /<div class="superthincr-configuration-mockup">[\s\S]*?<span class="superthincr-configuration-notch" aria-hidden="true"><\/span><\/div>/,
-      hrWorkCyclesConfigurationMockup,
-    );
-  } else {
+  if (!updated.includes('class="superthincr-configuration-mockup"')) {
     updated = updated.replace(
       /<img\b(?=[^>]*6b11a858032b0de109316051_6b11a21f1d83d2e927fd5166_4\.avif)[^>]*>/,
       hrWorkCyclesConfigurationMockup,
     );
   }
-  if (updated.includes('class="superthincr-built-growth-composite"')) {
-    updated = updated.replace(
-      /<div class="superthincr-built-growth-composite">[\s\S]*?<\/div><\/div>/,
-      hrWorkCyclesBuiltForGrowthReplacement,
-    );
-  } else {
+  if (!updated.includes('class="superthincr-built-growth-composite"')) {
     updated = updated.replace(
       /<img\b(?=[^>]*6b11a858032b0de109316057_6b11a224933e79e2e96cf126_5\.avif)[^>]*>/,
       hrWorkCyclesBuiltForGrowthReplacement,
     );
   }
-  updated = insertAfterElementWithClass(
-    updated,
-    'div',
-    'cs-web-design_images-rich-text',
-    hrWorkCyclesWorkflowGrid,
-  );
+  if (updated.includes(resultsMarker)) {
+    updated = updated.replace(
+      resultsMarker,
+      `${hrWorkCyclesWorkflowGrid}${hrWorkCyclesResultsSection}`,
+    );
+  } else {
+    updated = updated.replace(
+      '<section class="cs-section is-dark',
+      `${hrWorkCyclesWorkflowGrid}${hrWorkCyclesResultsSection}<section class="cs-section is-dark`,
+    );
+  }
   updated = updated
     .replace(
       /class="cs-section is-dark superthincr-related-cases-dimmed"(?:\s+inert)?(?:\s+aria-disabled="true")?/,
