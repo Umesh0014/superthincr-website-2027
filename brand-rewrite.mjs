@@ -138,11 +138,11 @@ const sintaCasePolishStyles = `
 .superthincr-sinta-case .cs_subhero-banner {
   background: #eef0f3;
   border: 1px solid rgba(20, 21, 21, 0.08);
-  border-radius: 1.25rem;
+  border-radius: 20px;
   box-shadow:
     0 2px 4px rgba(20, 21, 21, 0.06),
     0 28px 72px rgba(20, 21, 21, 0.14);
-  clip-path: inset(0 round 1.25rem);
+  clip-path: inset(0 round 20px);
   display: block;
 }
 .superthincr-sinta-case .cs_subhero-cards {
