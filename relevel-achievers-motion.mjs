@@ -191,7 +191,7 @@ const svg = (w, h, body, a = '#5a5cff', b = '#8f7dff') => `<?xml version="1.0" e
 // ---------- Real Relevel screens (rendered from the Mobile Web canvas, names and photos replaced) ----------
 const SRC = path.join(root, 'assets-src/relevel-achievers');
 const jpg = (n) => `data:image/jpeg;base64,${fs.readFileSync(path.join(SRC, `${n}.jpg`)).toString('base64')}`;
-const H = { 76: 1072, 77: 950, 140: 1395, 143: 1395, 153: 795, 167: 3496, 203: 1431, 210: 896, 112: 1614, 221: 760, 228: 945, 195: 384 };
+const H = { 219: 760, 76: 1072, 77: 950, 140: 1395, 143: 1395, 153: 795, 167: 3496, 203: 1431, 210: 896, 112: 1614, 221: 760, 228: 945, 195: 384 };
 const W = { 210: 424 };
 let kf = '';
 // A phone showing one real screen (360 wide); long screens scroll slowly inside the phone.
@@ -243,4 +243,8 @@ frame('about-3', 3120, 1800, () => `${realPhone(620, 380, 1.7, -8, 76)}${realPho
 frame('row-1', 3120, 1200, () => `${realPhone(560, 160, 1.6, 0, 77)}${realPhone(1270, 110, 1.6, 0, 143, 1)}${realPhone(1980, 160, 1.6, 0, 153, 2)}`, '#e3e0ff', '#cfd9ff');
 frame('row-2', 3120, 1200, () => `${realPhone(760, 140, 1.6, 0, 210)}${realPhone(1780, 140, 1.6, 0, 228, 1)}`, '#ffe9d6', '#ffd2e4');
 frame('results', 3120, 1800, () => `${realPhone(620, 260, 1.8, -6, 112)}${realPhone(1260, 160, 1.9, 0, 221, 1)}${realPhone(1940, 260, 1.8, 6, 167, 2)}`, '#d9f5ea', '#bfe5ff');
+// Wireframing: a flat row of early-flow screens (old onboarding + experiment boards), like the reference row of cards.
+{ kf = ''; const cards = [219, 228, 221, 112, 203].map((n, i) => { const w = 520, h = H[n] * (w / 360); const x = 150 + i * 580, id = ++uid;
+  return `<g transform="translate(${x} 200)"><rect width="${w}" height="1400" rx="36" fill="#ffffff" filter="url(#sh)"/><clipPath id="wf${id}"><rect width="${w}" height="1400" rx="36"/></clipPath><g clip-path="url(#wf${id})"><image href="${jpg(n)}" width="${w}" height="${h}" preserveAspectRatio="none"/></g></g>`; }).join('');
+  out('wireframes', svgReal(3120, 1800, `<g class="float">${cards}</g>`, '#eef0ff', '#dfe4ff')); }
 console.log('wrote relevel-achievers-{hero,achievers,recently-hired,leaderboard,referral,trio}.svg');
