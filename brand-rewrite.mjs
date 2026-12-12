@@ -1097,6 +1097,10 @@ export function applyBranding(
       '<p class="cs_about-details">Sinta lets HR teams hire faster and smarter by streamlining the interview process with customizable templates, AI-powered tools, and recorded video transcripts.</p>',
       '<p class="cs_about-details">Redesigned Eightfold’s Talent Acquisition Dashboards for four distinct hiring roles. Personalised insights and actionable recommendations help teams identify bottlenecks and make faster hiring decisions.</p>',
     );
+    branded = branded.replace(
+      /<div class="cs_subhero-image-grid w-richtext">[\s\S]*?<\/div>(?=<\/div><\/div><\/section><section class="cs_section-ba">)/,
+      '',
+    );
   }
 
   if (branded.includes('data-superthincr-brand')) {
