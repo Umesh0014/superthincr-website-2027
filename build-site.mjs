@@ -10,7 +10,8 @@ import { EMAIL, INDUSTRIES, COMPANIES, CASES } from './site.config.mjs';
 
 const root = path.dirname(new URL(import.meta.url).pathname);
 const DIST = path.join(root, 'dist');
-const OUT = path.join(root, 'public');
+// Vercel builds from the project's root directory (dist/), so write next to the working directory.
+const OUT = path.join(process.cwd(), 'public');
 const STATIC = path.join(root, 'site-static');
 const YEAR = 2026;
 

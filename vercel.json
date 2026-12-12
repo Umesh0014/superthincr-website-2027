@@ -1,5 +1,5 @@
 {
-  "buildCommand": "node build-site.mjs",
+  "buildCommand": "if [ -f ../build-site.mjs ]; then node ../build-site.mjs; else node build-site.mjs; fi",
   "outputDirectory": "public",
   "installCommand": "",
   "framework": null
