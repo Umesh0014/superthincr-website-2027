@@ -1089,6 +1089,10 @@ export function applyBranding(
         /<div class="cs_subhero-label">[^<]*<\/div>(?=\s*<div class="cs_subhero-card-value is-hidden">MVP Design, UI\/UX<\/div>)/,
         '<div class="cs_subhero-label">Status</div>',
       );
+    branded = branded.replace(
+      /<div class="cs_subhero-cards">[\s\S]*?<div class="cs_subhero-about">/,
+      '<div class="cs_subhero-cards"><div class="cs_subhero-card"><div class="cs_subhero-label">Industry</div><div class="cs_subhero-card-value">HR tech · Analytics</div></div><div class="cs_subhero-card"><div class="cs_subhero-label">Role</div><div class="cs_subhero-card-value">Principal product designer</div></div><div class="cs_subhero-card"><div class="cs_subhero-label">Time</div><div class="cs_subhero-card-value">24 weeks</div></div><div class="cs_subhero-card"><div class="cs_subhero-label">Status</div><div class="cs_subhero-card-value">Customer-validated</div></div></div><div class="cs_subhero-about">',
+    );
   }
 
   if (branded.includes('data-superthincr-brand')) {
