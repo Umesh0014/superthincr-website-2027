@@ -1072,6 +1072,23 @@ export function applyBranding(
         '<div role="listitem" class="cs_hero-tag w-dyn-item"><a aria-label="case services link" href="/services/graphic-design" class="cs_case-tag">Graphic Design</a></div>',
         '',
       );
+    branded = branded
+      .replace(
+        /<div class="cs_subhero-label">[^<]*<\/div>(?=\s*<img[^>]*class="cs_subhero-card-logo")/,
+        '<div class="cs_subhero-label">Industry</div>',
+      )
+      .replace(
+        /<div class="cs_subhero-label">[^<]*<\/div>(?=\s*<div class="cs_subhero-card-value is-hidden">HR, SaaS<\/div>)/,
+        '<div class="cs_subhero-label">Role</div>',
+      )
+      .replace(
+        /<div class="cs_subhero-label">[^<]*<\/div>(?=\s*<div class="cs_subhero-card-value">Netherlands<\/div>)/,
+        '<div class="cs_subhero-label">Time</div>',
+      )
+      .replace(
+        /<div class="cs_subhero-label">[^<]*<\/div>(?=\s*<div class="cs_subhero-card-value is-hidden">MVP Design, UI\/UX<\/div>)/,
+        '<div class="cs_subhero-label">Status</div>',
+      );
   }
 
   if (branded.includes('data-superthincr-brand')) {
