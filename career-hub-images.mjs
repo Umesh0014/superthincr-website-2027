@@ -45,6 +45,22 @@ const flow = (w, h, fs = 30) => {
   <div style="position:absolute;left:5%;right:5%;top:50%;height:3px;background:linear-gradient(90deg,${ACC},${MINT})"></div>
   ${cols.map((c, i) => `<div style="display:flex;flex-direction:column;gap:${fs * 0.7}px;z-index:1">${c.map((n, j) => `<div style="padding:${fs * 0.55}px ${fs}px;border-radius:999px;font-size:${fs}px;font-weight:600;white-space:nowrap;${j === 0 ? `background:${colors[i]};color:${colors[i] === MINT ? INK : '#fff'}` : 'border:2px solid #3a3a44;color:#c9c9d3;background:#141418'}">${n}</div>`).join('')}</div>`).join('')}</div>`;
 };
+
+// vertical versions for phones (shown full width, no sideways swipe)
+const flowV = () => {
+  const steps = [['Sign in', ['Welcome']], ['Import public career info', ['Review experience', 'Education']], ['Skills', ['Suggested skills']],
+    ['Goals', ['Career interests']], ['Preferences', ['Profile visibility']], ['Home feed', ['Jobs', 'Projects', 'Courses', 'Mentors']]];
+  const col = [ '#2a2a30', ACC, '#2a2a30', MINT, '#2a2a30', ACC ];
+  return `<div class="stage" style="background:${INK};padding:80px 70px">
+  <div class="c" style="left:104px;top:120px;bottom:300px;width:4px;background:linear-gradient(${ACC},${MINT})"></div>
+  ${steps.map(([h, subs], i) => `<div style="position:relative;margin-bottom:46px;padding-left:100px">
+    <span style="position:absolute;left:22px;top:18px;width:28px;height:28px;border-radius:50%;background:${col[i] === '#2a2a30' ? '#fff' : col[i]};border:6px solid ${INK}"></span>
+    <div style="display:inline-block;padding:16px 30px;border-radius:999px;font-size:40px;font-weight:600;background:${col[i]};color:${col[i] === MINT ? INK : '#fff'}">${i + 1}. ${h}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:16px">${subs.map((x) => `<span style="padding:12px 24px;border-radius:999px;border:2px solid #3a3a44;color:#c9c9d3;font-size:32px;font-weight:500">${x}</span>`).join('')}</div></div>`).join('')}</div>`;
+};
+const compV = () => `<div class="stage" style="background:#fff;padding:10px 0">${competitors.map(([h, ok, bad]) => `<div style="margin:0 0 28px;border-radius:28px;overflow:hidden;border:2px solid #e6e7f2">
+  <div style="background:${INK};color:#fff;font-size:42px;font-weight:600;padding:24px 32px">${h}</div>
+  <div style="padding:22px 32px;font-size:32px;line-height:1.4;color:${INK}"><b style="color:${ACC}">Works:</b> ${ok.join('. ')}.<br><b style="color:#d4493a">Falls short:</b> ${bad.join('. ')}.</div></div>`).join('')}</div>`;
 const slots = {
   // hero background glow
   'hero-bg': [3360, 1800, `<div class="stage" style="background:${INK}"><div class="c" style="inset:0;background:${glow('rgba(59,59,245,.85)', 'rgba(127,224,200,.35)')};filter:blur(40px)"></div></div>`],
@@ -64,10 +80,10 @@ const slots = {
     <img class="scr c" src="${src('onboarding-almost-there')}" style="left:50%;top:52%;transform:translate(-50%,-50%);width:2760px;height:1725px;border:22px solid #16161a;border-radius:44px"></div>`],
   'process': [3120, 860, flow(3120, 860, 34)],
   'competitors': [3120, 1218, table(competitors, ['Category', 'What works', 'What falls short'], 3120)],
-  'competitors-375': [1344, 1136, table(competitors.map((r) => [r[0], r[1].slice(0, 1), r[2]]), ['Category', 'Works', 'Falls short'], 1344)],
+  'competitors-375': [1000, 1420, compV()],
   'app-flow': [3120, 1395, flow(3120, 1395, 40)],
   'app-flow-768': [1792, 802, flow(1792, 802, 22)],
-  'app-flow-375': [1830, 801, flow(1830, 801, 22)],
+  'app-flow-375': [1000, 1340, flowV()],
   'wireframes': [3120, 1801, tiltGrid(['home-tasks', 'marketplace-post-project', 'home-my-activities', 'onboarding-review-experience', 'planner-career-paths-top', 'home-company-updates', 'marketplace-position-leads', 'home-team-culture'], { bg: '#d9dcec', gray: true, w: 880 })],
   'marketplace-pair': [3120, 1201, `<div class="stage" style="background:${SOFT};display:flex;gap:60px;align-items:center;justify-content:center">
     <img class="scr" src="${src('marketplace-project-matches')}" style="width:1450px;height:1000px;object-position:left top">

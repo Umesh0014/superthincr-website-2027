@@ -66,6 +66,9 @@ function build(c) {
         (vid.webm ? `<source src="${vid.webm}" type="video/webm">` : '') + `<source src="${vid.mp4}" type="video/mp4"></video>`;
     } else if (mine) {
       tag = tag.replace(/\s(srcset|sizes)="[^"]*"/g, '').replace(/src="[^"]*"/, `src="${mine}"`);
+      // optional phone-only art direction for this slot
+      const mob = c.mobileImages && c.mobileImages[i];
+      if (mob) tag = `<picture><source media="(max-width: 767px)" srcset="${mob}">${tag}</picture>`;
     } else if (!/class="[^"]*(icon|logo|arrow|bg|gradient)/i.test(tag)) {
       tag = tag.replace(/<img\b/, '<img data-st-placeholder="true" style="filter:grayscale(1);opacity:.18"');
     }
