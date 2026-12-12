@@ -1105,6 +1105,10 @@ export function applyBranding(
       'While our client initially considered separate user flows for each role, our design solution focused on a unified experience. We combined different roles into one flow, catering to managers, HR specialists, and tech experts who conduct technical interviews.',
       'We designed four role-based dashboards that surface urgent tasks, highlight hiring bottlenecks and provide one-click access to underlying data, helping teams make faster, more informed decisions.',
     );
+    branded = branded.replace(
+      '<img id="" alt="__wf_reserved_inherit" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b16ca0ff6a7da328070918a_6b169e67301f19d50568292f_66d96c2704acd8a5d02bbffa_66d96b470511b1f119b58341_1691.avif" width="auto" height="auto" loading="lazy">',
+      '<img id="" alt="Moodboard featuring an Eightfold mobile talent acquisition dashboard" src="/assets/sinta-moodboard-mobile-dashboard.png" width="auto" height="auto" loading="lazy">',
+    );
     branded = branded
       .replace(
         /<h2 id="">Process<\/h2>[\s\S]*?(?=<h2 id="">Wireframing<\/h2>)/,
