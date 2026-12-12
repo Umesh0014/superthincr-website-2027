@@ -103,4 +103,18 @@ function build(c) {
 }
 
 const file = path.join(root, 'cs-works-pages.json');
-for (const c of JSON.parse(fs.readFileSync(file, 'utf8'))) console.log('built', build(c));
+// Visual factory overlay: factory/cases/<slug>.slots.json ({images, videos, mobileImages, drop}) overrides the slots of a case.
+function overlay(c) {
+  const f = path.join(root, 'factory/cases', c.slug + '.slots.json');
+  if (!fs.existsSync(f)) return c;
+  const o = JSON.parse(fs.readFileSync(f, 'utf8'));
+  const images = { ...(c.images || {}) }, videos = { ...(c.videos || {}) }, mobileImages = { ...(c.mobileImages || {}) };
+  for (const [k, v] of Object.entries(o.images || {})) { images[k] = v; delete videos[k]; }
+  for (const [k, v] of Object.entries(o.videos || {})) { videos[k] = v; }
+  for (const [k, v] of Object.entries(o.mobileImages || {})) { if (v) mobileImages[k] = v; else delete mobileImages[k]; }
+  for (const k of o.dropMobile || []) delete mobileImages[k];
+  return { ...c, images, videos, mobileImages, inserts: [...(c.inserts || []), ...(o.inserts || [])] };
+}
+const onlyIdx = process.argv.indexOf('--only');
+const only = onlyIdx > 0 ? process.argv[onlyIdx + 1].split(',') : null;
+for (const c of JSON.parse(fs.readFileSync(file, 'utf8'))) if (!only || only.includes(c.slug)) console.log('built', build(overlay(c)));
