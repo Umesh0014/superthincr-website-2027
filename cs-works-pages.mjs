@@ -67,6 +67,12 @@ function build(c) {
   });
   edits.sort((x, y) => y.start - x.start).forEach((e) => { seg = seg.slice(0, e.start) + e.rep + seg.slice(e.end); });
   html = html.slice(0, a) + seg + html.slice(b);
+  // optional extra blocks (e.g. proof cards), inserted before a marker string inside the page
+  for (const ins of c.inserts || []) {
+    const i = html.indexOf(ins.before);
+    if (i < 0) throw new Error(`${c.slug}: insert marker not found: ${ins.before}`);
+    html = html.slice(0, i) + ins.html + html.slice(i);
+  }
   // 3) head
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${enc(c.title)} | Superthincr</title>`);
   html = html.replace(/(<meta content=")[^"]*(" name="description")/, `$1${enc(c.description)}$2`);
