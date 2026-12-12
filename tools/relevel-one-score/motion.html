@@ -1,0 +1,61 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Montserrat:wght@700&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{width:1962px;height:824px;overflow:hidden;background:#09081a;font-family:Figtree,sans-serif;-webkit-font-smoothing:antialiased}
+.glow{position:absolute;border-radius:50%;filter:blur(130px)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(140,130,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(140,130,255,.06) 1px,transparent 1px);background-size:80px 80px}
+.phone{position:absolute;border-radius:58px;padding:13px;background:linear-gradient(150deg,#3a33a8 0%,#151233 30%,#0b0a1c 70%,#2d2790 100%);box-shadow:0 0 0 2px rgba(140,130,255,.55) inset,0 60px 120px rgba(0,0,0,.55),0 0 80px rgba(79,68,224,.25)}
+.phone .s{width:100%;height:100%;border-radius:45px;overflow:hidden;background:#fff;position:relative}
+.phone .s img{width:100%;display:block;position:absolute;top:0;left:0}
+.chip{position:absolute;display:flex;align-items:center;gap:12px;padding:16px 26px;border-radius:999px;background:#151233;border:2px solid rgba(140,130,255,.45);color:#e9e7ff;font-weight:600;font-size:26px;white-space:nowrap}
+.chip .d{width:14px;height:14px;border-radius:50%;background:rgba(140,130,255,.5)}
+.chip.on{background:#4F44E0;border-color:#8d85ff;color:#fff}.chip.on .d{background:#7fe0c8}
+.score{position:absolute;left:1340px;top:150px;width:500px;height:500px}
+.score .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+.score .num b{font-size:150px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.score .num span{font-size:30px;opacity:.7;margin-top:6px}
+.badge{position:absolute;left:1440px;top:650px;padding:18px 34px;border-radius:999px;background:#4F44E0;border:2px solid #8d85ff;color:#fff;font-size:34px;font-weight:700}
+.logos{position:absolute;left:1310px;top:250px;display:grid;grid-template-columns:repeat(3,170px);gap:22px}
+.logos img{width:170px;height:170px;object-fit:contain;background:#000;border-radius:28px;box-shadow:0 0 0 2px rgba(140,130,255,.35),0 20px 40px rgba(0,0,0,.5)}
+.cap{position:absolute;left:1310px;top:180px;color:#d9d6ff;font-size:34px;font-weight:600}
+.wm{position:absolute;left:110px;top:90px;color:#fff;font-family:Montserrat,sans-serif;font-weight:700;font-size:44px}
+.wm small{display:block;font-family:Figtree;font-weight:500;font-size:17px;opacity:.75;margin-top:2px}
+</style></head><body>
+<div class="glow" style="left:-250px;top:420px;width:1400px;height:700px;background:#4F44E0;opacity:.9"></div>
+<div class="glow" id="g2" style="left:1300px;top:-300px;width:900px;height:600px;background:#7a6cff;opacity:.45"></div>
+<div class="grid"></div>
+<div class="wm">Relevel<small>by Unacademy</small></div>
+<div id="p1" class="phone" style="left:440px;top:70px;width:380px;height:800px"><div class="s"><img id="p1a" src="/tmp/rl/out/60.png"><img id="p1b" src="/tmp/rl/out/64.png"><img id="p1c" src="/tmp/rl/out/120.png"></div></div>
+<div id="p2" class="phone" style="left:860px;top:110px;width:380px;height:800px"><div class="s"><img src="/tmp/rl/out/112.png"></div></div>
+<div id="chips"></div>
+<div class="score" id="score"><svg width="500" height="500" viewBox="0 0 500 500"><circle cx="250" cy="250" r="210" stroke="rgba(140,130,255,.18)" stroke-width="26" fill="none"/><circle id="arc" cx="250" cy="250" r="210" stroke="#7fe0c8" stroke-width="26" fill="none" stroke-linecap="round" transform="rotate(-90 250 250)" stroke-dasharray="1319.5" stroke-dashoffset="1319.5"/><circle cx="250" cy="40" r="7" fill="#fff" id="cut" transform="rotate(180 250 250)"/></svg><div class="num"><b id="n">0</b><span>Relevel score / 1000</span></div></div>
+<div class="badge" id="badge">✓ Qualified · 500+</div>
+<div class="cap" id="cap">Profile goes to 800+ hiring partners</div>
+<div class="logos" id="logos"><img src="/tmp/mw/i49.png"><img src="/tmp/mw/i54.png"><img src="/tmp/mw/i52.png"><img src="/tmp/mw/i55.png"><img src="/tmp/mw/i51.png"><img src="/tmp/mw/i58.png"></div>
+<script>
+const steps=['Choose a track','Book a slot','Take the test','Get your score','Meet recruiters'];
+const chips=document.getElementById('chips');
+steps.forEach((s,i)=>{const d=document.createElement('div');d.className='chip';d.id='c'+i;d.innerHTML='<i class="d"></i>'+s;d.style.left=(110+i*0)+'px';d.style.top=(250+i*92)+'px';chips.appendChild(d)});
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const ease=(x)=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const seg=(t,a,b)=>ease((t-a)/(b-a));
+window.setT=(t)=>{ // t in seconds, loop 8s
+  const T=8;
+  const inA=seg(t,0,.8), outA=1-seg(t,7.3,8);
+  const p1=document.getElementById('p1'),p2=document.getElementById('p2');
+  p1.style.transform=`translateY(${(1-inA)*500}px) rotate(${-8+(1-inA)*-6}deg)`;p1.style.opacity=inA*outA;
+  document.getElementById('p1b').style.opacity=seg(t,1.6,1.9);document.getElementById('p1c').style.opacity=seg(t,2.4,2.7);
+  const p2a=seg(t,2.6,3.4);p2.style.transform=`translateY(${(1-p2a)*520}px) rotate(${6+(1-p2a)*8}deg)`;p2.style.opacity=p2a*outA;
+  steps.forEach((s,i)=>{const c=document.getElementById('c'+i);const a=seg(t,.4+i*.12,.9+i*.12);c.style.opacity=a*outA;c.style.transform=`translateX(${(1-a)*-40}px)`;
+    const on=[1.0,1.8,2.6,3.6,5.0][i];c.classList.toggle('on',t>=on)});
+  // score
+  const sc=document.getElementById('score');const sa=seg(t,3.2,3.7);const so=1-seg(t,4.9,5.3);sc.style.opacity=sa*so;sc.style.transform=`scale(${.85+.15*sa})`;
+  const v=seg(t,3.4,4.5);document.getElementById('n').textContent=Math.round(970*v);
+  document.getElementById('arc').setAttribute('stroke-dashoffset',1319.5*(1-.97*v));
+  const b=document.getElementById('badge');const ba=seg(t,4.2,4.5)*(1-seg(t,4.9,5.3));b.style.opacity=ba;b.style.transform=`scale(${.7+.3*ba})`;
+  const lg=document.getElementById('logos'),cap=document.getElementById('cap');
+  [...lg.children].forEach((im,i)=>{const a=seg(t,5.2+i*.1,5.6+i*.1)*outA;im.style.opacity=a;im.style.transform=`translateY(${(1-a)*40}px)`});
+  cap.style.opacity=seg(t,5.1,5.5)*outA;
+  document.getElementById('g2').style.transform=`translate(${Math.sin(t/T*Math.PI*2)*120}px,${Math.cos(t/T*Math.PI*2)*60}px)`;
+};
+setT(0);
+</script></body></html>
