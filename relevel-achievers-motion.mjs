@@ -188,26 +188,50 @@ const svg = (w, h, body, a = '#5a5cff', b = '#8f7dff') => `<?xml version="1.0" e
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="Relevel achievers, recently hired and leaderboard screens">${defs(w, h, a, b)}
 <g clip-path="url(#frame)"><rect width="${w}" height="${h}" fill="url(#bg)"/>${body}</g></svg>`;
 
+// ---------- Real Relevel screens (rendered from the Mobile Web canvas, names and photos replaced) ----------
+const SRC = path.join(root, 'assets-src/relevel-achievers');
+const jpg = (n) => `data:image/jpeg;base64,${fs.readFileSync(path.join(SRC, `${n}.jpg`)).toString('base64')}`;
+const H = { 76: 1072, 77: 950, 140: 1395, 143: 1395, 153: 795, 167: 3496, 203: 1431, 210: 896, 112: 1614, 221: 760, 228: 945, 195: 384 };
+const W = { 210: 424 };
+let kf = '';
+// A phone showing one real screen (360 wide); long screens scroll slowly inside the phone.
+function realPhone(x, y, scale, rot, n, delay = 0) {
+  const id = ++uid, w = W[n] || 360, h = H[n] * (360 / w), view = 760;
+  const dist = Math.max(0, Math.round(h - view));
+  const dur = Math.max(8, Math.round(dist / 60) + 6);
+  if (dist) kf += `@keyframes sc${id}{0%,15%{transform:translateY(0)}55%,70%{transform:translateY(-${dist}px)}100%{transform:translateY(0)}}.sc${id}{animation:sc${id} ${dur}s cubic-bezier(.45,0,.25,1) ${delay}s infinite}`;
+  return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${scale})">
+    <rect x="-14" y="-14" width="388" height="${view + 28}" rx="54" fill="#1c1c22"/>
+    <rect x="-10" y="-10" width="380" height="${view + 20}" rx="50" fill="#3a3a44"/>
+    <rect x="-4" y="-4" width="368" height="${view + 8}" rx="46" fill="#0d0d10"/>
+    <clipPath id="rp${id}"><rect width="360" height="${view}" rx="42"/></clipPath>
+    <g clip-path="url(#rp${id})"><rect width="360" height="${view}" fill="#fafafa"/><g class="sc${id}"><image href="${jpg(n)}" width="360" height="${h}" preserveAspectRatio="none"/></g></g>
+  </g>`;
+}
+const svgReal = (w, h, body, a, b) => svg(w, h, body, a, b).replace('</style>', () => `${kf}</style>`);
+
 // Hero 1642 x 824, same frame as the reference hero image.
-out('hero', svg(1642, 824, `
+kf = '';
+out('hero', svgReal(1642, 824, `
   <path class="swoosh" d="M-40 700 C 240 560, 420 860, 700 700 S 1180 420, 1360 560 S 1640 360, 1700 120" stroke="#ffffff" stroke-opacity=".28" stroke-width="44" fill="none" stroke-linecap="round"/>
-  <g class="float2">${phone(150, 330, 0.78, -22, screenAchievers())}</g>
-  <g class="float">${phone(560, 170, 0.86, -9, screenRecentlyHired())}</g>
-  ${phone(960, 40, 0.98, -3, screenLeaderboard())}
-  ${toast(1250, 150, 'New offer · Backend', `${CITIES[0]} → Bengaluru`, 'toast1')}
-  ${toast(1250, 150, 'Moved up to #5', 'Backend · December', 'toast2')}`));
+  <g class="float2">${realPhone(170, 330, 0.95, -22, 76)}</g>
+  <g class="float">${realPhone(590, 160, 1.0, -9, 153, 1)}</g>
+  ${realPhone(1000, 40, 1.12, -3, 140, 2)}
+  ${toast(1250, 150, 'New offer · Business Development', 'Bidar → Bengaluru', 'toast1')}
+  ${toast(1250, 150, 'Moved up to #2', 'August leaderboard', 'toast2')}`, '#5a5cff', '#8f7dff'));
 
 // Section visuals 3120 x 1800 (reference section frame).
-const scene = (name, phones, a, b, extra = '') => out(name, svg(3120, 1800, `
+const scene = (name, phones, a, b, extra = '') => { kf = ''; const body = `
   <path class="swoosh" d="M-80 1500 C 600 1150, 900 1800, 1600 1450 S 2600 900, 3200 1100" stroke="#ffffff" stroke-opacity=".3" stroke-width="80" fill="none" stroke-linecap="round"/>
-  ${phones}${extra}`, a, b));
+  ${phones}${extra}`; out(name, svgReal(3120, 1800, body, a, b)); };
+const big = (x, n, d = 0, y = 130) => realPhone(x, y, 2.0, 0, n, d);
+const toastL = (x, y, a, b2) => toast(0, 0, a, b2, 'toast1').replace('translate(0 0)', `translate(${x} ${y}) scale(2.1)`);
 
-scene('achievers', `${phone(1060, 190, 1.68, 0, screenAchievers())}`, '#dcd8ff', '#b9c4ff',
-  `${toast(1820, 360, 'Hired at CRED', 'Backend Developer · Bidar', 'toast1')}`.replace('translate(1820 360)', 'translate(1820 360) scale(2.1)'));
-scene('recently-hired', `${phone(640, 190, 1.68, 0, screenRecentlyHired())}${phone(1820, 190, 1.68, 0, screenResult())}`, '#d9f5ea', '#bfe5ff');
-scene('leaderboard', `${phone(1060, 190, 1.68, 0, screenLeaderboard())}`, '#e3e0ff', '#cfd9ff',
-  `${toast(1820, 360, 'Moved up to #5', 'Backend · December', 'toast1')}`.replace('translate(1820 360)', 'translate(1820 360) scale(2.1)'));
-scene('referral', `${phone(1060, 190, 1.68, 0, screenResult())}`, '#ffe9d6', '#ffd2e4',
-  `${toast(1820, 360, 'Friend booked a test', 'Your invite worked', 'toast1')}`.replace('translate(1820 360)', 'translate(1820 360) scale(2.1)'));
-scene('trio', `<g class="float2">${phone(560, 260, 1.5, -6, screenAchievers())}</g>${phone(1360, 160, 1.6, 0, screenLeaderboard())}<g class="float">${phone(2180, 300, 1.5, 6, screenRecentlyHired())}</g>`, '#5a5cff', '#8f7dff');
+scene('achievers', `${big(700, 76)}${big(1700, 167, 1)}`, '#dcd8ff', '#b9c4ff', toastL(2380, 1380, 'Registered for the summit', 'Relevel Achievers Summit'));
+scene('leaderboard', `${big(700, 140)}${big(1700, 143, 2)}`, '#e3e0ff', '#cfd9ff', toastL(120, 220, 'Moved up to #2', 'August leaderboard'));
+scene('recently-hired', `${big(700, 153)}${big(1700, 112, 1)}`, '#d9f5ea', '#bfe5ff', toastL(2380, 260, 'Profile unlocked', 'Recruiters can now see you'));
+scene('referral', `${big(520, 203)}${realPhone(1320, 170, 2.0, 0, 228, 1)}${realPhone(2120, 130, 2.0, 0, 221, 2)}`, '#ffe9d6', '#ffd2e4');
+// Overview board of real screens, slow pan.
+kf = '';
+out('trio', svgReal(3120, 1800, `<g class="pan"><image href="${jpg('board')}" x="260" y="120" width="2600" height="2355" preserveAspectRatio="xMidYMin meet" filter="url(#sh)"/></g>`, '#5a5cff', '#8f7dff').replace('</style>', '.pan{animation:pan 22s ease-in-out infinite alternate}@keyframes pan{to{transform:translateY(-640px)}}</style>'));
 console.log('wrote relevel-achievers-{hero,achievers,recently-hired,leaderboard,referral,trio}.svg');
