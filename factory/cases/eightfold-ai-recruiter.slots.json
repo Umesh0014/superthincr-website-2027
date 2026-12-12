@@ -1,0 +1,79 @@
+{
+ "images": {
+  "1": "/assets/v2/eightfold-ai-recruiter/hero.webp"
+ },
+ "videos": {
+  "5": {
+   "mp4": "/assets/v2/eightfold-ai-recruiter/personas.mp4",
+   "webm": "/assets/v2/eightfold-ai-recruiter/personas.webm",
+   "poster": "/assets/v2/eightfold-ai-recruiter/personas.webp"
+  },
+  "6": {
+   "mp4": "/assets/v2/eightfold-ai-recruiter/setup-widgets.mp4",
+   "webm": "/assets/v2/eightfold-ai-recruiter/setup-widgets.webm",
+   "poster": "/assets/v2/eightfold-ai-recruiter/setup-widgets.webp"
+  },
+  "7": {
+   "mp4": "/assets/v2/eightfold-ai-recruiter/persona-cards.mp4",
+   "webm": "/assets/v2/eightfold-ai-recruiter/persona-cards.webm",
+   "poster": "/assets/v2/eightfold-ai-recruiter/persona-cards.webp"
+  },
+  "9": {
+   "mp4": "/assets/v2/eightfold-ai-recruiter/agent-flow.mp4",
+   "webm": "/assets/v2/eightfold-ai-recruiter/agent-flow.webm",
+   "poster": "/assets/v2/eightfold-ai-recruiter/agent-flow.webp"
+  },
+  "10": {
+   "mp4": "/assets/v2/eightfold-ai-recruiter/agent-flow.mp4",
+   "webm": "/assets/v2/eightfold-ai-recruiter/agent-flow.webm",
+   "poster": "/assets/v2/eightfold-ai-recruiter/agent-flow.webp"
+  },
+  "11": {
+   "mp4": "/assets/v2/eightfold-ai-recruiter/role-flow.mp4",
+   "webm": "/assets/v2/eightfold-ai-recruiter/role-flow.webm",
+   "poster": "/assets/v2/eightfold-ai-recruiter/role-flow.webp"
+  },
+  "12": {
+   "mp4": "/assets/v2/eightfold-ai-recruiter/agent-list.mp4",
+   "webm": "/assets/v2/eightfold-ai-recruiter/agent-list.webm",
+   "poster": "/assets/v2/eightfold-ai-recruiter/agent-list.webp"
+  },
+  "13": {
+   "mp4": "/assets/v2/eightfold-ai-recruiter/interview-plan.mp4",
+   "webm": "/assets/v2/eightfold-ai-recruiter/interview-plan.webm",
+   "poster": "/assets/v2/eightfold-ai-recruiter/interview-plan.webp"
+  },
+  "14": {
+   "mp4": "/assets/v2/eightfold-ai-recruiter/overview.mp4",
+   "webm": "/assets/v2/eightfold-ai-recruiter/overview.webm",
+   "poster": "/assets/v2/eightfold-ai-recruiter/overview.webp"
+  },
+  "16": {
+   "mp4": "/assets/v2/eightfold-ai-recruiter/meet-nikhil.mp4",
+   "webm": "/assets/v2/eightfold-ai-recruiter/meet-nikhil.webm",
+   "poster": "/assets/v2/eightfold-ai-recruiter/meet-nikhil.webp"
+  },
+  "17": {
+   "mp4": "/assets/v2/eightfold-ai-recruiter/permissions.mp4",
+   "webm": "/assets/v2/eightfold-ai-recruiter/permissions.webm",
+   "poster": "/assets/v2/eightfold-ai-recruiter/permissions.webp"
+  },
+  "18": {
+   "mp4": "/assets/v2/eightfold-ai-recruiter/agent-answer.mp4",
+   "webm": "/assets/v2/eightfold-ai-recruiter/agent-answer.webm",
+   "poster": "/assets/v2/eightfold-ai-recruiter/agent-answer.webp"
+  },
+  "19": {
+   "mp4": "/assets/v2/eightfold-ai-recruiter/team-views.mp4",
+   "webm": "/assets/v2/eightfold-ai-recruiter/team-views.webm",
+   "poster": "/assets/v2/eightfold-ai-recruiter/team-views.webp"
+  }
+ },
+ "dropMobile": [],
+ "inserts": [
+  {
+   "before": "</body>",
+   "html": "<script>document.addEventListener(\"DOMContentLoaded\",function(){var v=document.querySelector(\".st-hero-video\");if(!v||v.tagName!==\"VIDEO\")return;v.poster=\"/assets/v2/eightfold-ai-recruiter/hero.webp\";while(v.firstChild)v.removeChild(v.firstChild);[[\"/assets/v2/eightfold-ai-recruiter/hero.webm\",\"video/webm\"],[\"/assets/v2/eightfold-ai-recruiter/hero.mp4\",\"video/mp4\"]].forEach(function(s){var e=document.createElement(\"source\");e.src=s[0];e.type=s[1];v.appendChild(e)});v.load();v.play&&v.play().catch(function(){})});</script>"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "images": {},
+ "videos": {
+  "1": {
+   "mp4": "/assets/v2/relevel-achievers/hero.mp4",
+   "webm": "/assets/v2/relevel-achievers/hero.webm",
+   "poster": "/assets/v2/relevel-achievers/hero.webp"
+  },
+  "5": {
+   "mp4": "/assets/v2/relevel-achievers/about-1.mp4",
+   "webm": "/assets/v2/relevel-achievers/about-1.webm",
+   "poster": "/assets/v2/relevel-achievers/about-1.webp"
+  },
+  "6": {
+   "mp4": "/assets/v2/relevel-achievers/about-2.mp4",
+   "webm": "/assets/v2/relevel-achievers/about-2.webm",
+   "poster": "/assets/v2/relevel-achievers/about-2.webp"
+  },
+  "7": {
+   "mp4": "/assets/v2/relevel-achievers/about-3.mp4",
+   "webm": "/assets/v2/relevel-achievers/about-3.webm",
+   "poster": "/assets/v2/relevel-achievers/about-3.webp"
+  },
+  "9": {
+   "mp4": "/assets/v2/relevel-achievers/wireframes.mp4",
+   "webm": "/assets/v2/relevel-achievers/wireframes.webm",
+   "poster": "/assets/v2/relevel-achievers/wireframes.webp"
+  },
+  "11": {
+   "mp4": "/assets/v2/relevel-achievers/achievers.mp4",
+   "webm": "/assets/v2/relevel-achievers/achievers.webm",
+   "poster": "/assets/v2/relevel-achievers/achievers.webp"
+  },
+  "12": {
+   "mp4": "/assets/v2/relevel-achievers/leaderboard.mp4",
+   "webm": "/assets/v2/relevel-achievers/leaderboard.webm",
+   "poster": "/assets/v2/relevel-achievers/leaderboard.webp"
+  },
+  "13": {
+   "mp4": "/assets/v2/relevel-achievers/row-1.mp4",
+   "webm": "/assets/v2/relevel-achievers/row-1.webm",
+   "poster": "/assets/v2/relevel-achievers/row-1.webp"
+  },
+  "14": {
+   "mp4": "/assets/v2/relevel-achievers/results.mp4",
+   "webm": "/assets/v2/relevel-achievers/results.webm",
+   "poster": "/assets/v2/relevel-achievers/results.webp"
+  },
+  "15": {
+   "mp4": "/assets/v2/relevel-achievers/row-2.mp4",
+   "webm": "/assets/v2/relevel-achievers/row-2.webm",
+   "poster": "/assets/v2/relevel-achievers/row-2.webp"
+  },
+  "17": {
+   "mp4": "/assets/v2/relevel-achievers/recently-hired.mp4",
+   "webm": "/assets/v2/relevel-achievers/recently-hired.webm",
+   "poster": "/assets/v2/relevel-achievers/recently-hired.webp"
+  },
+  "18": {
+   "mp4": "/assets/v2/relevel-achievers/referral.mp4",
+   "webm": "/assets/v2/relevel-achievers/referral.webm",
+   "poster": "/assets/v2/relevel-achievers/referral.webp"
+  }
+ },
+ "dropMobile": [
+  "1",
+  "5",
+  "6",
+  "7",
+  "9",
+  "11",
+  "12",
+  "13",
+  "14",
+  "15",
+  "17",
+  "18"
+ ]
+}

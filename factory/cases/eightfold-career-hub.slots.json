@@ -1,0 +1,56 @@
+{
+ "images": {},
+ "videos": {
+  "1": {
+   "mp4": "/assets/v2/eightfold-career-hub/hero.mp4",
+   "webm": "/assets/v2/eightfold-career-hub/hero.webm",
+   "poster": "/assets/v2/eightfold-career-hub/hero.webp"
+  },
+  "4": {
+   "mp4": "/assets/v2/eightfold-career-hub/profile-orbit.mp4",
+   "webm": "/assets/v2/eightfold-career-hub/profile-orbit.webm",
+   "poster": "/assets/v2/eightfold-career-hub/profile-orbit.webp"
+  },
+  "5": {
+   "mp4": "/assets/v2/eightfold-career-hub/layered.mp4",
+   "webm": "/assets/v2/eightfold-career-hub/layered.webm",
+   "poster": "/assets/v2/eightfold-career-hub/layered.webp"
+  },
+  "13": {
+   "mp4": "/assets/v2/eightfold-career-hub/steps.mp4",
+   "webm": "/assets/v2/eightfold-career-hub/steps.webm",
+   "poster": "/assets/v2/eightfold-career-hub/steps.webp"
+  },
+  "14": {
+   "mp4": "/assets/v2/eightfold-career-hub/planner.mp4",
+   "webm": "/assets/v2/eightfold-career-hub/planner.webm",
+   "poster": "/assets/v2/eightfold-career-hub/planner.webp"
+  },
+  "16": {
+   "mp4": "/assets/v2/eightfold-career-hub/activation.mp4",
+   "webm": "/assets/v2/eightfold-career-hub/activation.webm",
+   "poster": "/assets/v2/eightfold-career-hub/activation.webp"
+  },
+  "17": {
+   "mp4": "/assets/v2/eightfold-career-hub/leads.mp4",
+   "webm": "/assets/v2/eightfold-career-hub/leads.webm",
+   "poster": "/assets/v2/eightfold-career-hub/leads.webp"
+  },
+  "18": {
+   "mp4": "/assets/v2/eightfold-career-hub/matches.mp4",
+   "webm": "/assets/v2/eightfold-career-hub/matches.webm",
+   "poster": "/assets/v2/eightfold-career-hub/matches.webp"
+  },
+  "19": {
+   "mp4": "/assets/v2/eightfold-career-hub/post.mp4",
+   "webm": "/assets/v2/eightfold-career-hub/post.webm",
+   "poster": "/assets/v2/eightfold-career-hub/post.webp"
+  },
+  "20": {
+   "mp4": "/assets/v2/eightfold-career-hub/components.mp4",
+   "webm": "/assets/v2/eightfold-career-hub/components.webm",
+   "poster": "/assets/v2/eightfold-career-hub/components.webp"
+  }
+ },
+ "dropMobile": []
+}

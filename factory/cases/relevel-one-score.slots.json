@@ -1,0 +1,24 @@
+{
+  "images": {
+    "0": "/assets/v2/relevel-one-score/bg-hero.webp",
+    "12": "/assets/v2/relevel-one-score/bg-quote.webp"
+  },
+  "videos": {
+    "1": { "mp4": "/assets/v2/relevel-one-score/hero.mp4", "webm": "/assets/v2/relevel-one-score/hero.webm", "poster": "/assets/v2/relevel-one-score/hero.webp" },
+    "5": { "mp4": "/assets/v2/relevel-one-score/track.mp4", "webm": "/assets/v2/relevel-one-score/track.webm", "poster": "/assets/v2/relevel-one-score/track.webp" },
+    "6": { "mp4": "/assets/v2/relevel-one-score/score.mp4", "webm": "/assets/v2/relevel-one-score/score.webm", "poster": "/assets/v2/relevel-one-score/score.webp" },
+    "7": { "mp4": "/assets/v2/relevel-one-score/slot.mp4", "webm": "/assets/v2/relevel-one-score/slot.webm", "poster": "/assets/v2/relevel-one-score/slot.webp" },
+    "9": { "mp4": "/assets/v2/relevel-one-score/flow.mp4", "webm": "/assets/v2/relevel-one-score/flow.webm", "poster": "/assets/v2/relevel-one-score/flow.webp" },
+    "10": { "mp4": "/assets/v2/relevel-one-score/flow.mp4", "webm": "/assets/v2/relevel-one-score/flow.webm", "poster": "/assets/v2/relevel-one-score/flow.webp" },
+    "11": { "mp4": "/assets/v2/relevel-one-score/steps.mp4", "webm": "/assets/v2/relevel-one-score/steps.webm", "poster": "/assets/v2/relevel-one-score/steps.webp" },
+    "14": { "mp4": "/assets/v2/relevel-one-score/testday.mp4", "webm": "/assets/v2/relevel-one-score/testday.webm", "poster": "/assets/v2/relevel-one-score/testday.webp" },
+    "15": { "mp4": "/assets/v2/relevel-one-score/practice.mp4", "webm": "/assets/v2/relevel-one-score/practice.webm", "poster": "/assets/v2/relevel-one-score/practice.webp" },
+    "16": { "mp4": "/assets/v2/relevel-one-score/field.mp4", "webm": "/assets/v2/relevel-one-score/field.webm", "poster": "/assets/v2/relevel-one-score/field.webp" },
+    "17": { "mp4": "/assets/v2/relevel-one-score/feedback.mp4", "webm": "/assets/v2/relevel-one-score/feedback.webm", "poster": "/assets/v2/relevel-one-score/feedback.webp" },
+    "18": { "mp4": "/assets/v2/relevel-one-score/results.mp4", "webm": "/assets/v2/relevel-one-score/results.webm", "poster": "/assets/v2/relevel-one-score/results.webp" },
+    "19": { "mp4": "/assets/v2/relevel-one-score/trio.mp4", "webm": "/assets/v2/relevel-one-score/trio.webm", "poster": "/assets/v2/relevel-one-score/trio.webp" },
+    "20": { "mp4": "/assets/v2/relevel-one-score/profile.mp4", "webm": "/assets/v2/relevel-one-score/profile.webm", "poster": "/assets/v2/relevel-one-score/profile.webp" },
+    "21": { "mp4": "/assets/v2/relevel-one-score/partners.mp4", "webm": "/assets/v2/relevel-one-score/partners.webm", "poster": "/assets/v2/relevel-one-score/partners.webp" }
+  },
+  "dropMobile": []
+}

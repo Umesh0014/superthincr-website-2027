@@ -1,0 +1,74 @@
+{
+ "images": {
+  "24": "/assets/v2/eightfold-talent-tracking/i24-wire.webp",
+  "30": "/assets/v2/eightfold-talent-tracking/i30-approvers.webp",
+  "31": "/assets/v2/eightfold-talent-tracking/i31-comments.webp",
+  "34": "/assets/v2/eightfold-talent-tracking/i34-templates.webp",
+  "40": "/assets/v2/eightfold-talent-tracking/i40-status.webp",
+  "41": "/assets/v2/eightfold-talent-tracking/i41-chain.webp"
+ },
+ "videos": {
+  "5": {
+   "mp4": "/assets/v2/eightfold-talent-tracking/i5-start.mp4",
+   "webm": "/assets/v2/eightfold-talent-tracking/i5-start.webm",
+   "poster": "/assets/v2/eightfold-talent-tracking/i5-start.webp"
+  },
+  "6": {
+   "mp4": "/assets/v2/eightfold-talent-tracking/i6-calc.mp4",
+   "webm": "/assets/v2/eightfold-talent-tracking/i6-calc.webm",
+   "poster": "/assets/v2/eightfold-talent-tracking/i6-calc.webp"
+  },
+  "7": {
+   "mp4": "/assets/v2/eightfold-talent-tracking/i7-laptop.mp4",
+   "webm": "/assets/v2/eightfold-talent-tracking/i7-laptop.webm",
+   "poster": "/assets/v2/eightfold-talent-tracking/i7-laptop.webp"
+  },
+  "29": {
+   "mp4": "/assets/v2/eightfold-talent-tracking/i29-layers.mp4",
+   "webm": "/assets/v2/eightfold-talent-tracking/i29-layers.webm",
+   "poster": "/assets/v2/eightfold-talent-tracking/i29-layers.webp"
+  },
+  "33": {
+   "mp4": "/assets/v2/eightfold-talent-tracking/i33-start.mp4",
+   "webm": "/assets/v2/eightfold-talent-tracking/i33-start.webm",
+   "poster": "/assets/v2/eightfold-talent-tracking/i33-start.webp"
+  },
+  "35": {
+   "mp4": "/assets/v2/eightfold-talent-tracking/i35-duplicate.mp4",
+   "webm": "/assets/v2/eightfold-talent-tracking/i35-duplicate.webm",
+   "poster": "/assets/v2/eightfold-talent-tracking/i35-duplicate.webp"
+  },
+  "36": {
+   "mp4": "/assets/v2/eightfold-talent-tracking/i36-trio.mp4",
+   "webm": "/assets/v2/eightfold-talent-tracking/i36-trio.webm",
+   "poster": "/assets/v2/eightfold-talent-tracking/i36-trio.webp"
+  },
+  "37": {
+   "mp4": "/assets/v2/eightfold-talent-tracking/i37-steps.mp4",
+   "webm": "/assets/v2/eightfold-talent-tracking/i37-steps.webm",
+   "poster": "/assets/v2/eightfold-talent-tracking/i37-steps.webp"
+  },
+  "39": {
+   "mp4": "/assets/v2/eightfold-talent-tracking/i39-approvals.mp4",
+   "webm": "/assets/v2/eightfold-talent-tracking/i39-approvals.webm",
+   "poster": "/assets/v2/eightfold-talent-tracking/i39-approvals.webp"
+  },
+  "42": {
+   "mp4": "/assets/v2/eightfold-talent-tracking/i42-offer.mp4",
+   "webm": "/assets/v2/eightfold-talent-tracking/i42-offer.webm",
+   "poster": "/assets/v2/eightfold-talent-tracking/i42-offer.webp"
+  },
+  "43": {
+   "mp4": "/assets/v2/eightfold-talent-tracking/i43-comments.mp4",
+   "webm": "/assets/v2/eightfold-talent-tracking/i43-comments.webm",
+   "poster": "/assets/v2/eightfold-talent-tracking/i43-comments.webp"
+  }
+ },
+ "dropMobile": [],
+ "inserts": [
+  {
+   "before": "<div class=\"st-hero-motion\"",
+   "html": "<style>.st-hero-motion{display:none!important}.st-hero-v2{position:relative;display:block;width:900px;max-width:100%;aspect-ratio:1800/826;margin-left:auto;object-fit:cover;mix-blend-mode:lighten;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%);mask-image:linear-gradient(90deg,transparent 0,#000 9%)}</style><video class=\"st-hero-v2\" autoplay muted loop playsinline preload=\"auto\" poster=\"/assets/v2/eightfold-talent-tracking/hero.webp\" aria-label=\"Talent Tracking: start a position, fill the intake form, route it for approval, build the offer letter\"><source src=\"/assets/v2/eightfold-talent-tracking/hero.webm\" type=\"video/webm\"><source src=\"/assets/v2/eightfold-talent-tracking/hero.mp4\" type=\"video/mp4\"></video>"
+  }
+ ]
+}

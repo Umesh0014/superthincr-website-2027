@@ -62,7 +62,11 @@ function build(c) {
     if (vid) {
       // Motion slot: keep the img's class so the layout stays identical, autoplay a silent loop.
       const cls = (m.tag.match(/class="([^"]*)"/) || [, ''])[1];
-      tag = `<video class="${cls}" autoplay muted loop playsinline preload="auto" poster="${vid.poster}" style="width:100%;height:100%;object-fit:cover;display:block">` +
+      const id = (m.tag.match(/\sid="([^"]*)"/) || [, ''])[1];
+      // first motion slot (the hero) autoplays at once; the rest load and play only when scrolled into view (see stMotion script)
+      const first = i === Math.min(...Object.keys(c.videos).map(Number));
+      const play = first ? 'autoplay preload="auto"' : 'data-st-lazy preload="none"';
+      tag = `<video${id ? ` id="${id}"` : ''} class="${cls}" ${play} muted loop playsinline poster="${vid.poster}" style="width:100%;height:100%;object-fit:cover;display:block">` +
         (vid.webm ? `<source src="${vid.webm}" type="video/webm">` : '') + `<source src="${vid.mp4}" type="video/mp4"></video>`;
     } else if (mine) {
       tag = tag.replace(/\s(srcset|sizes)="[^"]*"/g, '').replace(/src="[^"]*"/, `src="${mine}"`);
@@ -78,6 +82,11 @@ function build(c) {
   // optional literal swaps inside the content (e.g. the reference's accent colours -> Superthincr colours)
   for (const [from, to] of c.replace || []) seg = seg.split(from).join(to);
   html = html.slice(0, a) + seg + html.slice(b);
+  // motion slots: play only while on screen, honour reduced motion
+  if (c.videos && Object.keys(c.videos).length && !html.includes('id="st-motion"')) {
+    const js = `<script id="st-motion">(function(){var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;var vs=[].slice.call(document.querySelectorAll('video[data-st-lazy],video[autoplay]'));if(!('IntersectionObserver' in window)){vs.forEach(function(v){v.preload='auto';if(!rm)v.play().catch(function(){})});return}var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(v.preload==='none'){v.preload='auto';v.load()}if(!rm)v.play().catch(function(){})}else v.pause()})},{rootMargin:'200px 0px'});vs.forEach(function(v){if(rm)v.removeAttribute('autoplay');io.observe(v)})})();</script>`;
+    html = html.replace('</body>', js + '</body>');
+  }
   // optional extra blocks (e.g. proof cards), inserted before a marker string inside the page
   for (const ins of c.inserts || []) {
     const i = html.indexOf(ins.before);

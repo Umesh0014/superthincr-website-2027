@@ -1,0 +1,79 @@
+{
+ "images": {
+  "13": "/assets/v2/relevel-courses/split.webp",
+  "19": "/assets/v2/relevel-courses/bento.webp"
+ },
+ "videos": {
+  "1": {
+   "mp4": "/assets/v2/relevel-courses/hero.mp4",
+   "webm": "/assets/v2/relevel-courses/hero.webm",
+   "poster": "/assets/v2/relevel-courses/hero.webp"
+  },
+  "5": {
+   "mp4": "/assets/v2/relevel-courses/missed.mp4",
+   "webm": "/assets/v2/relevel-courses/missed.webm",
+   "poster": "/assets/v2/relevel-courses/missed.webp"
+  },
+  "6": {
+   "mp4": "/assets/v2/relevel-courses/scholarship.mp4",
+   "webm": "/assets/v2/relevel-courses/scholarship.webm",
+   "poster": "/assets/v2/relevel-courses/scholarship.webp"
+  },
+  "7": {
+   "mp4": "/assets/v2/relevel-courses/course-page.mp4",
+   "webm": "/assets/v2/relevel-courses/course-page.webm",
+   "poster": "/assets/v2/relevel-courses/course-page.webp"
+  },
+  "9": {
+   "mp4": "/assets/v2/relevel-courses/flow.mp4",
+   "webm": "/assets/v2/relevel-courses/flow.webm",
+   "poster": "/assets/v2/relevel-courses/flow.webp"
+  },
+  "12": {
+   "mp4": "/assets/v2/relevel-courses/course-callouts.mp4",
+   "webm": "/assets/v2/relevel-courses/course-callouts.webm",
+   "poster": "/assets/v2/relevel-courses/course-callouts.webp"
+  },
+  "14": {
+   "mp4": "/assets/v2/relevel-courses/wall.mp4",
+   "webm": "/assets/v2/relevel-courses/wall.webm",
+   "poster": "/assets/v2/relevel-courses/wall.webp"
+  },
+  "16": {
+   "mp4": "/assets/v2/relevel-courses/banner.mp4",
+   "webm": "/assets/v2/relevel-courses/banner.webm",
+   "poster": "/assets/v2/relevel-courses/banner.webp"
+  },
+  "17": {
+   "mp4": "/assets/v2/relevel-courses/not-qualified.mp4",
+   "webm": "/assets/v2/relevel-courses/not-qualified.webm",
+   "poster": "/assets/v2/relevel-courses/not-qualified.webp"
+  },
+  "18": {
+   "mp4": "/assets/v2/relevel-courses/checklist.mp4",
+   "webm": "/assets/v2/relevel-courses/checklist.webm",
+   "poster": "/assets/v2/relevel-courses/checklist.webp"
+  },
+  "20": {
+   "mp4": "/assets/v2/relevel-courses/learn.mp4",
+   "webm": "/assets/v2/relevel-courses/learn.webm",
+   "poster": "/assets/v2/relevel-courses/learn.webp"
+  },
+  "21": {
+   "mp4": "/assets/v2/relevel-courses/practice.mp4",
+   "webm": "/assets/v2/relevel-courses/practice.webm",
+   "poster": "/assets/v2/relevel-courses/practice.webp"
+  },
+  "22": {
+   "mp4": "/assets/v2/relevel-courses/feedback.mp4",
+   "webm": "/assets/v2/relevel-courses/feedback.webm",
+   "poster": "/assets/v2/relevel-courses/feedback.webp"
+  },
+  "23": {
+   "mp4": "/assets/v2/relevel-courses/pay.mp4",
+   "webm": "/assets/v2/relevel-courses/pay.webm",
+   "poster": "/assets/v2/relevel-courses/pay.webp"
+  }
+ },
+ "dropMobile": []
+}

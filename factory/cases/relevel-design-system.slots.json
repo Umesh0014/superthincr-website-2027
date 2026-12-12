@@ -1,0 +1,77 @@
+{
+ "images": {
+  "18": "/assets/v2/relevel-design-system/typescale.webp",
+  "23": "/assets/v2/relevel-design-system/typescale-m.webp",
+  "24": "/assets/v2/relevel-design-system/typepage-m.webp",
+  "25": "/assets/v2/relevel-design-system/palette-m.webp",
+  "20": "/assets/v2/relevel-design-system/palette.webp"
+ },
+ "videos": {
+  "1": {
+   "mp4": "/assets/v2/relevel-design-system/hero.mp4",
+   "webm": "/assets/v2/relevel-design-system/hero.webm",
+   "poster": "/assets/v2/relevel-design-system/hero.webp"
+  },
+  "5": {
+   "mp4": "/assets/v2/relevel-design-system/tokens.mp4",
+   "webm": "/assets/v2/relevel-design-system/tokens.webm",
+   "poster": "/assets/v2/relevel-design-system/tokens.webp"
+  },
+  "6": {
+   "mp4": "/assets/v2/relevel-design-system/snackbars.mp4",
+   "webm": "/assets/v2/relevel-design-system/snackbars.webm",
+   "poster": "/assets/v2/relevel-design-system/snackbars.webp"
+  },
+  "7": {
+   "mp4": "/assets/v2/relevel-design-system/guidelines.mp4",
+   "webm": "/assets/v2/relevel-design-system/guidelines.webm",
+   "poster": "/assets/v2/relevel-design-system/guidelines.webp"
+  },
+  "9": {
+   "mp4": "/assets/v2/relevel-design-system/foundations.mp4",
+   "webm": "/assets/v2/relevel-design-system/foundations.webm",
+   "poster": "/assets/v2/relevel-design-system/foundations.webp"
+  },
+  "11": {
+   "mp4": "/assets/v2/relevel-design-system/header.mp4",
+   "webm": "/assets/v2/relevel-design-system/header.webm",
+   "poster": "/assets/v2/relevel-design-system/header.webp"
+  },
+  "12": {
+   "mp4": "/assets/v2/relevel-design-system/buttons.mp4",
+   "webm": "/assets/v2/relevel-design-system/buttons.webm",
+   "poster": "/assets/v2/relevel-design-system/buttons.webp"
+  },
+  "13": {
+   "mp4": "/assets/v2/relevel-design-system/testcards.mp4",
+   "webm": "/assets/v2/relevel-design-system/testcards.webm",
+   "poster": "/assets/v2/relevel-design-system/testcards.webp"
+  },
+  "14": {
+   "mp4": "/assets/v2/relevel-design-system/controls.mp4",
+   "webm": "/assets/v2/relevel-design-system/controls.webm",
+   "poster": "/assets/v2/relevel-design-system/controls.webp"
+  },
+  "15": {
+   "mp4": "/assets/v2/relevel-design-system/tone.mp4",
+   "webm": "/assets/v2/relevel-design-system/tone.webm",
+   "poster": "/assets/v2/relevel-design-system/tone.webp"
+  },
+  "16": {
+   "mp4": "/assets/v2/relevel-design-system/modals.mp4",
+   "webm": "/assets/v2/relevel-design-system/modals.webm",
+   "poster": "/assets/v2/relevel-design-system/modals.webp"
+  },
+  "17": {
+   "mp4": "/assets/v2/relevel-design-system/cards.mp4",
+   "webm": "/assets/v2/relevel-design-system/cards.webm",
+   "poster": "/assets/v2/relevel-design-system/cards.webp"
+  },
+  "19": {
+   "mp4": "/assets/v2/relevel-design-system/typepage.mp4",
+   "webm": "/assets/v2/relevel-design-system/typepage.webm",
+   "poster": "/assets/v2/relevel-design-system/typepage.webp"
+  }
+ },
+ "dropMobile": []
+}

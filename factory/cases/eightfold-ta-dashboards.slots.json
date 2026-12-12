@@ -1,0 +1,66 @@
+{
+  "images": {
+    "0": "/assets/v2/eightfold-ta-dashboards/hero-bg.webp",
+    "9": "/assets/v2/eightfold-ta-dashboards/ia.webp",
+    "12": "/assets/v2/eightfold-ta-dashboards/quote-bg.webp",
+    "21": "/assets/v2/eightfold-ta-dashboards/ds-goals.webp"
+  },
+  "videos": {
+    "1": {
+      "mp4": "/assets/v2/eightfold-ta-dashboards/hero.mp4",
+      "webm": "/assets/v2/eightfold-ta-dashboards/hero.webm",
+      "poster": "/assets/v2/eightfold-ta-dashboards/hero.webp"
+    },
+    "6": {
+      "mp4": "/assets/v2/eightfold-ta-dashboards/legacy.mp4",
+      "webm": "/assets/v2/eightfold-ta-dashboards/legacy.webm",
+      "poster": "/assets/v2/eightfold-ta-dashboards/legacy.webp"
+    },
+    "7": {
+      "mp4": "/assets/v2/eightfold-ta-dashboards/v1-overview.mp4",
+      "webm": "/assets/v2/eightfold-ta-dashboards/v1-overview.webm",
+      "poster": "/assets/v2/eightfold-ta-dashboards/v1-overview.webp"
+    },
+    "10": {
+      "mp4": "/assets/v2/eightfold-ta-dashboards/roles.mp4",
+      "webm": "/assets/v2/eightfold-ta-dashboards/roles.webm",
+      "poster": "/assets/v2/eightfold-ta-dashboards/roles.webp"
+    },
+    "11": {
+      "mp4": "/assets/v2/eightfold-ta-dashboards/goals-tasks.mp4",
+      "webm": "/assets/v2/eightfold-ta-dashboards/goals-tasks.webm",
+      "poster": "/assets/v2/eightfold-ta-dashboards/goals-tasks.webp"
+    },
+    "13": {
+      "mp4": "/assets/v2/eightfold-ta-dashboards/overview-bento.mp4",
+      "webm": "/assets/v2/eightfold-ta-dashboards/overview-bento.webm",
+      "poster": "/assets/v2/eightfold-ta-dashboards/overview-bento.webp"
+    },
+    "14": {
+      "mp4": "/assets/v2/eightfold-ta-dashboards/ai-flag.mp4",
+      "webm": "/assets/v2/eightfold-ta-dashboards/ai-flag.webm",
+      "poster": "/assets/v2/eightfold-ta-dashboards/ai-flag.webp"
+    },
+    "15": {
+      "mp4": "/assets/v2/eightfold-ta-dashboards/heatmap.mp4",
+      "webm": "/assets/v2/eightfold-ta-dashboards/heatmap.webm",
+      "poster": "/assets/v2/eightfold-ta-dashboards/heatmap.webp"
+    },
+    "16": {
+      "mp4": "/assets/v2/eightfold-ta-dashboards/drill-time.mp4",
+      "webm": "/assets/v2/eightfold-ta-dashboards/drill-time.webm",
+      "poster": "/assets/v2/eightfold-ta-dashboards/drill-time.webp"
+    },
+    "17": {
+      "mp4": "/assets/v2/eightfold-ta-dashboards/drill-open.mp4",
+      "webm": "/assets/v2/eightfold-ta-dashboards/drill-open.webm",
+      "poster": "/assets/v2/eightfold-ta-dashboards/drill-open.webp"
+    },
+    "18": {
+      "mp4": "/assets/v2/eightfold-ta-dashboards/drill-offer.mp4",
+      "webm": "/assets/v2/eightfold-ta-dashboards/drill-offer.webm",
+      "poster": "/assets/v2/eightfold-ta-dashboards/drill-offer.webp"
+    }
+  },
+  "dropMobile": []
+}
