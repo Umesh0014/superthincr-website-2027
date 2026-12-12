@@ -163,6 +163,30 @@ const sintaCasePolishStyles = `
   margin-top: clamp(2rem, 4vw, 4rem);
   padding: clamp(1.5rem, 3vw, 3rem);
 }
+.superthincr-sinta-case .sinta-moodboard-composite {
+  line-height: 0;
+  position: relative;
+  width: 100%;
+}
+.superthincr-sinta-case .sinta-moodboard-base {
+  display: block;
+  height: auto !important;
+  width: 100% !important;
+}
+.superthincr-sinta-case .sinta-moodboard-mobile-slot {
+  background-color: #8f8995;
+  background-image: url('/assets/sinta-dashboard-mobile-exact.png');
+  background-position: top center;
+  background-repeat: no-repeat;
+  background-size: 45% auto;
+  border-radius: clamp(0.35rem, 0.8vw, 0.85rem);
+  height: 26.1%;
+  left: 9.9%;
+  overflow: hidden;
+  position: absolute;
+  top: 47.5%;
+  width: 20.9%;
+}
 @media (max-width: 767px) {
   .superthincr-sinta-case .heading-style-h1 {
     font-size: clamp(3rem, 12vw, 4.75rem);
@@ -1107,7 +1131,7 @@ export function applyBranding(
     );
     branded = branded.replace(
       '<img id="" alt="__wf_reserved_inherit" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b16ca0ff6a7da328070918a_6b169e67301f19d50568292f_66d96c2704acd8a5d02bbffa_66d96b470511b1f119b58341_1691.avif" width="auto" height="auto" loading="lazy">',
-      '<img id="" alt="Moodboard featuring an Eightfold mobile talent acquisition dashboard" src="/assets/sinta-moodboard-mobile-dashboard.png" width="auto" height="auto" loading="lazy">',
+      '<div class="sinta-moodboard-composite"><img id="" class="sinta-moodboard-base" alt="Sinta visual design moodboard" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b16ca0ff6a7da328070918a_6b169e67301f19d50568292f_66d96c2704acd8a5d02bbffa_66d96b470511b1f119b58341_1691.avif" width="auto" height="auto" loading="lazy"><div class="sinta-moodboard-mobile-slot" role="img" aria-label="Eightfold mobile talent acquisition dashboard"></div></div>',
     );
     branded = branded
       .replace(
