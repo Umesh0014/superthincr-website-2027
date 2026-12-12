@@ -85,6 +85,104 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 </script>`;
 
+const sintaCasePolishStyles = `
+<style data-superthincr-sinta-polish>
+.superthincr-sinta-case .cs_section-hero {
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+}
+.superthincr-sinta-case .cs_section-hero::after {
+  background:
+    radial-gradient(circle at 18% 72%, rgba(255, 153, 91, 0.28), transparent 34%),
+    radial-gradient(circle at 72% 18%, rgba(255, 255, 255, 0.08), transparent 28%);
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+}
+.superthincr-sinta-case .cs_section-hero-bg {
+  filter: saturate(1.08) contrast(1.04);
+  transform: scale(1.015);
+}
+.superthincr-sinta-case .cs_hero-content {
+  position: relative;
+  z-index: 1;
+}
+.superthincr-sinta-case .heading-style-h1 {
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+  max-width: 14ch;
+  text-wrap: balance;
+}
+.superthincr-sinta-case .breadcrumbs {
+  align-items: center;
+  backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  display: inline-flex;
+  padding: 0.65rem 1rem;
+  width: max-content;
+}
+.superthincr-sinta-case .cs_case-tag {
+  backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.superthincr-sinta-case .cs_section-subhero {
+  background: linear-gradient(180deg, #f4f5f7 0%, #ffffff 38%);
+}
+.superthincr-sinta-case .cs_subhero-banner {
+  background: #eef0f3;
+  border: 1px solid rgba(20, 21, 21, 0.08);
+  border-radius: clamp(1.25rem, 2.4vw, 2.25rem);
+  box-shadow:
+    0 2px 4px rgba(20, 21, 21, 0.06),
+    0 28px 72px rgba(20, 21, 21, 0.14);
+  clip-path: inset(0 round clamp(1.25rem, 2.4vw, 2.25rem));
+  display: block;
+}
+.superthincr-sinta-case .cs_subhero-cards {
+  gap: clamp(0.75rem, 1.4vw, 1.25rem);
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+.superthincr-sinta-case .cs_subhero-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(20, 21, 21, 0.08);
+  border-radius: 1.25rem;
+  box-shadow: 0 12px 32px rgba(20, 21, 21, 0.06);
+}
+.superthincr-sinta-case .cs_subhero-about {
+  background: #fff;
+  border: 1px solid rgba(20, 21, 21, 0.08);
+  border-radius: clamp(1.25rem, 2.4vw, 2rem);
+  box-shadow: 0 18px 48px rgba(20, 21, 21, 0.07);
+  margin-top: clamp(2rem, 4vw, 4rem);
+  padding: clamp(1.5rem, 3vw, 3rem);
+}
+@media (max-width: 767px) {
+  .superthincr-sinta-case .heading-style-h1 {
+    font-size: clamp(3rem, 12vw, 4.75rem);
+    max-width: 100%;
+  }
+  .superthincr-sinta-case .breadcrumbs {
+    max-width: 100%;
+    overflow: hidden;
+    padding: 0.55rem 0.8rem;
+  }
+  .superthincr-sinta-case .cs_subhero-banner {
+    border-radius: 1.25rem;
+    clip-path: inset(0 round 1.25rem);
+  }
+  .superthincr-sinta-case .cs_subhero-card {
+    border-radius: 1rem;
+  }
+}
+</style>`;
+
 const additionalTrustedLogos = `
 <img data-superthincr-trusted-logo loading="eager" src="/assets/unacademy-white.svg" alt="Unacademy logo" class="trusted_logo" style="height:28px;width:auto;max-width:190px;object-fit:contain">
 <img data-superthincr-trusted-logo loading="eager" src="/assets/uber-white.svg" alt="Uber logo" class="trusted_logo" style="height:28px;width:auto;max-width:190px;object-fit:contain">
@@ -930,6 +1028,18 @@ export function applyBranding(
   }
 
   if (sintaCasePage) {
+    if (branded.includes('data-superthincr-sinta-polish')) {
+      branded = branded.replace(
+        /<style data-superthincr-sinta-polish>[\s\S]*?<\/style>/,
+        sintaCasePolishStyles.trim(),
+      );
+    } else {
+      branded = branded.replace('</head>', `${sintaCasePolishStyles}</head>`);
+    }
+    branded = branded.replace(
+      '<body class="body">',
+      '<body class="body superthincr-sinta-case">',
+    );
     branded = branded.replace(
       '<div class="breadcrumbs_link is-current is-third">Sinta</div>',
       '<div class="breadcrumbs_link is-current is-third">TA DASHBAORD</div>',
