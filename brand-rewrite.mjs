@@ -934,6 +934,19 @@ export function applyBranding(
       '<div class="breadcrumbs_link is-current is-third">Sinta</div>',
       '<div class="breadcrumbs_link is-current is-third">TA DASHBAORD</div>',
     );
+    branded = branded
+      .replace(
+        /MVP Design for HR Recruitment Platform \| Superthincr Case Study/g,
+        'Talent acquisition dashboards for four hiring roles | Superthincr Case Study',
+      )
+      .replace(
+        '"name": "MVP Design for an HR platform"',
+        '"name": "Talent acquisition dashboards for four hiring roles"',
+      )
+      .replace(
+        '<h1 class="heading-style-h1">MVP Design for an HR platform</h1>',
+        '<h1 class="heading-style-h1"><em>Talent acquisition dashboards</em> for four hiring roles</h1>',
+      );
   }
 
   if (branded.includes('data-superthincr-brand')) {
