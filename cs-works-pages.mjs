@@ -57,8 +57,14 @@ function build(c) {
   // 2) images: ours where given, otherwise the reference image greyed out as a same-size placeholder
   imgTags(seg).forEach((m, i) => {
     const mine = c.images && c.images[i];
+    const vid = c.videos && c.videos[i];
     let tag = m.tag;
-    if (mine) {
+    if (vid) {
+      // Motion slot: keep the img's class so the layout stays identical, autoplay a silent loop.
+      const cls = (m.tag.match(/class="([^"]*)"/) || [, ''])[1];
+      tag = `<video class="${cls}" autoplay muted loop playsinline preload="auto" poster="${vid.poster}" style="width:100%;height:100%;object-fit:cover;display:block">` +
+        (vid.webm ? `<source src="${vid.webm}" type="video/webm">` : '') + `<source src="${vid.mp4}" type="video/mp4"></video>`;
+    } else if (mine) {
       tag = tag.replace(/\s(srcset|sizes)="[^"]*"/g, '').replace(/src="[^"]*"/, `src="${mine}"`);
     } else if (!/class="[^"]*(icon|logo|arrow|bg|gradient)/i.test(tag)) {
       tag = tag.replace(/<img\b/, '<img data-st-placeholder="true" style="filter:grayscale(1);opacity:.18"');
@@ -66,6 +72,8 @@ function build(c) {
     if (tag !== m.tag) edits.push({ start: m.start, end: m.end, rep: tag });
   });
   edits.sort((x, y) => y.start - x.start).forEach((e) => { seg = seg.slice(0, e.start) + e.rep + seg.slice(e.end); });
+  // optional literal swaps inside the content (e.g. the reference's accent colours -> Superthincr colours)
+  for (const [from, to] of c.replace || []) seg = seg.split(from).join(to);
   html = html.slice(0, a) + seg + html.slice(b);
   // optional extra blocks (e.g. proof cards), inserted before a marker string inside the page
   for (const ins of c.inserts || []) {
