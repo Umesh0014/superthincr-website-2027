@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { applyEightfoldT3sSections } from './eightfold-sections.mjs';
 
 const brandMarkup = `
 <style data-superthincr-brand>
@@ -1297,6 +1298,7 @@ export function applyBranding(
         '/assets/eightfold-ui-positions.png',
       );
     branded = removeHrWorkCyclesSections(branded);
+    branded = applyEightfoldT3sSections(branded);
   }
 
   if (landingPage) {
