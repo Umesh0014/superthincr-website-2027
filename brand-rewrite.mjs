@@ -944,8 +944,8 @@ export function applyBranding(
         '"name": "Talent acquisition dashboards for four hiring roles"',
       )
       .replace(
-        '<h1 class="heading-style-h1">MVP Design for an HR platform</h1>',
-        '<h1 class="heading-style-h1"><em>Talent acquisition dashboards</em> for four hiring roles</h1>',
+        /<h1 class="heading-style-h1">(?:MVP Design for an HR platform|<em>Talent acquisition dashboards<\/em> for four hiring roles)<\/h1>/,
+        '<h1 class="heading-style-h1">Talent acquisition dashboards for four hiring roles</h1>',
       );
   }
 
