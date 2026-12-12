@@ -934,6 +934,10 @@ export function applyBranding(
       '<div class="breadcrumbs_link is-current is-third">Sinta</div>',
       '<div class="breadcrumbs_link is-current is-third">TA DASHBAORD</div>',
     );
+    branded = branded.replace(
+      /<img\b(?=[^>]*\bclass="cs_subhero-banner")[^>]*>/i,
+      '<img src="/assets/sinta-eightfold-dashboard-mockup.png" loading="eager" fetchpriority="high" alt="Eightfold talent acquisition performance dashboard displayed on a laptop" class="cs_subhero-banner">',
+    );
     branded = branded
       .replace(
         /MVP Design for HR Recruitment Platform \| Superthincr Case Study/g,
