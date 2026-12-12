@@ -824,9 +824,15 @@
    "1": "/assets/relevel-achievers-hero.svg",
    "11": "/assets/relevel-achievers-achievers.svg",
    "12": "/assets/relevel-achievers-leaderboard.svg",
-   "14": "/assets/relevel-achievers-trio.svg",
+   "14": "/assets/relevel-achievers-results.svg",
    "17": "/assets/relevel-achievers-recently-hired.svg",
-   "18": "/assets/relevel-achievers-referral.svg"
+   "18": "/assets/relevel-achievers-referral.svg",
+   "5": "/assets/relevel-achievers-about-1.svg",
+   "6": "/assets/relevel-achievers-about-2.svg",
+   "7": "/assets/relevel-achievers-about-3.svg",
+   "13": "/assets/relevel-achievers-row-1.svg",
+   "15": "/assets/relevel-achievers-row-2.svg",
+   "10": "/assets/relevel-achievers-trio.svg"
   },
   "inserts": [
    {

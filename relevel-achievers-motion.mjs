@@ -234,4 +234,13 @@ scene('referral', `${big(520, 203)}${realPhone(1320, 170, 2.0, 0, 228, 1)}${real
 // Overview board of real screens, slow pan.
 kf = '';
 out('trio', svgReal(3120, 1800, `<g class="pan"><image href="${jpg('board')}" x="260" y="120" width="2600" height="2355" preserveAspectRatio="xMidYMin meet" filter="url(#sh)"/></g>`, '#5a5cff', '#8f7dff').replace('</style>', '.pan{animation:pan 22s ease-in-out infinite alternate}@keyframes pan{to{transform:translateY(-640px)}}</style>'));
+// Smaller frames from the reference layout (about gallery and half-width rows).
+const frame = (name, w, h, body, a, b) => { kf = ''; const inner = body(); out(name, svgReal(w, h, `
+  <path class="swoosh" d="M-60 ${h * 0.85} C ${w * 0.25} ${h * 0.6}, ${w * 0.4} ${h * 1.05}, ${w * 0.6} ${h * 0.8} S ${w * 0.9} ${h * 0.45}, ${w + 60} ${h * 0.55}" stroke="#ffffff" stroke-opacity=".3" stroke-width="${Math.round(w / 40)}" fill="none" stroke-linecap="round"/>${inner}`, a, b)); };
+frame('about-1', 1556, 1200, () => `<g class="float">${realPhone(548, 90, 1.3, 0, 77)}</g>`, '#dcd8ff', '#b9c4ff');
+frame('about-2', 1556, 1200, () => `<g class="float2">${realPhone(512, 90, 1.25, 0, 210, 1)}</g>`, '#ffe9d6', '#ffd2e4');
+frame('about-3', 3120, 1800, () => `${realPhone(620, 380, 1.7, -8, 76)}${realPhone(1250, 200, 1.8, 0, 140, 1)}${realPhone(1920, 380, 1.7, 8, 203, 2)}`, '#5a5cff', '#8f7dff');
+frame('row-1', 3120, 1200, () => `${realPhone(560, 160, 1.6, 0, 77)}${realPhone(1270, 110, 1.6, 0, 143, 1)}${realPhone(1980, 160, 1.6, 0, 153, 2)}`, '#e3e0ff', '#cfd9ff');
+frame('row-2', 3120, 1200, () => `${realPhone(760, 140, 1.6, 0, 210)}${realPhone(1780, 140, 1.6, 0, 228, 1)}`, '#ffe9d6', '#ffd2e4');
+frame('results', 3120, 1800, () => `${realPhone(620, 260, 1.8, -6, 112)}${realPhone(1260, 160, 1.9, 0, 221, 1)}${realPhone(1940, 260, 1.8, 6, 167, 2)}`, '#d9f5ea', '#bfe5ff');
 console.log('wrote relevel-achievers-{hero,achievers,recently-hired,leaderboard,referral,trio}.svg');
