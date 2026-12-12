@@ -113,7 +113,7 @@ const sintaCasePolishStyles = `
 .superthincr-sinta-case .heading-style-h1 {
   letter-spacing: -0.055em;
   line-height: 0.98;
-  max-width: 14ch;
+  max-width: 100%;
   text-wrap: balance;
 }
 .superthincr-sinta-case .breadcrumbs {
@@ -167,6 +167,9 @@ const sintaCasePolishStyles = `
   .superthincr-sinta-case .heading-style-h1 {
     font-size: clamp(3rem, 12vw, 4.75rem);
     max-width: 100%;
+  }
+  .superthincr-sinta-case .sinta-title-break {
+    display: none;
   }
   .superthincr-sinta-case .breadcrumbs {
     max-width: 100%;
@@ -1058,8 +1061,8 @@ export function applyBranding(
         '"name": "Talent acquisition dashboards for four hiring roles"',
       )
       .replace(
-        /<h1 class="heading-style-h1">(?:MVP Design for an HR platform|<em>Talent acquisition dashboards<\/em> for four hiring roles)<\/h1>/,
-        '<h1 class="heading-style-h1">Talent acquisition dashboards for four hiring roles</h1>',
+        /<h1 class="heading-style-h1">(?:MVP Design for an HR platform|<em>Talent acquisition dashboards<\/em> for four hiring roles|Talent acquisition dashboards(?: |<br class="sinta-title-break">)for four hiring roles)<\/h1>/,
+        '<h1 class="heading-style-h1">Talent acquisition dashboards<br class="sinta-title-break">for four hiring roles</h1>',
       )
       .replace(
         '<div role="listitem" class="cs_hero-tag w-dyn-item"><a aria-label="case services link" href="/services/web-design" class="cs_case-tag">Website Design</a></div>',
