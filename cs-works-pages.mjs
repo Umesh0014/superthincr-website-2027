@@ -1,0 +1,89 @@
+// Builds Superthincr case pages 1:1 on a chosen Arounda reference page (dist/works/* or dist/case/*).
+// Every text node in the main content is addressed by index; images keep their exact slot and size.
+// Usage: node cs-works-pages.mjs            -> build all pages in cs-works-pages.json
+//        node cs-works-pages.mjs --dump works/mojo-cx  -> list text nodes and images of a reference
+import fs from 'node:fs';
+import path from 'node:path';
+
+const root = path.dirname(new URL(import.meta.url).pathname);
+const read = (ref) => fs.readFileSync(path.join(root, 'dist', ref, 'index.html'), 'utf8');
+const decode = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&nbsp;/g, ' ');
+const enc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+function bounds(html) {
+  const starts = ['<section class="cs-hero-section', '<section class="cs_section-hero'];
+  const ends = ['<section class="cs-section is-dark', '<section class="cs-work-together', '<section class="section_services-page-contact'];
+  const a = Math.min(...starts.map((s) => html.indexOf(s)).filter((i) => i >= 0));
+  const b = Math.min(...ends.map((s) => html.indexOf(s, a)).filter((i) => i >= 0));
+  return [a, b];
+}
+// Text nodes outside <script>/<style>, skipping whitespace, url-encoded blobs and code.
+function textNodes(seg) {
+  const skip = [];
+  for (const m of seg.matchAll(/<(script|style)\b[\s\S]*?<\/\1>/g)) skip.push([m.index, m.index + m[0].length]);
+  const out = [];
+  for (const m of seg.matchAll(/>([^<>]+)</g)) {
+    const start = m.index + 1, raw = m[1];
+    if (skip.some(([x, y]) => start >= x && start < y)) continue;
+    const t = decode(raw).trim();
+    if (!t || /^[‍ \s]+$/.test(t) || /%3C/.test(raw) || t === 'No items found.') continue;
+    out.push({ start, end: start + raw.length, raw, text: t });
+  }
+  return out;
+}
+const imgTags = (seg) => [...seg.matchAll(/<img\b[^>]*>/g)].map((m) => ({ start: m.index, end: m.index + m[0].length, tag: m[0] }));
+
+if (process.argv[2] === '--dump') {
+  const html = read(process.argv[3]); const [a, b] = bounds(html); const seg = html.slice(a, b);
+  textNodes(seg).forEach((n, i) => console.log(`T${i}\t${n.text.slice(0, 140)}`));
+  imgTags(seg).forEach((m, i) => console.log(`I${i}\t${(m.tag.match(/class="([^"]*)"/) || [, ''])[1]}\t${(m.tag.match(/src="([^"]*)"/) || [, ''])[1].split('/').pop().slice(0, 60)}`));
+  process.exit(0);
+}
+
+function build(c) {
+  let html = read(c.ref);
+  const [a, b] = bounds(html);
+  let seg = html.slice(a, b);
+  // 1) text
+  const nodes = textNodes(seg);
+  const edits = [];
+  for (const [k, v] of Object.entries(c.texts)) {
+    const n = nodes[+k];
+    if (!n) throw new Error(`${c.slug}: no text node ${k}`);
+    if (c.expect && c.expect[k] && !n.text.startsWith(c.expect[k])) throw new Error(`${c.slug}: node ${k} is "${n.text.slice(0, 40)}"`);
+    const lead = n.raw.match(/^\s*/)[0], trail = n.raw.match(/\s*$/)[0];
+    edits.push({ start: n.start, end: n.end, rep: lead + enc(v) + trail });
+  }
+  // 2) images: ours where given, otherwise the reference image greyed out as a same-size placeholder
+  imgTags(seg).forEach((m, i) => {
+    const mine = c.images && c.images[i];
+    let tag = m.tag;
+    if (mine) {
+      tag = tag.replace(/\s(srcset|sizes)="[^"]*"/g, '').replace(/src="[^"]*"/, `src="${mine}"`);
+    } else if (!/class="[^"]*(icon|logo|arrow|bg|gradient)/i.test(tag)) {
+      tag = tag.replace(/<img\b/, '<img data-st-placeholder="true" style="filter:grayscale(1);opacity:.18"');
+    }
+    if (tag !== m.tag) edits.push({ start: m.start, end: m.end, rep: tag });
+  });
+  edits.sort((x, y) => y.start - x.start).forEach((e) => { seg = seg.slice(0, e.start) + e.rep + seg.slice(e.end); });
+  html = html.slice(0, a) + seg + html.slice(b);
+  // 3) head
+  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${enc(c.title)} | Superthincr</title>`);
+  html = html.replace(/(<meta content=")[^"]*(" name="description")/, `$1${enc(c.description)}$2`);
+  html = html.replace(/(<meta content=")[^"]*(" property="og:description")/, `$1${enc(c.description)}$2`);
+  html = html.replace(/(<meta content=")[^"]*(" property="og:title")/, `$1${enc(c.title)}$2`);
+  html = html.replace(/(<meta content=")[^"]*(" (?:name|property)="twitter:title")/, `$1${enc(c.title)}$2`);
+  html = html.replace(/(<meta content=")[^"]*(" (?:name|property)="twitter:description")/, `$1${enc(c.description)}$2`);
+  html = html.replace(/("@type": "CreativeWork",\s*"name": )"[^"]*"/, `$1${JSON.stringify(c.title)}`);
+  html = html.replace(/("@type": "CreativeWork",[\s\S]*?"description": )"[^"]*"/, `$1${JSON.stringify(c.description)}`);
+  html = html.replace(/("position": 3,\s*"name": )"[^"]*"/g, `$1${JSON.stringify(c.crumb || c.title)}`);
+  const refSlug = c.ref.split('/').pop();
+  html = html.split(`/${c.ref}"`).join(`/case/${c.slug}"`).split(`data-wf-item-slug="${refSlug}"`).join(`data-wf-item-slug="${c.slug}"`);
+  const dir = path.join(root, 'dist/case', c.slug);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), html);
+  return `dist/case/${c.slug} <- ${c.ref} (${Object.keys(c.texts).length}/${nodes.length} texts)`;
+}
+
+const file = path.join(root, 'cs-works-pages.json');
+for (const c of JSON.parse(fs.readFileSync(file, 'utf8'))) console.log('built', build(c));
