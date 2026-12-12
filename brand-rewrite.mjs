@@ -1101,6 +1101,10 @@ export function applyBranding(
       /<div class="cs_subhero-image-grid w-richtext">[\s\S]*?<\/div>(?=<\/div><\/div><\/section><section class="cs_section-ba">)/,
       '',
     );
+    branded = branded.replace(
+      'While our client initially considered separate user flows for each role, our design solution focused on a unified experience. We combined different roles into one flow, catering to managers, HR specialists, and tech experts who conduct technical interviews.',
+      'We designed four role-based dashboards that surface urgent tasks, highlight hiring bottlenecks and provide one-click access to underlying data, helping teams make faster, more informed decisions.',
+    );
   }
 
   if (branded.includes('data-superthincr-brand')) {
