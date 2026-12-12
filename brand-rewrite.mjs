@@ -1115,7 +1115,11 @@ export function applyBranding(
         '',
       )
       .replace(
-        /<p id="">Candidates base<\/p>[\s\S]*?(?=<h2 id="">Styleguide<\/h2>)/,
+        '<p id="">Candidates base</p>',
+        '',
+      )
+      .replace(
+        /<h2 id="">Candidates base<\/h2>[\s\S]*?(?=<h2 id="">Styleguide<\/h2>)/,
         '',
       )
       .replace(
