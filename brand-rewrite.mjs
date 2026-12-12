@@ -873,7 +873,12 @@ function markNavbarIndustryMenus(html) {
 
 export function applyBranding(
   html,
-  { landingPage = false, hrTechPage = false, hrWorkCyclesPage = false } = {},
+  {
+    landingPage = false,
+    hrTechPage = false,
+    hrWorkCyclesPage = false,
+    sintaCasePage = false,
+  } = {},
 ) {
   let branded = html
     .replaceAll('AROUNDA', 'SUPERTHINCR')
@@ -921,6 +926,13 @@ export function applyBranding(
     branded = branded.replace(
       '<h3><em>UI/UX Design and Branding</em> for HR Platform</h3>',
       '<h3>Eightfold Application Tracking System (ATS)</h3>',
+    );
+  }
+
+  if (sintaCasePage) {
+    branded = branded.replace(
+      '<div class="breadcrumbs_link is-current is-third">Sinta</div>',
+      '<div class="breadcrumbs_link is-current is-third">TA DASHBAORD</div>',
     );
   }
 
@@ -1151,6 +1163,8 @@ function rewriteDirectory(directory, rootDirectory = directory) {
         path === join(rootDirectory, 'industries', 'hr-tech', 'index.html'),
       hrWorkCyclesPage:
         path === join(rootDirectory, 'works', 'hrworkcycles', 'index.html'),
+      sintaCasePage:
+        path === join(rootDirectory, 'case', 'sinta', 'index.html'),
     });
     if (branded !== original) {
       writeFileSync(path, branded);
