@@ -1736,6 +1736,15 @@ document.addEventListener('DOMContentLoaded',function(){
       });
     }
   }
+  var uiCollage=document.querySelector('img[alt="__wf_reserved_inherit"]');
+  if(uiCollage){
+    uiCollage.src='/assets/sinta-ui-collage-transparent.png?v=fcfeeb-bg';
+    uiCollage.alt='Sinta talent acquisition interface collage';
+    var uiCollageBackground=uiCollage.parentElement;
+    if(uiCollageBackground){
+      uiCollageBackground.style.backgroundColor='#FCFEEB';
+    }
+  }
   document.querySelectorAll('.footer_email').forEach(function(link){
     link.href='mailto:hello@superthincr.com';
     var label=link.querySelector('div');
