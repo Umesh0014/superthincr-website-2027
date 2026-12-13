@@ -1697,6 +1697,11 @@ document.addEventListener('submit',function(event){
 </style>
 <script data-superthincr-brand>
 document.addEventListener('DOMContentLoaded',function(){
+  var specialistsPanel=document.querySelector('img[src*="sinta-hr-specialists-laptop-historical-dashboard.png"]');
+  if(specialistsPanel){
+    specialistsPanel.src='/assets/sinta-hr-specialists-laptop-device-mockup-right-panel.png?v=device-mockup-right-panel';
+    specialistsPanel.alt='Historical hiring dashboard laptop beside a blank tablet and phone mockup';
+  }
   document.querySelectorAll('.footer_email').forEach(function(link){
     link.href='mailto:hello@superthincr.com';
     var label=link.querySelector('div');
