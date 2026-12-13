@@ -14,13 +14,13 @@
    "id": "screen",
    "label": "TA manager overview",
    "type": "uiBrowser",
-   "x": 300,
-   "y": 56,
+   "x": 400,
+   "y": 70,
    "z": 1,
    "props": {
     "url": "app.eightfold.ai/positions",
-    "zoom": 0.74,
-    "screenWidth": 1600,
+    "zoom": 0.98,
+    "screenWidth": 1380,
     "height": 900,
     "app": {
      "product": "Talent Acquisition",

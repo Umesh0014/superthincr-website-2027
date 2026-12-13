@@ -1,0 +1,325 @@
+{
+ "name": "One score: results",
+ "stage": {
+  "w": 1400,
+  "h": 900,
+  "bg": "#f2effc",
+  "glow": "radial-gradient(55% 65% at 70% 20%, rgba(68,51,221,.16), transparent 70%), radial-gradient(40% 50% at 10% 90%, rgba(255,122,69,.16), transparent 70%)",
+  "radius": 24
+ },
+ "loop": 10,
+ "posterAt": 5,
+ "layers": [
+  {
+   "id": "p1",
+   "label": "Results phone",
+   "type": "uiPhone",
+   "x": 330,
+   "y": 50,
+   "z": 3,
+   "rotate": 0,
+   "props": {
+    "theme": "rl",
+    "width": 340,
+    "bg": "#f7f6fb",
+    "blocks": [
+     {
+      "type": "rlTop"
+     },
+     {
+      "type": "text",
+      "text": "You cleared Phase I",
+      "size": 22,
+      "color": "#17142e",
+      "weight": 700
+     },
+     {
+      "type": "text",
+      "text": "Book your Phase II slot to get interview calls",
+      "size": 13
+     },
+     {
+      "type": "rlSteps",
+      "items": [
+       "Book a slot",
+       "Take the test",
+       "Complete profile",
+       "Get interviews"
+      ],
+      "done": 2
+     },
+     {
+      "type": "rlDial",
+      "value": 280,
+      "max": 350,
+      "color": "#21b26b",
+      "side": "86.4%",
+      "sideLabel": "Percentile",
+      "status": "Qualified"
+     },
+     {
+      "type": "rlBanner",
+      "title": "Phase II: show how you work",
+      "text": "Two rounds of writing and a recorded pitch, reviewed by hiring experts.",
+      "cta": "Book a slot"
+     }
+    ],
+    "tabbar": [
+     {
+      "icon": "home",
+      "label": "Home"
+     },
+     {
+      "icon": "doc",
+      "label": "Test"
+     },
+     {
+      "icon": "clip",
+      "label": "Practice"
+     },
+     {
+      "icon": "trophy",
+      "label": "Leaderboard"
+     },
+     {
+      "icon": "book",
+      "label": "Courses"
+     }
+    ],
+    "tab": 1
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 60,
+       "x": 0,
+       "scale": 0.96
+      },
+      {
+       "t": 0.2,
+       "opacity": 0,
+       "y": 60,
+       "x": 0,
+       "scale": 0.96
+      },
+      {
+       "t": 0.8,
+       "opacity": 1,
+       "y": 0,
+       "x": 0,
+       "scale": 1
+      },
+      {
+       "t": 9.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0,
+       "scale": 1
+      },
+      {
+       "t": 9.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0,
+       "scale": 1
+      }
+     ]
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 14,
+       "x": 0
+      },
+      {
+       "t": 0.6000000000000001,
+       "opacity": 0,
+       "y": 14,
+       "x": 0
+      },
+      {
+       "t": 1.2,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ],
+     "target": ".u-body > .b",
+     "stagger": 0.12
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "draw": 0
+      },
+      {
+       "t": 1.0,
+       "draw": 0
+      },
+      {
+       "t": 2.2,
+       "draw": 1,
+       "ease": "ease-out"
+      },
+      {
+       "t": 9.3,
+       "draw": 1
+      },
+      {
+       "t": 9.8,
+       "draw": 0
+      }
+     ],
+     "target": ".r-dial__v"
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "label": "All results phone",
+   "type": "uiPhone",
+   "x": 720,
+   "y": 110,
+   "z": 2,
+   "rotate": 4,
+   "props": {
+    "theme": "rl",
+    "width": 340,
+    "bg": "#f7f6fb",
+    "header": "All results",
+    "back": true,
+    "headerRight": "Help",
+    "blocks": [
+     {
+      "type": "rlMock",
+      "title": "Mini mock score",
+      "date": "23 Sept 2021, 9:58 AM",
+      "score": "180",
+      "max": "200",
+      "rounds": [
+       "88",
+       "92"
+      ]
+     },
+     {
+      "type": "rlMock",
+      "title": "Mini mock score",
+      "date": "16 Sept 2021, 10:12 AM",
+      "score": "164",
+      "max": "200",
+      "rounds": [
+       "80",
+       "84"
+      ]
+     },
+     {
+      "type": "rlMock",
+      "title": "Mini mock score",
+      "date": "9 Sept 2021, 9:40 AM",
+      "score": "141",
+      "max": "200",
+      "rounds": [
+       "70",
+       "71"
+      ]
+     }
+    ]
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 60,
+       "x": 0,
+       "scale": 0.96
+      },
+      {
+       "t": 0.8,
+       "opacity": 0,
+       "y": 60,
+       "x": 0,
+       "scale": 0.96
+      },
+      {
+       "t": 1.4,
+       "opacity": 1,
+       "y": 0,
+       "x": 0,
+       "scale": 1
+      },
+      {
+       "t": 9.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0,
+       "scale": 1
+      },
+      {
+       "t": 9.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0,
+       "scale": 1
+      }
+     ]
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 14,
+       "x": 0
+      },
+      {
+       "t": 1.2000000000000002,
+       "opacity": 0,
+       "y": 14,
+       "x": 0
+      },
+      {
+       "t": 1.8,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ],
+     "target": ".u-body > .b",
+     "stagger": 0.12
+    }
+   ]
+  }
+ ]
+}

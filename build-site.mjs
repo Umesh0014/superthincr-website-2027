@@ -128,13 +128,18 @@ const CODED = {
   'eightfold-talent-tracking': [['@hero', '/v/scenes/t3s-hero.json'], ['i35-duplicate.webp', '/v/scenes/t3s-duplicate.json'], ['i39-approvals.webp', '/v/scenes/t3s-approvals.json']],
   'eightfold-ta-dashboards': [['@hero', '/v/scenes/ta-hero.json'], ['org-goals.webp', '/v/scenes/ta-goals.json'], ['drill-time-hifi.webp', '/v/scenes/ta-drill.json']],
   'eightfold-ai-recruiter': [['@hero', '/v/scenes/air-hero.json'], ['agent-list.webp', '/v/scenes/air-agents.json'], ['meet-nikhil.webp', '/v/scenes/air-nikhil.json']],
+  'relevel-one-score': [['@hero', '/v/scenes/os-hero.json'], ['testday.webp', '/v/scenes/os-test.json'], ['results.webp', '/v/scenes/os-results.json']],
+  'relevel-courses': [['@hero', '/v/scenes/rc-hero.json'], ['not-qualified.webp', '/v/scenes/rc-notq.json'], ['learn.webp', '/v/scenes/rc-learn.json']],
+  'relevel-achievers': [['@hero', '/v/scenes/ra-hero.json'], ['leaderboard.webp', '/v/scenes/ra-leaderboard.json'], ['recently-hired.webp', '/v/scenes/ra-hired.json']],
+  'relevel-design-system': [['@hero', '/v/scenes/rds-hero.json'], ['foundations.webp', '/v/scenes/rds-foundations.json'], ['buttons.webp', '/v/scenes/rds-buttons.json']],
 };
 function codedVisuals(html, slug) {
   const list = CODED[slug]; if (!list) return html;
   for (const [poster, scene] of list) {
-    const re = poster === '@hero' ? /<video class="cs_subhero-banner"[^>]*>[\s\S]*?<\/video>/ : new RegExp(`<video\\b[^>]*poster="[^"]*/${poster.replace('.', '\\.')}"[^>]*>[\\s\\S]*?</video>`);
+    const re = poster === '@hero' ? /<video class="(?:st-hero-v2|cs_subhero-banner|cs-hero-image)"[^>]*>[\s\S]*?<\/video>|<img [^>]*class="cs-hero-image"\/?>/ : new RegExp(`<video\\b[^>]*poster="[^"]*/${poster.replace('.', '\\.')}"[^>]*>[\\s\\S]*?</video>`);
     html = html.replace(re, `<div class="st-coded" data-stv="${scene}" style="width:100%"></div>`);
   }
+  html = html.replace('</head>', '<style>figure>div:has(>.st-coded){display:block!important;width:100%}</style></head>');
   return html.replace('</body>', '<script type="module" src="/v/stv.js"></script></body>');
 }
 function buildCase(c) {

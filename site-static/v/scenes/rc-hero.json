@@ -1,0 +1,570 @@
+{
+ "name": "Relevel Courses hero",
+ "stage": {
+  "w": 1800,
+  "h": 900,
+  "bg": "#f2effc",
+  "glow": "radial-gradient(55% 65% at 70% 20%, rgba(68,51,221,.16), transparent 70%), radial-gradient(40% 50% at 10% 90%, rgba(255,122,69,.16), transparent 70%)",
+  "radius": 24
+ },
+ "loop": 12,
+ "posterAt": 6,
+ "layers": [
+  {
+   "id": "p1",
+   "label": "Not qualified phone",
+   "type": "uiPhone",
+   "x": 560,
+   "y": 120,
+   "z": 2,
+   "rotate": -4,
+   "props": {
+    "theme": "rl",
+    "width": 340,
+    "bg": "#f7f6fb",
+    "blocks": [
+     {
+      "type": "rlTop"
+     },
+     {
+      "type": "text",
+      "text": "You missed it by 32 marks",
+      "size": 22,
+      "color": "#17142e",
+      "weight": 700
+     },
+     {
+      "type": "text",
+      "text": "Most people clear on their second try with a course",
+      "size": 13
+     },
+     {
+      "type": "rlDial",
+      "value": 148,
+      "max": 350,
+      "color": "#e5484d",
+      "side": "42.3%",
+      "sideLabel": "Percentile",
+      "status": "Not qualified"
+     },
+     {
+      "type": "rlBanner",
+      "title": "Clear it next time",
+      "text": "A 12 week course built on the exact skills this test checks.",
+      "cta": "See the course",
+      "bg": "linear-gradient(135deg,#ff7a45,#f2563a)"
+     }
+    ],
+    "tabbar": [
+     {
+      "icon": "home",
+      "label": "Home"
+     },
+     {
+      "icon": "doc",
+      "label": "Test"
+     },
+     {
+      "icon": "clip",
+      "label": "Practice"
+     },
+     {
+      "icon": "trophy",
+      "label": "Leaderboard"
+     },
+     {
+      "icon": "book",
+      "label": "Courses"
+     }
+    ],
+    "tab": 1
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 60,
+       "x": 0,
+       "scale": 0.96
+      },
+      {
+       "t": 0.2,
+       "opacity": 0,
+       "y": 60,
+       "x": 0,
+       "scale": 0.96
+      },
+      {
+       "t": 0.8,
+       "opacity": 1,
+       "y": 0,
+       "x": 0,
+       "scale": 1
+      },
+      {
+       "t": 11.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0,
+       "scale": 1
+      },
+      {
+       "t": 11.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0,
+       "scale": 1
+      }
+     ]
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 14,
+       "x": 0
+      },
+      {
+       "t": 0.6000000000000001,
+       "opacity": 0,
+       "y": 14,
+       "x": 0
+      },
+      {
+       "t": 1.2,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 11.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 11.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ],
+     "target": ".u-body > .b",
+     "stagger": 0.12
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "draw": 0
+      },
+      {
+       "t": 0.9,
+       "draw": 0
+      },
+      {
+       "t": 2.0,
+       "draw": 1,
+       "ease": "ease-out"
+      },
+      {
+       "t": 11.3,
+       "draw": 1
+      },
+      {
+       "t": 11.8,
+       "draw": 0
+      }
+     ],
+     "target": ".r-dial__v"
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "label": "Course phone",
+   "type": "uiPhone",
+   "x": 930,
+   "y": 50,
+   "z": 3,
+   "rotate": 0,
+   "props": {
+    "theme": "rl",
+    "width": 340,
+    "bg": "#f7f6fb",
+    "header": "Business Development Course",
+    "back": true,
+    "headerRight": "Share",
+    "blocks": [
+     {
+      "type": "rlVideo",
+      "title": "Live class: Handling objections",
+      "meta": "Today, 7 PM \u00b7 Mentor: R. Sharma",
+      "time": "42:10",
+      "progress": 38
+     },
+     {
+      "type": "progress",
+      "label": "Your progress",
+      "value": 46,
+      "color": "#4f44e0"
+     },
+     {
+      "type": "course",
+      "title": "Module 3: Pitching",
+      "meta": "6 lessons \u00b7 2 assignments",
+      "progress": 60,
+      "icon": "book",
+      "color": "#efeafe"
+     },
+     {
+      "type": "course",
+      "title": "Module 4: Negotiation",
+      "meta": "5 lessons \u00b7 1 mock test",
+      "progress": 10,
+      "icon": "clip",
+      "color": "#ffece0",
+      "badge": "Next"
+     }
+    ]
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 60,
+       "x": 0,
+       "scale": 0.96
+      },
+      {
+       "t": 0.6,
+       "opacity": 0,
+       "y": 60,
+       "x": 0,
+       "scale": 0.96
+      },
+      {
+       "t": 1.2,
+       "opacity": 1,
+       "y": 0,
+       "x": 0,
+       "scale": 1
+      },
+      {
+       "t": 11.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0,
+       "scale": 1
+      },
+      {
+       "t": 11.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0,
+       "scale": 1
+      }
+     ]
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 14,
+       "x": 0
+      },
+      {
+       "t": 1.0,
+       "opacity": 0,
+       "y": 14,
+       "x": 0
+      },
+      {
+       "t": 1.6,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 11.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 11.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ],
+     "target": ".u-body > .b",
+     "stagger": 0.12
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "sx": 0.2
+      },
+      {
+       "t": 1.4,
+       "sx": 0.2
+      },
+      {
+       "t": 3,
+       "sx": 1,
+       "ease": "ease-out"
+      },
+      {
+       "t": 11.3,
+       "sx": 1
+      },
+      {
+       "t": 11.8,
+       "sx": 0.2
+      }
+     ],
+     "target": ".u-bar__f"
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "label": "Plans phone",
+   "type": "uiPhone",
+   "x": 1300,
+   "y": 120,
+   "z": 2,
+   "rotate": 4,
+   "props": {
+    "theme": "rl",
+    "width": 340,
+    "bg": "#f7f6fb",
+    "header": "Choose a plan",
+    "back": true,
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       {
+        "icon": "check",
+        "title": "Live classes, 5 days a week",
+        "sub": "With mentors from top sales teams",
+        "color": "#e8f8ef"
+       },
+       {
+        "icon": "check",
+        "title": "Weekly mock tests",
+        "sub": "Same format as the Relevel test",
+        "color": "#e8f8ef"
+       },
+       {
+        "icon": "check",
+        "title": "Free retake of the test",
+        "sub": "Included with every plan",
+        "color": "#e8f8ef"
+       }
+      ]
+     },
+     {
+      "type": "score",
+      "label": "Scholarship from your test score",
+      "value": 40,
+      "max": 100,
+      "tag": "40% off",
+      "foot": "Higher test score, bigger scholarship"
+     },
+     {
+      "type": "button",
+      "text": "Enroll now",
+      "style": "pri"
+     }
+    ]
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 60,
+       "x": 0,
+       "scale": 0.96
+      },
+      {
+       "t": 1.0,
+       "opacity": 0,
+       "y": 60,
+       "x": 0,
+       "scale": 0.96
+      },
+      {
+       "t": 1.6,
+       "opacity": 1,
+       "y": 0,
+       "x": 0,
+       "scale": 1
+      },
+      {
+       "t": 11.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0,
+       "scale": 1
+      },
+      {
+       "t": 11.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0,
+       "scale": 1
+      }
+     ]
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 14,
+       "x": 0
+      },
+      {
+       "t": 1.4,
+       "opacity": 0,
+       "y": 14,
+       "x": 0
+      },
+      {
+       "t": 2.0,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 11.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 11.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ],
+     "target": ".u-body > .b",
+     "stagger": 0.12
+    }
+   ]
+  },
+  {
+   "id": "badge",
+   "label": "Course badge",
+   "type": "uiBadge",
+   "x": 120,
+   "y": 330,
+   "z": 6,
+   "props": {
+    "theme": "rl",
+    "icon": "book",
+    "value": "Missed it? Learn it",
+    "label": "A course for every test track"
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 20,
+       "x": 0
+      },
+      {
+       "t": 1.8,
+       "opacity": 0,
+       "y": 20,
+       "x": 0
+      },
+      {
+       "t": 2.4,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 11.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 11.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "badge2",
+   "label": "Scholarship badge",
+   "type": "uiBadge",
+   "x": 170,
+   "y": 470,
+   "z": 6,
+   "props": {
+    "theme": "rl",
+    "icon": "star",
+    "value": "Up to 40% off",
+    "label": "Scholarship from your score"
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 20,
+       "x": 0
+      },
+      {
+       "t": 2.3,
+       "opacity": 0,
+       "y": 20,
+       "x": 0
+      },
+      {
+       "t": 2.9,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 11.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 11.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

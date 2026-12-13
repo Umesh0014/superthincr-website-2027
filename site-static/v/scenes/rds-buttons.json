@@ -1,0 +1,282 @@
+{
+ "name": "Design system: buttons",
+ "stage": {
+  "w": 1400,
+  "h": 900,
+  "bg": "#f2effc",
+  "glow": "radial-gradient(55% 65% at 70% 20%, rgba(68,51,221,.16), transparent 70%), radial-gradient(40% 50% at 10% 90%, rgba(255,122,69,.16), transparent 70%)",
+  "radius": 24
+ },
+ "loop": 10,
+ "posterAt": 5,
+ "layers": [
+  {
+   "id": "c1",
+   "label": "Buttons card",
+   "type": "uiBlocks",
+   "x": 180,
+   "y": 220,
+   "z": 3,
+   "rotate": 0,
+   "props": {
+    "theme": "rl",
+    "width": 1040,
+    "blocks": [
+     {
+      "type": "title",
+      "text": "Buttons"
+     },
+     {
+      "type": "dsButtons",
+      "items": [
+       {
+        "kind": "primary",
+        "label": "Book a slot"
+       },
+       {
+        "kind": "secondary",
+        "label": "View rounds"
+       },
+       {
+        "kind": "ghost",
+        "label": "Skip"
+       },
+       {
+        "kind": "brand",
+        "label": "Enroll"
+       },
+       {
+        "kind": "alert",
+        "label": "Cancel test"
+       },
+       {
+        "kind": "disabled",
+        "label": "Submit"
+       }
+      ]
+     }
+    ]
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 30,
+       "x": 0
+      },
+      {
+       "t": 0.2,
+       "opacity": 0,
+       "y": 30,
+       "x": 0
+      },
+      {
+       "t": 0.8,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "label": "In use: test card",
+   "type": "uiBlocks",
+   "x": 180,
+   "y": 510,
+   "z": 3,
+   "rotate": 0,
+   "props": {
+    "theme": "rl",
+    "width": 500,
+    "blocks": [
+     {
+      "type": "rlTest",
+      "title": "Frontend Development Test",
+      "roles": [
+       "Frontend Engineer",
+       "React Developer"
+      ],
+      "jobs": "150+",
+      "salary": "6+ LPA"
+     }
+    ]
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 30,
+       "x": 0
+      },
+      {
+       "t": 0.8,
+       "opacity": 0,
+       "y": 30,
+       "x": 0
+      },
+      {
+       "t": 1.4,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "label": "In use: banner",
+   "type": "uiBlocks",
+   "x": 720,
+   "y": 510,
+   "z": 3,
+   "rotate": 0,
+   "props": {
+    "theme": "rl",
+    "width": 500,
+    "blocks": [
+     {
+      "type": "rlBanner",
+      "title": "Phase II: show how you work",
+      "text": "Two rounds of writing and a recorded pitch.",
+      "cta": "Book a slot"
+     },
+     {
+      "type": "dsToggle",
+      "items": [
+       {
+        "label": "Email reminders",
+        "on": true
+       }
+      ]
+     }
+    ]
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 30,
+       "x": 0
+      },
+      {
+       "t": 1.2,
+       "opacity": 0,
+       "y": 30,
+       "x": 0
+      },
+      {
+       "t": 1.8,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cursor",
+   "label": "Cursor",
+   "type": "cursor",
+   "x": 0,
+   "y": 0,
+   "z": 20,
+   "props": {
+    "color": "#111111",
+    "ring": "rgba(31,122,184,.35)",
+    "clicks": [
+     3.15
+    ]
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "x": 1100,
+       "y": 820,
+       "opacity": 0
+      },
+      {
+       "t": 1.8,
+       "x": 1100,
+       "y": 820,
+       "opacity": 1
+      },
+      {
+       "t": 3,
+       "x": 430,
+       "y": 330,
+       "opacity": 1
+      },
+      {
+       "t": 3.3,
+       "x": 430,
+       "y": 330,
+       "opacity": 1
+      },
+      {
+       "t": 4.3,
+       "x": 700,
+       "y": 600,
+       "opacity": 1
+      },
+      {
+       "t": 4.8,
+       "x": 700,
+       "y": 600,
+       "opacity": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

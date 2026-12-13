@@ -1,0 +1,340 @@
+{
+ "name": "One score: test day",
+ "stage": {
+  "w": 1400,
+  "h": 900,
+  "bg": "#f2effc",
+  "glow": "radial-gradient(55% 65% at 70% 20%, rgba(68,51,221,.16), transparent 70%), radial-gradient(40% 50% at 10% 90%, rgba(255,122,69,.16), transparent 70%)",
+  "radius": 24
+ },
+ "loop": 10,
+ "posterAt": 5,
+ "layers": [
+  {
+   "id": "p1",
+   "label": "Question phone",
+   "type": "uiPhone",
+   "x": 520,
+   "y": 40,
+   "z": 2,
+   "rotate": 0,
+   "props": {
+    "theme": "rl",
+    "width": 360,
+    "bg": "#f7f6fb",
+    "header": "Round 1 \u00b7 Aptitude",
+    "back": true,
+    "headerRight": "12 / 30",
+    "blocks": [
+     {
+      "type": "question",
+      "counter": "Question 12 of 30",
+      "timer": "18:42",
+      "progress": 40,
+      "text": "A seller gives a 20% discount on the marked price and still makes a 20% profit. If the cost price is \u20b9400, what is the marked price?",
+      "options": [
+       "\u20b9520",
+       "\u20b9560",
+       "\u20b9600",
+       "\u20b9640"
+      ],
+      "picked": 2
+     },
+     {
+      "type": "buttons",
+      "items": [
+       "Skip",
+       "Next question"
+      ],
+      "primary": 1,
+      "align": "space-between"
+     }
+    ]
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 40,
+       "x": 0
+      },
+      {
+       "t": 0.2,
+       "opacity": 0,
+       "y": 40,
+       "x": 0
+      },
+      {
+       "t": 0.8,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ]
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 12,
+       "x": 0
+      },
+      {
+       "t": 0.6,
+       "opacity": 0,
+       "y": 12,
+       "x": 0
+      },
+      {
+       "t": 1.2,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ],
+     "target": ".u-q__o",
+     "stagger": 0.15
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "scale": 1
+      },
+      {
+       "t": 3.0,
+       "scale": 1
+      },
+      {
+       "t": 3.15,
+       "scale": 0.96
+      },
+      {
+       "t": 3.35,
+       "scale": 1.02
+      },
+      {
+       "t": 3.5,
+       "scale": 1
+      }
+     ],
+     "target": ".u-q__o2"
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "sx": 0.3
+      },
+      {
+       "t": 0.5,
+       "sx": 0.3
+      },
+      {
+       "t": 9.5,
+       "sx": 1
+      },
+      {
+       "t": 10,
+       "sx": 0.3
+      }
+     ],
+     "target": ".u-q__bar i"
+    }
+   ]
+  },
+  {
+   "id": "card",
+   "label": "Round card (floating)",
+   "type": "uiBlocks",
+   "x": 90,
+   "y": 250,
+   "z": 5,
+   "rotate": -2,
+   "props": {
+    "theme": "rl",
+    "width": 360,
+    "blocks": [
+     {
+      "type": "rlRound",
+      "marks": "175",
+      "mins": "45",
+      "title": "Prove your aptitude",
+      "text": "Multiple choice questions on general aptitude and sales knowledge.",
+      "tag": "#Aptitude"
+     }
+    ]
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 30,
+       "x": 0
+      },
+      {
+       "t": 1.4,
+       "opacity": 0,
+       "y": 30,
+       "x": 0
+      },
+      {
+       "t": 2.0,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "badge",
+   "label": "Proctored badge",
+   "type": "uiBadge",
+   "x": 960,
+   "y": 560,
+   "z": 5,
+   "props": {
+    "theme": "rl",
+    "icon": "user",
+    "value": "Proctored from home",
+    "label": "Laptop with a webcam is enough"
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 20,
+       "x": 0
+      },
+      {
+       "t": 2.2,
+       "opacity": 0,
+       "y": 20,
+       "x": 0
+      },
+      {
+       "t": 2.8,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cursor",
+   "label": "Cursor",
+   "type": "cursor",
+   "x": 0,
+   "y": 0,
+   "z": 20,
+   "props": {
+    "color": "#111111",
+    "ring": "rgba(31,122,184,.35)",
+    "clicks": [
+     3.05
+    ]
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "x": 1100,
+       "y": 800,
+       "opacity": 0
+      },
+      {
+       "t": 1.5,
+       "x": 1100,
+       "y": 800,
+       "opacity": 1
+      },
+      {
+       "t": 2.9,
+       "x": 700,
+       "y": 560,
+       "opacity": 1
+      },
+      {
+       "t": 3.3,
+       "x": 700,
+       "y": 560,
+       "opacity": 1
+      },
+      {
+       "t": 4.5,
+       "x": 1000,
+       "y": 760,
+       "opacity": 1
+      },
+      {
+       "t": 5.0,
+       "x": 1000,
+       "y": 760,
+       "opacity": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

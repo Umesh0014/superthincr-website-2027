@@ -1,0 +1,294 @@
+{
+ "name": "Courses: learn",
+ "stage": {
+  "w": 1400,
+  "h": 900,
+  "bg": "#f2effc",
+  "glow": "radial-gradient(55% 65% at 70% 20%, rgba(68,51,221,.16), transparent 70%), radial-gradient(40% 50% at 10% 90%, rgba(255,122,69,.16), transparent 70%)",
+  "radius": 24
+ },
+ "loop": 10,
+ "posterAt": 5,
+ "layers": [
+  {
+   "id": "p1",
+   "label": "Course phone",
+   "type": "uiPhone",
+   "x": 520,
+   "y": 40,
+   "z": 2,
+   "rotate": 0,
+   "props": {
+    "theme": "rl",
+    "width": 360,
+    "bg": "#f7f6fb",
+    "header": "Business Development Course",
+    "back": true,
+    "headerRight": "Share",
+    "blocks": [
+     {
+      "type": "rlVideo",
+      "title": "Live class: Handling objections",
+      "meta": "Today, 7 PM \u00b7 Mentor: R. Sharma",
+      "time": "42:10",
+      "progress": 38
+     },
+     {
+      "type": "progress",
+      "label": "Your progress",
+      "value": 46,
+      "color": "#4f44e0"
+     },
+     {
+      "type": "course",
+      "title": "Module 3: Pitching",
+      "meta": "6 lessons \u00b7 2 assignments",
+      "progress": 60,
+      "icon": "book",
+      "color": "#efeafe"
+     },
+     {
+      "type": "course",
+      "title": "Module 4: Negotiation",
+      "meta": "5 lessons \u00b7 1 mock test",
+      "progress": 10,
+      "icon": "clip",
+      "color": "#ffece0",
+      "badge": "Next"
+     }
+    ]
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 40,
+       "x": 0
+      },
+      {
+       "t": 0.2,
+       "opacity": 0,
+       "y": 40,
+       "x": 0
+      },
+      {
+       "t": 0.8,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ]
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 12,
+       "x": 0
+      },
+      {
+       "t": 0.6,
+       "opacity": 0,
+       "y": 12,
+       "x": 0
+      },
+      {
+       "t": 1.2,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ],
+     "target": ".u-body > .b",
+     "stagger": 0.12
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "sx": 0.2
+      },
+      {
+       "t": 1.2,
+       "sx": 0.2
+      },
+      {
+       "t": 3,
+       "sx": 1,
+       "ease": "ease-out"
+      },
+      {
+       "t": 9.3,
+       "sx": 1
+      },
+      {
+       "t": 9.8,
+       "sx": 0.2
+      }
+     ],
+     "target": ".u-bar__f"
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "sx": 0.1
+      },
+      {
+       "t": 1,
+       "sx": 0.1
+      },
+      {
+       "t": 9.5,
+       "sx": 1
+      },
+      {
+       "t": 10,
+       "sx": 0.1
+      }
+     ],
+     "target": ".r-video__bar i"
+    }
+   ]
+  },
+  {
+   "id": "card",
+   "label": "Mock test card",
+   "type": "uiBlocks",
+   "x": 90,
+   "y": 260,
+   "z": 5,
+   "rotate": -2,
+   "props": {
+    "theme": "rl",
+    "width": 360,
+    "blocks": [
+     {
+      "type": "rlMock",
+      "title": "Weekly mock test",
+      "date": "Sunday, 10 AM",
+      "score": "164",
+      "max": "200",
+      "rounds": [
+       "80",
+       "84"
+      ]
+     }
+    ]
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 30,
+       "x": 0
+      },
+      {
+       "t": 1.4,
+       "opacity": 0,
+       "y": 30,
+       "x": 0
+      },
+      {
+       "t": 2.0,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "badge",
+   "label": "Retake badge",
+   "type": "uiBadge",
+   "x": 960,
+   "y": 560,
+   "z": 5,
+   "props": {
+    "theme": "rl",
+    "icon": "check",
+    "value": "Free test retake",
+    "label": "Included with the course"
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 20,
+       "x": 0
+      },
+      {
+       "t": 2.2,
+       "opacity": 0,
+       "y": 20,
+       "x": 0
+      },
+      {
+       "t": 2.8,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

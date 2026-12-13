@@ -14,14 +14,14 @@
    "id": "screen",
    "label": "Position wizard screen",
    "type": "uiBrowser",
-   "x": 470,
-   "y": 60,
+   "x": 400,
+   "y": 70,
    "z": 1,
    "props": {
     "screen": "x",
     "url": "app.eightfold.ai/positions/create",
-    "zoom": 0.78,
-    "screenWidth": 1600,
+    "zoom": 0.98,
+    "screenWidth": 1380,
     "height": 900,
     "app": {
      "product": "Talent Acquisition",

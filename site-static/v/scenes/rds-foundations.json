@@ -1,0 +1,307 @@
+{
+ "name": "Design system: foundations",
+ "stage": {
+  "w": 1400,
+  "h": 900,
+  "bg": "#f2effc",
+  "glow": "radial-gradient(55% 65% at 70% 20%, rgba(68,51,221,.16), transparent 70%), radial-gradient(40% 50% at 10% 90%, rgba(255,122,69,.16), transparent 70%)",
+  "radius": 24
+ },
+ "loop": 10,
+ "posterAt": 5,
+ "layers": [
+  {
+   "id": "c1",
+   "label": "Colour card",
+   "type": "uiBlocks",
+   "x": 110,
+   "y": 190,
+   "z": 3,
+   "rotate": 0,
+   "props": {
+    "theme": "rl",
+    "width": 560,
+    "blocks": [
+     {
+      "type": "title",
+      "text": "Colour tokens"
+     },
+     {
+      "type": "swatches",
+      "items": [
+       {
+        "name": "Indigo 600",
+        "color": "#4F44E0"
+       },
+       {
+        "name": "Orange 500",
+        "color": "#FF7A45"
+       },
+       {
+        "name": "Green 500",
+        "color": "#21B26B"
+       },
+       {
+        "name": "Red 500",
+        "color": "#E5484D"
+       },
+       {
+        "name": "Ink 900",
+        "color": "#17142E"
+       },
+       {
+        "name": "Lilac 50",
+        "color": "#F2EFFC"
+       }
+      ]
+     }
+    ]
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 30,
+       "x": 0
+      },
+      {
+       "t": 0.2,
+       "opacity": 0,
+       "y": 30,
+       "x": 0
+      },
+      {
+       "t": 0.8,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "label": "Type card",
+   "type": "uiBlocks",
+   "x": 730,
+   "y": 190,
+   "z": 3,
+   "rotate": 0,
+   "props": {
+    "theme": "rl",
+    "width": 560,
+    "blocks": [
+     {
+      "type": "title",
+      "text": "Type scale"
+     },
+     {
+      "type": "typeScale",
+      "items": [
+       {
+        "name": "Display",
+        "size": 40,
+        "sample": "Aa",
+        "weight": 700
+       },
+       {
+        "name": "Heading",
+        "size": 28,
+        "sample": "Aa",
+        "weight": 700
+       },
+       {
+        "name": "Title",
+        "size": 20,
+        "sample": "Aa"
+       },
+       {
+        "name": "Body",
+        "size": 16,
+        "sample": "Aa",
+        "weight": 400
+       }
+      ]
+     }
+    ]
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 30,
+       "x": 0
+      },
+      {
+       "t": 0.6,
+       "opacity": 0,
+       "y": 30,
+       "x": 0
+      },
+      {
+       "t": 1.2,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "label": "Fields card",
+   "type": "uiBlocks",
+   "x": 110,
+   "y": 600,
+   "z": 3,
+   "rotate": 0,
+   "props": {
+    "theme": "rl",
+    "width": 560,
+    "blocks": [
+     {
+      "type": "grid",
+      "cols": "1fr 1fr",
+      "gap": 16,
+      "items": [
+       {
+        "type": "dsField",
+        "label": "Email",
+        "value": "name@mail.com",
+        "state": "focus"
+       },
+       {
+        "type": "dsField",
+        "label": "Phone",
+        "value": "98765 4321",
+        "state": "error",
+        "help": "Enter a 10 digit number"
+       }
+      ]
+     }
+    ]
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 30,
+       "x": 0
+      },
+      {
+       "t": 1.0,
+       "opacity": 0,
+       "y": 30,
+       "x": 0
+      },
+      {
+       "t": 1.6,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "label": "Snack card",
+   "type": "uiBlocks",
+   "x": 730,
+   "y": 620,
+   "z": 3,
+   "rotate": 0,
+   "props": {
+    "theme": "rl",
+    "width": 560,
+    "blocks": [
+     {
+      "type": "dsSnack",
+      "text": "Slot booked for 15 Sep, 9 AM"
+     }
+    ]
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 30,
+       "x": 0
+      },
+      {
+       "t": 1.4,
+       "opacity": 0,
+       "y": 30,
+       "x": 0
+      },
+      {
+       "t": 2.0,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

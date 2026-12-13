@@ -1,0 +1,595 @@
+{
+ "name": "Relevel One score hero",
+ "stage": {
+  "w": 1800,
+  "h": 900,
+  "bg": "#f2effc",
+  "glow": "radial-gradient(55% 65% at 70% 20%, rgba(68,51,221,.16), transparent 70%), radial-gradient(40% 50% at 10% 90%, rgba(255,122,69,.16), transparent 70%)",
+  "radius": 24
+ },
+ "loop": 12,
+ "posterAt": 6,
+ "layers": [
+  {
+   "id": "p1",
+   "label": "Choose a test phone",
+   "type": "uiPhone",
+   "x": 560,
+   "y": 120,
+   "z": 2,
+   "rotate": -4,
+   "props": {
+    "theme": "rl",
+    "width": 340,
+    "bg": "#f7f6fb",
+    "header": "Choose your dream job",
+    "back": true,
+    "headerRight": "Help",
+    "blocks": [
+     {
+      "type": "rlTest",
+      "title": "Business Development Test",
+      "roles": [
+       "Sales Associate",
+       "Business Development Manager",
+       "Relationship Manager"
+      ],
+      "jobs": "500+",
+      "salary": "4+ LPA"
+     },
+     {
+      "type": "rlTest",
+      "title": "Frontend Development Test",
+      "roles": [
+       "Frontend Engineer",
+       "React Native Developer",
+       "Angular JS Developer"
+      ],
+      "jobs": "150+",
+      "salary": "6+ LPA"
+     },
+     {
+      "type": "rlTest",
+      "title": "Backend Development Test",
+      "roles": [
+       "Software Engineer",
+       "Backend Engineer",
+       "Data Engineer"
+      ],
+      "jobs": "350+",
+      "salary": "6+ LPA"
+     }
+    ]
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 60,
+       "x": 0,
+       "scale": 0.96
+      },
+      {
+       "t": 0.2,
+       "opacity": 0,
+       "y": 60,
+       "x": 0,
+       "scale": 0.96
+      },
+      {
+       "t": 0.8,
+       "opacity": 1,
+       "y": 0,
+       "x": 0,
+       "scale": 1
+      },
+      {
+       "t": 11.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0,
+       "scale": 1
+      },
+      {
+       "t": 11.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0,
+       "scale": 1
+      }
+     ]
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 14,
+       "x": 0
+      },
+      {
+       "t": 0.6000000000000001,
+       "opacity": 0,
+       "y": 14,
+       "x": 0
+      },
+      {
+       "t": 1.2,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 11.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 11.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ],
+     "target": ".u-body > .b",
+     "stagger": 0.12
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "label": "Test rounds phone",
+   "type": "uiPhone",
+   "x": 930,
+   "y": 50,
+   "z": 3,
+   "rotate": 0,
+   "props": {
+    "theme": "rl",
+    "width": 340,
+    "bg": "#f7f6fb",
+    "blocks": [
+     {
+      "type": "rlTop"
+     },
+     {
+      "type": "text",
+      "text": "Business Development Test",
+      "size": 22,
+      "color": "#17142e",
+      "weight": 700
+     },
+     {
+      "type": "text",
+      "text": "15th Sep, 9 AM",
+      "size": 12,
+      "style": "margin-top:4px"
+     },
+     {
+      "type": "rlSteps",
+      "items": [
+       "Book a slot",
+       "Take the test",
+       "Complete profile",
+       "Get interviews"
+      ],
+      "done": 2
+     },
+     {
+      "type": "tabs",
+      "active": 0,
+      "items": [
+       "Rounds",
+       "Test instructions"
+      ],
+      "style": "font-size:14px"
+     },
+     {
+      "type": "grid",
+      "cols": "1fr auto",
+      "items": [
+       {
+        "type": "text",
+        "text": "Phase I",
+        "size": 16,
+        "color": "#17142e",
+        "weight": 700
+       },
+       {
+        "type": "text",
+        "text": "350 marks",
+        "size": 12
+       }
+      ]
+     },
+     {
+      "type": "rlRound",
+      "marks": "175",
+      "mins": "45",
+      "title": "Prove your aptitude",
+      "text": "Multiple choice questions on general aptitude and sales knowledge.",
+      "tag": "#Aptitude",
+      "done": true
+     },
+     {
+      "type": "rlRound",
+      "marks": "175",
+      "mins": "45",
+      "title": "Know your industry",
+      "text": "Multiple choice questions on general aptitude and sales knowledge.",
+      "tag": "#IndustryKnowledge",
+      "done": true
+     }
+    ],
+    "tabbar": [
+     {
+      "icon": "home",
+      "label": "Home"
+     },
+     {
+      "icon": "doc",
+      "label": "Test"
+     },
+     {
+      "icon": "clip",
+      "label": "Practice"
+     },
+     {
+      "icon": "trophy",
+      "label": "Leaderboard"
+     },
+     {
+      "icon": "book",
+      "label": "Courses"
+     }
+    ],
+    "tab": 1
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 60,
+       "x": 0,
+       "scale": 0.96
+      },
+      {
+       "t": 0.6,
+       "opacity": 0,
+       "y": 60,
+       "x": 0,
+       "scale": 0.96
+      },
+      {
+       "t": 1.2,
+       "opacity": 1,
+       "y": 0,
+       "x": 0,
+       "scale": 1
+      },
+      {
+       "t": 11.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0,
+       "scale": 1
+      },
+      {
+       "t": 11.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0,
+       "scale": 1
+      }
+     ]
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 14,
+       "x": 0
+      },
+      {
+       "t": 1.0,
+       "opacity": 0,
+       "y": 14,
+       "x": 0
+      },
+      {
+       "t": 1.6,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 11.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 11.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ],
+     "target": ".u-body > .b",
+     "stagger": 0.12
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "scale": 0.4,
+       "opacity": 0
+      },
+      {
+       "t": 1.6,
+       "scale": 0.4,
+       "opacity": 0
+      },
+      {
+       "t": 1.9,
+       "scale": 1.15,
+       "opacity": 1
+      },
+      {
+       "t": 2.05,
+       "scale": 1,
+       "opacity": 1
+      },
+      {
+       "t": 11.3,
+       "scale": 1,
+       "opacity": 1
+      },
+      {
+       "t": 11.8,
+       "scale": 1,
+       "opacity": 0
+      }
+     ],
+     "target": ".r-st.is-done span",
+     "stagger": 0.3
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "label": "Results phone",
+   "type": "uiPhone",
+   "x": 1300,
+   "y": 120,
+   "z": 2,
+   "rotate": 4,
+   "props": {
+    "theme": "rl",
+    "width": 340,
+    "bg": "#f7f6fb",
+    "header": "All results",
+    "back": true,
+    "headerRight": "Help",
+    "blocks": [
+     {
+      "type": "rlMock",
+      "title": "Mini mock score",
+      "date": "23 Sept 2021, 9:58 AM",
+      "score": "180",
+      "max": "200",
+      "rounds": [
+       "88",
+       "92"
+      ]
+     },
+     {
+      "type": "rlMock",
+      "title": "Mini mock score",
+      "date": "16 Sept 2021, 10:12 AM",
+      "score": "164",
+      "max": "200",
+      "rounds": [
+       "80",
+       "84"
+      ]
+     },
+     {
+      "type": "rlMock",
+      "title": "Mini mock score",
+      "date": "9 Sept 2021, 9:40 AM",
+      "score": "141",
+      "max": "200",
+      "rounds": [
+       "70",
+       "71"
+      ]
+     }
+    ]
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 60,
+       "x": 0,
+       "scale": 0.96
+      },
+      {
+       "t": 1.0,
+       "opacity": 0,
+       "y": 60,
+       "x": 0,
+       "scale": 0.96
+      },
+      {
+       "t": 1.6,
+       "opacity": 1,
+       "y": 0,
+       "x": 0,
+       "scale": 1
+      },
+      {
+       "t": 11.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0,
+       "scale": 1
+      },
+      {
+       "t": 11.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0,
+       "scale": 1
+      }
+     ]
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 14,
+       "x": 0
+      },
+      {
+       "t": 1.4,
+       "opacity": 0,
+       "y": 14,
+       "x": 0
+      },
+      {
+       "t": 2.0,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 11.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 11.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ],
+     "target": ".u-body > .b",
+     "stagger": 0.12
+    }
+   ]
+  },
+  {
+   "id": "badge",
+   "label": "Score badge",
+   "type": "uiBadge",
+   "x": 120,
+   "y": 330,
+   "z": 6,
+   "props": {
+    "theme": "rl",
+    "icon": "star",
+    "value": "One score",
+    "label": "In place of a CV, for 500+ jobs"
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 20,
+       "x": 0
+      },
+      {
+       "t": 1.8,
+       "opacity": 0,
+       "y": 20,
+       "x": 0
+      },
+      {
+       "t": 2.4,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 11.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 11.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "badge2",
+   "label": "Rounds badge",
+   "type": "uiBadge",
+   "x": 170,
+   "y": 470,
+   "z": 6,
+   "props": {
+    "theme": "rl",
+    "icon": "clock",
+    "value": "4 rounds \u00b7 2 phases",
+    "label": "Aptitude, industry, writing, pitch"
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 20,
+       "x": 0
+      },
+      {
+       "t": 2.3,
+       "opacity": 0,
+       "y": 20,
+       "x": 0
+      },
+      {
+       "t": 2.9,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 11.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 11.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

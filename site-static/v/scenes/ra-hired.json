@@ -1,0 +1,327 @@
+{
+ "name": "Achievers: recently hired",
+ "stage": {
+  "w": 1400,
+  "h": 900,
+  "bg": "#f2effc",
+  "glow": "radial-gradient(55% 65% at 70% 20%, rgba(68,51,221,.16), transparent 70%), radial-gradient(40% 50% at 10% 90%, rgba(255,122,69,.16), transparent 70%)",
+  "radius": 24
+ },
+ "loop": 10,
+ "posterAt": 5,
+ "layers": [
+  {
+   "id": "p1",
+   "label": "Hired phone",
+   "type": "uiPhone",
+   "x": 330,
+   "y": 50,
+   "z": 3,
+   "rotate": 0,
+   "props": {
+    "theme": "rl",
+    "width": 340,
+    "bg": "#f7f6fb",
+    "header": "Recently hired",
+    "back": true,
+    "blocks": [
+     {
+      "type": "rlPerson",
+      "name": "Aarav K.",
+      "role": "Sales Associate at a fintech",
+      "meta": "Hired 12 days after the test",
+      "score": "312",
+      "i": 0
+     },
+     {
+      "type": "rlPerson",
+      "name": "Meera P.",
+      "role": "Relationship Manager",
+      "meta": "Hired 3 weeks after the test",
+      "score": "291",
+      "i": 3,
+      "bg": "linear-gradient(135deg,#fde9dc,#ffe9f1)"
+     },
+     {
+      "type": "rlPerson",
+      "name": "Rohan T.",
+      "role": "Business Development Exec",
+      "meta": "Hired 9 days after the test",
+      "score": "287",
+      "i": 4,
+      "bg": "linear-gradient(135deg,#e6f7f0,#ece9ff)"
+     }
+    ]
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 60,
+       "x": 0,
+       "scale": 0.96
+      },
+      {
+       "t": 0.2,
+       "opacity": 0,
+       "y": 60,
+       "x": 0,
+       "scale": 0.96
+      },
+      {
+       "t": 0.8,
+       "opacity": 1,
+       "y": 0,
+       "x": 0,
+       "scale": 1
+      },
+      {
+       "t": 9.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0,
+       "scale": 1
+      },
+      {
+       "t": 9.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0,
+       "scale": 1
+      }
+     ]
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 14,
+       "x": 0
+      },
+      {
+       "t": 0.6000000000000001,
+       "opacity": 0,
+       "y": 14,
+       "x": 0
+      },
+      {
+       "t": 1.2,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ],
+     "target": ".u-body > .b",
+     "stagger": 0.12
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "label": "Certificate phone",
+   "type": "uiPhone",
+   "x": 720,
+   "y": 110,
+   "z": 2,
+   "rotate": 4,
+   "props": {
+    "theme": "rl",
+    "width": 340,
+    "bg": "#f7f6fb",
+    "blocks": [
+     {
+      "type": "rlTop"
+     },
+     {
+      "type": "cert",
+      "kicker": "Relevel Achiever",
+      "name": "Diya S.",
+      "text": "Scored in the top 1% of the Business Development Test",
+      "left": "Score 305/350",
+      "right": "Sep 2021"
+     },
+     {
+      "type": "buttons",
+      "items": [
+       "Share on LinkedIn",
+       "Download"
+      ],
+      "primary": 0
+     }
+    ],
+    "tabbar": [
+     {
+      "icon": "home",
+      "label": "Home"
+     },
+     {
+      "icon": "doc",
+      "label": "Test"
+     },
+     {
+      "icon": "clip",
+      "label": "Practice"
+     },
+     {
+      "icon": "trophy",
+      "label": "Leaderboard"
+     },
+     {
+      "icon": "book",
+      "label": "Courses"
+     }
+    ],
+    "tab": 3
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 60,
+       "x": 0,
+       "scale": 0.96
+      },
+      {
+       "t": 0.8,
+       "opacity": 0,
+       "y": 60,
+       "x": 0,
+       "scale": 0.96
+      },
+      {
+       "t": 1.4,
+       "opacity": 1,
+       "y": 0,
+       "x": 0,
+       "scale": 1
+      },
+      {
+       "t": 9.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0,
+       "scale": 1
+      },
+      {
+       "t": 9.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0,
+       "scale": 1
+      }
+     ]
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 14,
+       "x": 0
+      },
+      {
+       "t": 1.2000000000000002,
+       "opacity": 0,
+       "y": 14,
+       "x": 0
+      },
+      {
+       "t": 1.8,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ],
+     "target": ".u-body > .b",
+     "stagger": 0.12
+    }
+   ]
+  },
+  {
+   "id": "cursor",
+   "label": "Cursor",
+   "type": "cursor",
+   "x": 0,
+   "y": 0,
+   "z": 20,
+   "props": {
+    "color": "#111111",
+    "ring": "rgba(31,122,184,.35)",
+    "clicks": [
+     3.95
+    ]
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "x": 1200,
+       "y": 820,
+       "opacity": 0
+      },
+      {
+       "t": 2.6,
+       "x": 1200,
+       "y": 820,
+       "opacity": 1
+      },
+      {
+       "t": 3.8,
+       "x": 900,
+       "y": 640,
+       "opacity": 1
+      },
+      {
+       "t": 4.1,
+       "x": 900,
+       "y": 640,
+       "opacity": 1
+      },
+      {
+       "t": 5,
+       "x": 1100,
+       "y": 780,
+       "opacity": 1
+      },
+      {
+       "t": 5.5,
+       "x": 1100,
+       "y": 780,
+       "opacity": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
