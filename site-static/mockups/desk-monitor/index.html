@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desk monitor mockup · Superthincr</title>
+<meta name="robots" content="noindex">
+<style>
+/* ------------------------------------------------------------------
+   Desk monitor mockup. Everything below is CSS/SVG: no photo.
+   Swap the screen: ?screen=<url>, the picker, drag-drop, paste, or upload.
+   ?embed=1 hides the controls (for iframes on case pages).
+   ?ratio=1/1 | 4/3 | 16/10 | 16/9 sets the frame shape.
+   ------------------------------------------------------------------ */
+:root{
+  --wall:#d8cdbf; --wall-hi:#efe6da; --wall-lo:#b9ab99;
+  --wood:#8a5a37; --wood-hi:#b07a4f; --wood-lo:#5c3a22;
+  --metal:#6a645f; --metal-hi:#8b847d; --metal-lo:#3e3a37;
+  --warm:.55;           /* strength of the warm light, 0..1 */
+  --ratio:1/1;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;background:#1b1916;color:#eee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:100vh;padding:40px 24px 24px}
+body.embed{padding:0;background:transparent}
+
+.stage{position:relative;width:min(92vw,calc((100vh - 190px) * var(--ar)));aspect-ratio:var(--ratio);container-type:size;overflow:hidden;border-radius:18px;
+  --u:min(calc(100cqw / 1000), calc(100cqh / 880));background:var(--wall)}
+body.embed .stage{width:100vw;height:100vh;aspect-ratio:auto;border-radius:0}
+
+/* Wall: base colour, warm key light from upper left, falloff, plaster grain */
+.wall{position:absolute;inset:0;
+  background:
+    radial-gradient(120% 90% at 18% 8%, rgba(255,210,150,calc(var(--warm)*.8)) 0%, rgba(255,214,160,0) 60%),
+    radial-gradient(90% 70% at 50% 30%, var(--wall-hi) 0%, rgba(0,0,0,0) 70%),
+    linear-gradient(180deg, var(--wall) 0%, var(--wall-lo) 100%);}
+.wall::after{content:"";position:absolute;inset:0;opacity:.22;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .3  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");}
+/* vignette */
+.vignette{position:absolute;inset:0;pointer-events:none;z-index:9;
+  background:radial-gradient(130% 110% at 45% 35%, rgba(0,0,0,0) 55%, rgba(40,25,10,.28) 100%)}
+
+/* Desk: thin wooden top edge plus front face, full width */
+.desk{position:absolute;left:0;right:0;bottom:0;height:calc(44*var(--u));z-index:2;
+  background:
+    linear-gradient(180deg, rgba(255,220,180,.35) 0, rgba(255,220,180,0) calc(3*var(--u))),
+    repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 calc(37*var(--u)), rgba(60,30,10,.10) calc(38*var(--u)), rgba(0,0,0,0) calc(41*var(--u))),
+    linear-gradient(90deg, var(--wood-lo), var(--wood) 25%, var(--wood-hi) 45%, var(--wood) 70%, var(--wood-lo));}
+.desk::before{content:"";position:absolute;left:0;right:0;top:calc(-14*var(--u));height:calc(14*var(--u));
+  background:linear-gradient(180deg, rgba(0,0,0,0), rgba(60,40,20,.28));} /* contact shade on wall */
+
+/* Rig: a fixed 1000u x 1000u box, centred and pinned to the bottom. All props live here. */
+.rig{position:absolute;left:50%;bottom:0;width:calc(1000*var(--u));height:calc(1000*var(--u));transform:translateX(-50%);z-index:3}
+.rig > *{position:absolute}
+
+/* Cast shadow of monitor + stand on the wall (light from upper left, so it falls right/down) */
+.cast{left:calc(80*var(--u));top:calc(225*var(--u));width:calc(870*var(--u));height:calc(560*var(--u));
+  background:rgba(70,45,20,.38);filter:blur(calc(28*var(--u)));border-radius:calc(10*var(--u));transform:translate(calc(22*var(--u)),calc(16*var(--u)))}
+.cast.stand{left:calc(418*var(--u));top:calc(700*var(--u));width:calc(210*var(--u));height:calc(260*var(--u));filter:blur(calc(18*var(--u)));opacity:.8}
+
+/* Stand */
+.column{left:calc(395*var(--u));top:calc(735*var(--u));width:calc(210*var(--u));height:calc(222*var(--u));
+  background:linear-gradient(90deg, var(--metal-lo) 0%, var(--metal) 18%, var(--metal-hi) 50%, var(--metal) 82%, var(--metal-lo) 100%);
+  box-shadow:inset 0 calc(30*var(--u)) calc(30*var(--u)) rgba(0,0,0,.35)}
+.column::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,215,170,0) 40%, rgba(255,215,170,calc(var(--warm)*.18)))}
+.base{left:calc(380*var(--u));top:calc(952*var(--u));width:calc(240*var(--u));height:calc(10*var(--u));border-radius:calc(2*var(--u));
+  background:linear-gradient(180deg,var(--metal-hi),var(--metal-lo));box-shadow:0 calc(4*var(--u)) calc(8*var(--u)) rgba(30,15,5,.5)}
+.hinge{left:calc(468*var(--u));top:calc(728*var(--u));width:calc(64*var(--u));height:calc(44*var(--u));border-radius:0 0 calc(22*var(--u)) calc(22*var(--u));
+  background:linear-gradient(90deg,#a7a29c,#e8e4de 45%,#b9b4ad);box-shadow:0 calc(3*var(--u)) calc(6*var(--u)) rgba(0,0,0,.35)}
+.hinge::after{content:"";position:absolute;left:50%;top:calc(14*var(--u));width:calc(22*var(--u));height:calc(22*var(--u));transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(circle at 50% 40%,#2a2724,#0e0d0c 70%);box-shadow:inset 0 calc(2*var(--u)) calc(3*var(--u)) rgba(0,0,0,.8)}
+
+/* Cable */
+.cable{left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+
+/* Monitor */
+.monitor{left:calc(78*var(--u));top:calc(200*var(--u));width:calc(844*var(--u));height:calc(536*var(--u));
+  border-radius:calc(7*var(--u));padding:calc(12*var(--u));
+  background:linear-gradient(180deg,#26231f,#0b0a09);
+  box-shadow:
+    0 0 0 calc(1.6*var(--u)) #4a4540,                       /* aluminium rim */
+    0 calc(1*var(--u)) 0 calc(1.6*var(--u)) rgba(255,225,190,.25),
+    0 calc(24*var(--u)) calc(40*var(--u)) rgba(40,20,5,.35)}
+.screen{position:relative;width:100%;height:100%;overflow:hidden;border-radius:calc(2*var(--u));background:#111}
+.screen img,.screen video,.screen iframe,.screen .slot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;border:0;display:block}
+.screen .slot{display:none}
+/* glass: a faint diagonal sheen plus warm spill from the room */
+.glass{position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(112deg, rgba(255,255,255,0) 0 52%, rgba(255,240,220,.07) 52.2% 63%, rgba(255,255,255,0) 63.2%),
+    radial-gradient(80% 60% at 10% 0%, rgba(255,200,140,calc(var(--warm)*.10)), rgba(255,200,140,0) 60%),
+    linear-gradient(rgba(255,190,120,calc(var(--warm)*.05)),rgba(255,190,120,calc(var(--warm)*.05)))}
+.screen.dim img{filter:brightness(.97) saturate(.98)}
+
+/* Keyboard: brushed edge and a row of keys, running off the bottom */
+.keyboard{left:calc(190*var(--u));top:calc(958*var(--u));width:calc(620*var(--u));height:calc(60*var(--u));border-radius:calc(6*var(--u)) calc(6*var(--u)) 0 0;
+  background:linear-gradient(180deg,#ece8e2,#b8b3ac 40%,#9d978f);box-shadow:0 calc(-2*var(--u)) calc(10*var(--u)) rgba(40,20,5,.35);z-index:5;
+  padding:calc(4*var(--u)) calc(9*var(--u)) 0;display:flex;gap:calc(2.4*var(--u))}
+.keyboard i{flex:1;height:calc(6.5*var(--u));border-radius:calc(1.5*var(--u));background:linear-gradient(180deg,#3a3734,#171513);box-shadow:0 calc(1*var(--u)) 0 rgba(255,255,255,.35)}
+.keyboard i.w2{flex:2}
+
+/* Side props */
+.speaker{left:calc(-10*var(--u));top:calc(828*var(--u));width:calc(58*var(--u));height:calc(134*var(--u));border-radius:calc(6*var(--u)) calc(6*var(--u)) calc(2*var(--u)) calc(2*var(--u));
+  background:linear-gradient(90deg,#3c3935,#6b6661 45%,#47433f 80%,#2c2a27);box-shadow:calc(8*var(--u)) calc(6*var(--u)) calc(14*var(--u)) rgba(40,20,5,.35)}
+.slab{left:calc(895*var(--u));top:calc(950*var(--u));width:calc(130*var(--u));height:calc(9*var(--u));border-radius:calc(2*var(--u));
+  background:linear-gradient(180deg,#5a5652,#2d2a27);box-shadow:0 calc(3*var(--u)) calc(6*var(--u)) rgba(30,15,5,.45)}
+.hide-props .speaker,.hide-props .slab{display:none}
+.hide-keyboard .keyboard{display:none}
+
+/* Controls */
+.ui{position:relative;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;
+  background:rgba(20,18,16,.86);backdrop-filter:blur(10px);padding:10px 12px;border-radius:14px;border:1px solid #3a3530;z-index:20;max-width:96vw}
+.ui label{display:flex;align-items:center;gap:6px;color:#cfc6bb;font-size:12px}
+.ui select,.ui input[type=text],.ui button{font:inherit;font-size:12px;background:#2b2723;color:#f3ede6;border:1px solid #4a433c;border-radius:8px;padding:6px 8px}
+.ui input[type=text]{width:220px}
+.ui button{cursor:pointer}.ui button:hover{background:#3a342e}
+.ui input[type=range]{width:90px}
+.hint{position:fixed;top:12px;left:50%;transform:translateX(-50%);font-size:12px;color:#9c9287;z-index:20}
+body.embed .ui,body.embed .hint,body.clean .ui,body.clean .hint{display:none}
+.drop .stage{outline:3px dashed #e8b27a;outline-offset:6px}
+</style>
+</head>
+<body>
+<div class="hint">Drop, paste or upload a screen. Press H to hide controls.</div>
+
+<div class="stage" id="stage">
+  <div class="wall"></div>
+  <div class="desk"></div>
+  <div class="rig">
+    <div class="cast"></div>
+    <div class="cast stand"></div>
+    <div class="column"></div>
+    <div class="base"></div>
+    <svg class="cable" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M512 758 C 535 790, 600 770, 615 830 S 625 930, 690 950 S 900 954, 1010 956" fill="none" stroke="#151311" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M512 758 C 535 790, 600 770, 615 830 S 625 930, 690 950 S 900 954, 1010 956" fill="none" stroke="rgba(255,220,180,.2)" stroke-width="1" transform="translate(-1.2,-1.2)"/>
+    </svg>
+    <div class="hinge"></div>
+    <div class="monitor">
+      <div class="screen dim" id="screen">
+        <img id="shot" alt="Product screen" src="screens/home-employee-feed.webp">
+        <div class="slot" id="slot"></div>
+        <div class="glass"></div>
+      </div>
+    </div>
+    <div class="speaker"></div>
+    <div class="slab"></div>
+    <div class="keyboard" id="kb"></div>
+  </div>
+  <div class="vignette"></div>
+</div>
+
+<div class="ui">
+  <label>Screen
+    <select id="pick">
+      <option value="screens/home-employee-feed.webp">Career Hub · Home</option>
+      <option value="screens/planner-career-paths-top.webp">Career Hub · Career navigator</option>
+      <option value="screens/marketplace-project-matches.webp">Career Hub · Projects</option>
+      <option value="screens/marketplace-project-detail-top.webp">Career Hub · Project detail</option>
+      <option value="screens/home-skills-interests.webp">Career Hub · Goals</option>
+      <option value="screens/onboarding-almost-there.webp">Career Hub · Profile</option>
+    </select>
+  </label>
+  <input type="text" id="url" placeholder="…or paste an image URL / page URL">
+  <button id="up">Upload</button><input type="file" id="file" accept="image/*,video/*" hidden>
+  <label>Frame
+    <select id="ratio"><option>1/1</option><option>4/3</option><option>16/10</option><option>16/9</option><option>3/4</option></select>
+  </label>
+  <label>Warm light <input type="range" id="warm" min="0" max="1" step=".05" value=".55"></label>
+  <label><input type="checkbox" id="props" checked> Props</label>
+  <label><input type="checkbox" id="keys" checked> Keyboard</label>
+  <button id="link">Copy link</button>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const stage = $('stage'), shot = $('shot'), screen = $('screen');
+  const q = new URLSearchParams(location.search);
+
+  // keyboard keys (one visible row)
+  const kb = $('kb');
+  for (let i = 0; i < 18; i++) { const k = document.createElement('i'); if (i === 0 || i === 17) k.className = 'w2'; kb.appendChild(k); }
+
+  // ratio
+  const setRatio = (r) => {
+    const [a, b] = r.split('/').map(Number);
+    document.documentElement.style.setProperty('--ratio', `${a}/${b}`);
+    stage.style.setProperty('--ar', a / b);
+    $('ratio').value = r;
+  };
+
+  // screen source: image, video, or a live page in an iframe
+  let current = '';
+  const setScreen = (src) => {
+    if (!src) return;
+    current = src;
+    screen.querySelectorAll('video,iframe').forEach((n) => n.remove());
+    const isVideo = /\.(mp4|webm|mov)(\?|$)/i.test(src) || src.startsWith('data:video') || src.startsWith('blob:') && setScreen.kind === 'video';
+    const isPage = /^https?:/.test(src) && !/\.(png|jpe?g|webp|gif|avif|svg)(\?|$)/i.test(src) && !isVideo;
+    shot.style.display = isVideo || isPage ? 'none' : 'block';
+    if (isVideo) {
+      const v = Object.assign(document.createElement('video'), { src, muted: true, loop: true, autoplay: true, playsInline: true });
+      screen.insertBefore(v, screen.querySelector('.glass'));
+    } else if (isPage) {
+      // render the page at a 1440px desktop width and scale it into the screen
+      const f = document.createElement('iframe');
+      f.src = src; f.loading = 'lazy';
+      f.style.cssText = 'width:1440px;height:900px;transform-origin:0 0;inset:0 auto auto 0';
+      const fit = () => { f.style.transform = `scale(${screen.clientWidth / 1440})`; };
+      new ResizeObserver(fit).observe(screen); fit();
+      screen.insertBefore(f, screen.querySelector('.glass'));
+    } else {
+      shot.src = src;
+    }
+  };
+
+  const fromFile = (file) => {
+    if (!file) return;
+    setScreen.kind = file.type.startsWith('video') ? 'video' : 'image';
+    const r = new FileReader();
+    r.onload = () => setScreen(r.result);
+    r.readAsDataURL(file);
+  };
+
+  // init from URL
+  if (q.has('embed')) document.body.classList.add('embed');
+  setRatio(q.get('ratio') || '1/1');
+  if (q.has('warm')) { $('warm').value = q.get('warm'); }
+  document.documentElement.style.setProperty('--warm', $('warm').value);
+  if (q.get('props') === '0') { stage.classList.add('hide-props'); $('props').checked = false; }
+  if (q.get('keyboard') === '0') { stage.classList.add('hide-keyboard'); $('keys').checked = false; }
+  if (q.has('screen')) { setScreen(q.get('screen')); const o = [...$('pick').options].find((o) => o.value === q.get('screen')); if (o) $('pick').value = o.value; }
+
+  // controls
+  $('pick').onchange = (e) => setScreen(e.target.value);
+  $('url').onchange = (e) => setScreen(e.target.value.trim());
+  $('up').onclick = () => $('file').click();
+  $('file').onchange = (e) => fromFile(e.target.files[0]);
+  $('ratio').onchange = (e) => setRatio(e.target.value);
+  $('warm').oninput = (e) => document.documentElement.style.setProperty('--warm', e.target.value);
+  $('props').onchange = (e) => stage.classList.toggle('hide-props', !e.target.checked);
+  $('keys').onchange = (e) => stage.classList.toggle('hide-keyboard', !e.target.checked);
+  $('link').onclick = () => {
+    const p = new URLSearchParams();
+    if (current && !current.startsWith('data:')) p.set('screen', current);
+    p.set('ratio', $('ratio').value); p.set('warm', $('warm').value);
+    if (!$('props').checked) p.set('props', '0');
+    if (!$('keys').checked) p.set('keyboard', '0');
+    const url = `${location.origin}${location.pathname}?${p}`;
+    navigator.clipboard?.writeText(url); $('link').textContent = 'Copied'; setTimeout(() => ($('link').textContent = 'Copy link'), 1200);
+  };
+  addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'h' && e.target.tagName !== 'INPUT') document.body.classList.toggle('clean'); });
+  addEventListener('paste', (e) => {
+    const f = [...(e.clipboardData?.files || [])][0];
+    if (f) fromFile(f); else { const t = e.clipboardData.getData('text'); if (/^(https?:|\/)/.test(t) && e.target.tagName !== 'INPUT') setScreen(t.trim()); }
+  });
+  addEventListener('dragover', (e) => { e.preventDefault(); document.body.classList.add('drop'); });
+  addEventListener('dragleave', () => document.body.classList.remove('drop'));
+  addEventListener('drop', (e) => { e.preventDefault(); document.body.classList.remove('drop'); fromFile(e.dataTransfer.files[0]); });
+})();
+</script>
+</body>
+</html>
