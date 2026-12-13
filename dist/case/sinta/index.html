@@ -1697,6 +1697,16 @@ document.addEventListener('submit',function(event){
 </style>
 <script data-superthincr-brand>
 document.addEventListener('DOMContentLoaded',function(){
+  var timeToFillPanel=document.querySelector('img[src*="sinta-hr-specialists-time-to-fill-full-replacement.png"]');
+  if(timeToFillPanel){
+    timeToFillPanel.src='/assets/sinta-hr-specialists-time-to-fill-transparent.png?v=fcfeeb-bg';
+    var timeToFillBackground=timeToFillPanel.parentElement;
+    if(timeToFillBackground){
+      timeToFillBackground.style.backgroundColor='#FCFEEB';
+      timeToFillBackground.style.borderRadius='20px';
+      timeToFillBackground.style.overflow='hidden';
+    }
+  }
   var specialistsPanel=document.querySelector('img[src*="sinta-hr-specialists-laptop-historical-dashboard.png"]');
   if(specialistsPanel){
     specialistsPanel.src='/assets/sinta-hr-specialists-tablet-dashboard-mobile-matched-bg.png?v=matched-panel-bg';
