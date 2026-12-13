@@ -1709,8 +1709,14 @@ document.addEventListener('DOMContentLoaded',function(){
   }
   var specialistsPanel=document.querySelector('img[src*="sinta-hr-specialists-laptop-historical-dashboard.png"]');
   if(specialistsPanel){
-    specialistsPanel.src='/assets/sinta-hr-specialists-tablet-dashboard-mobile-matched-bg.png?v=matched-panel-bg';
+    specialistsPanel.src='/assets/sinta-hr-specialists-device-panels-transparent.png?v=ebfceb-panels';
     specialistsPanel.alt='Historical hiring dashboards shown on a laptop, tablet, and overlapping mobile phone';
+    var specialistsBackground=specialistsPanel.parentElement;
+    if(specialistsBackground){
+      specialistsBackground.style.backgroundColor='#EBFCEB';
+      specialistsBackground.style.borderRadius='20px';
+      specialistsBackground.style.overflow='hidden';
+    }
   }
   document.querySelectorAll('.footer_email').forEach(function(link){
     link.href='mailto:hello@superthincr.com';
