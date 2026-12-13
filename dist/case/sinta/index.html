@@ -1713,9 +1713,27 @@ document.addEventListener('DOMContentLoaded',function(){
     specialistsPanel.alt='Historical hiring dashboards shown on a laptop, tablet, and overlapping mobile phone';
     var specialistsBackground=specialistsPanel.parentElement;
     if(specialistsBackground){
-      specialistsBackground.style.backgroundColor='#EBFCEB';
+      specialistsBackground.style.backgroundColor='transparent';
+      specialistsBackground.style.position='relative';
       specialistsBackground.style.borderRadius='20px';
       specialistsBackground.style.overflow='hidden';
+      specialistsPanel.style.position='relative';
+      specialistsPanel.style.zIndex='1';
+      ['left','right'].forEach(function(side){
+        var panelBackground=document.createElement('span');
+        panelBackground.setAttribute('aria-hidden','true');
+        panelBackground.setAttribute('data-specialists-panel-background',side);
+        panelBackground.style.position='absolute';
+        panelBackground.style.top='0';
+        panelBackground.style.bottom='0';
+        panelBackground.style.width='calc(50% - 3px)';
+        panelBackground.style[side]='0';
+        panelBackground.style.backgroundColor='#EBFCEB';
+        panelBackground.style.borderRadius='20px';
+        panelBackground.style.pointerEvents='none';
+        panelBackground.style.zIndex='0';
+        specialistsBackground.insertBefore(panelBackground,specialistsPanel);
+      });
     }
   }
   document.querySelectorAll('.footer_email').forEach(function(link){
