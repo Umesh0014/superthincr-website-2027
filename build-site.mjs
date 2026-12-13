@@ -122,6 +122,18 @@ function vendorize(html) {
     return `/vendor/${name}`;
   });
 }
+// Coded visuals (live HTML/CSS + motion, see site-static/v/): these slots no longer use rendered video.
+const CODED = {
+  'eightfold-career-hub': [['hero.webp', '/v/scenes/career-hub-hero.json'], ['layered.webp', '/v/scenes/career-hub-home.json']],
+};
+function codedVisuals(html, slug) {
+  const list = CODED[slug]; if (!list) return html;
+  for (const [poster, scene] of list) {
+    const re = new RegExp(`<video\\b[^>]*poster="[^"]*/${poster.replace('.', '\\.')}"[^>]*>[\\s\\S]*?</video>`);
+    html = html.replace(re, `<div class="st-coded" data-stv="${scene}" style="width:100%"></div>`);
+  }
+  return html.replace('</body>', '<script type="module" src="/v/stv.js"></script></body>');
+}
 function buildCase(c) {
   let html = fs.readFileSync(path.join(DIST, 'case', c.slug, 'index.html'), 'utf8');
   html = html.replace(/\s?data-wf-domain="[^"]*"/, '');
@@ -144,6 +156,7 @@ function buildCase(c) {
   // template cookie banner and leftover links
   html = html.replace(/https?:\/\/(www\.)?(clutch\.co|dribbble\.com|behance\.net|goodfirms\.co|webflow\.com)\/[^"]*arounda[^"]*/gi, '/');
   html = html.replace(/arounda\.agency/gi, 'superthincr.com').replace(/Arounda/g, 'Superthincr').replace(/arounda/g, 'superthincr');
+  html = codedVisuals(html, c.slug);
   const out = path.join(OUT, 'case', c.slug, 'index.html');
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, html);

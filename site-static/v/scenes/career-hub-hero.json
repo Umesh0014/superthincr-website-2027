@@ -1,0 +1,552 @@
+{
+ "name": "Career Hub hero",
+ "stage": {
+  "w": 1800,
+  "h": 900,
+  "bg": "#eaf0fb",
+  "glow": "radial-gradient(60% 70% at 72% 30%, rgba(59,108,245,.16), transparent 70%), radial-gradient(40% 50% at 10% 90%, rgba(236,113,147,.12), transparent 70%)",
+  "radius": 24
+ },
+ "loop": 12,
+ "posterAt": 6,
+ "layers": [
+  {
+   "id": "screen",
+   "label": "Career Navigator screen",
+   "type": "browser",
+   "x": 420,
+   "y": 70,
+   "z": 1,
+   "props": {
+    "screen": "navigator",
+    "url": "careerhub.eightfold.ai/career-navigator",
+    "zoom": 0.7,
+    "height": 900,
+    "title": "Career Navigator",
+    "user": "Jamie Ross",
+    "currentRole": "User Experience Designer",
+    "currentYears": "3 years in",
+    "wave1": "#e0703f",
+    "wave2": "#d55279",
+    "wave3": "#8f4f96",
+    "accent": "#1d71b8",
+    "interestsLabel": "My career interests",
+    "spotlightLabel": "Spotlight roles",
+    "rows": [
+     {
+      "label": "Most Common Career Path",
+      "color": "#2e7bd6",
+      "badges": [
+       "Next role"
+      ],
+      "role": "Senior User Experience Designer",
+      "years": "1-2 years",
+      "people": [
+       "Jenny Owen",
+       "Sam Lee",
+       "Ana Cruz"
+      ],
+      "more": 12,
+      "peopleText": "Jenny Owen and 14 others in this role",
+      "skills": "7 relevant skills",
+      "jobs": "2 open jobs",
+      "mids": [
+       "Creative Director",
+       "Marketing Director"
+      ],
+      "end": "Director of Communications and Marketing",
+      "endYears": "8 years",
+      "endPerson": "Mai Kwong",
+      "endText": "Mai Kwong is in this role",
+      "endJobs": "1 open job"
+     },
+     {
+      "label": "Recommended by Company",
+      "color": "#5b5fc7",
+      "badges": [
+       "Next role",
+       "Spotlight role"
+      ],
+      "role": "Product Designer",
+      "years": "3 years",
+      "people": [
+       "Shay Johnson",
+       "Ravi Nair",
+       "Tom Berg"
+      ],
+      "more": 9,
+      "peopleText": "Shay Johnson and 12 others in this role",
+      "skills": "9 relevant skills",
+      "jobs": "3 open jobs",
+      "mids": [
+       "Design Engineer",
+       "Senior Engineer"
+      ],
+      "end": "Design Manager",
+      "endYears": "7 years",
+      "endPerson": "Elizabeth Grey",
+      "endText": "Elizabeth Grey and 1 other in this role",
+      "endJobs": "2 open jobs"
+     }
+    ],
+    "screenWidth": 1760
+   },
+   "motion": [
+    {
+     "target": ".ch-trunk .ch-path",
+     "keys": [
+      {
+       "t": 0,
+       "draw": 0
+      },
+      {
+       "t": 0.4,
+       "draw": 0
+      },
+      {
+       "t": 1.2,
+       "draw": 1
+      },
+      {
+       "t": 11.2,
+       "draw": 1
+      },
+      {
+       "t": 11.8,
+       "draw": 0
+      }
+     ]
+    },
+    {
+     "target": ".ch-row",
+     "stagger": 0.45,
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 24
+      },
+      {
+       "t": 0.7,
+       "opacity": 0,
+       "y": 24
+      },
+      {
+       "t": 1.4,
+       "opacity": 1,
+       "y": 0
+      },
+      {
+       "t": 11.1,
+       "opacity": 1,
+       "y": 0
+      },
+      {
+       "t": 11.6,
+       "opacity": 0,
+       "y": 0
+      }
+     ]
+    },
+    {
+     "target": ".ch-link .ch-path",
+     "stagger": 0.45,
+     "keys": [
+      {
+       "t": 0,
+       "draw": 0
+      },
+      {
+       "t": 1.3,
+       "draw": 0
+      },
+      {
+       "t": 2.1,
+       "draw": 1,
+       "ease": "ease-in-out"
+      },
+      {
+       "t": 11.6,
+       "draw": 1
+      }
+     ]
+    },
+    {
+     "target": ".ch-mid",
+     "stagger": 0.2,
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "scale": 0.6
+      },
+      {
+       "t": 1.6,
+       "opacity": 0,
+       "scale": 0.6
+      },
+      {
+       "t": 2.0,
+       "opacity": 1,
+       "scale": 1
+      }
+     ]
+    },
+    {
+     "target": ".ch-card--b",
+     "stagger": 0.45,
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "x": -24
+      },
+      {
+       "t": 2.0,
+       "opacity": 0,
+       "x": -24
+      },
+      {
+       "t": 2.5,
+       "opacity": 1,
+       "x": 0
+      }
+     ]
+    },
+    {
+     "target": ".ch-interests",
+     "keys": [
+      {
+       "t": 3.3,
+       "scale": 1
+      },
+      {
+       "t": 3.42,
+       "scale": 0.94
+      },
+      {
+       "t": 3.6,
+       "scale": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nextRole",
+   "label": "Next role card (floating)",
+   "type": "roleCard",
+   "x": 40,
+   "y": 530,
+   "z": 5,
+   "rotate": -2,
+   "props": {
+    "badges": [
+     "Next role"
+    ],
+    "role": "Senior User Experience Designer",
+    "years": "1-2 years",
+    "fitLabel": "Skill match",
+    "fit": 82,
+    "skills": [
+     "User research",
+     "Prototyping",
+     "Design systems",
+     "Facilitation"
+    ],
+    "have": 2,
+    "footLeft": "7 relevant skills",
+    "footRight": "2 open jobs",
+    "width": 400
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 40,
+       "scale": 0.96
+      },
+      {
+       "t": 1.9,
+       "opacity": 0,
+       "y": 40,
+       "scale": 0.96
+      },
+      {
+       "t": 2.6,
+       "opacity": 1,
+       "y": 0,
+       "scale": 1
+      },
+      {
+       "t": 6.5,
+       "opacity": 1,
+       "y": -10,
+       "scale": 1,
+       "ease": "ease-in-out"
+      },
+      {
+       "t": 10.8,
+       "opacity": 1,
+       "y": 0,
+       "scale": 1,
+       "ease": "ease-in-out"
+      },
+      {
+       "t": 11.5,
+       "opacity": 0,
+       "y": 20,
+       "scale": 0.98
+      }
+     ]
+    },
+    {
+     "target": ".ch-bar__fill",
+     "keys": [
+      {
+       "t": 0,
+       "sx": 0
+      },
+      {
+       "t": 2.5,
+       "sx": 0
+      },
+      {
+       "t": 3.6,
+       "sx": 1
+      },
+      {
+       "t": 11.5,
+       "sx": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "interests",
+   "label": "Career interests popover (over its screen)",
+   "type": "interests",
+   "x": 1250,
+   "y": 400,
+   "z": 6,
+   "props": {
+    "title": "My career interests",
+    "sub": "Pick what you want to grow into",
+    "width": 350,
+    "items": [
+     {
+      "label": "Product leadership",
+      "on": true
+     },
+     {
+      "label": "Design systems",
+      "on": true
+     },
+     {
+      "label": "People management",
+      "on": false
+     }
+    ],
+    "cta": "Save interests"
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": -12,
+       "scale": 0.97
+      },
+      {
+       "t": 3.55,
+       "opacity": 0,
+       "y": -12,
+       "scale": 0.97
+      },
+      {
+       "t": 3.9,
+       "opacity": 1,
+       "y": 0,
+       "scale": 1
+      },
+      {
+       "t": 9.4,
+       "opacity": 1,
+       "y": 0,
+       "scale": 1
+      },
+      {
+       "t": 9.8,
+       "opacity": 0,
+       "y": -8,
+       "scale": 0.98
+      }
+     ]
+    },
+    {
+     "target": ".ch-opt1 .ch-box",
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0.25,
+       "scale": 1
+      },
+      {
+       "t": 4.75,
+       "opacity": 0.25,
+       "scale": 0.8
+      },
+      {
+       "t": 4.95,
+       "opacity": 1,
+       "scale": 1.15
+      },
+      {
+       "t": 5.1,
+       "opacity": 1,
+       "scale": 1
+      },
+      {
+       "t": 11.9,
+       "opacity": 1,
+       "scale": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chip",
+   "label": "Floating chip",
+   "type": "chip",
+   "x": 1180,
+   "y": 800,
+   "z": 7,
+   "props": {
+    "text": "Roles, projects and mentors matched to your skills",
+    "dot": "#22b07d",
+    "bg": "#ffffff",
+    "color": "#1f2533"
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 14
+      },
+      {
+       "t": 5.6,
+       "opacity": 0,
+       "y": 14
+      },
+      {
+       "t": 6.1,
+       "opacity": 1,
+       "y": 0
+      },
+      {
+       "t": 10.6,
+       "opacity": 1,
+       "y": 0
+      },
+      {
+       "t": 11.1,
+       "opacity": 0,
+       "y": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cursor",
+   "label": "Cursor",
+   "type": "cursor",
+   "x": 0,
+   "y": 0,
+   "z": 10,
+   "props": {
+    "color": "#111111",
+    "ring": "rgba(29,113,184,.35)",
+    "clicks": [
+     3.4,
+     4.85,
+     8.6
+    ]
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "x": 1020,
+       "y": 830,
+       "opacity": 0
+      },
+      {
+       "t": 1.6,
+       "x": 1020,
+       "y": 830,
+       "opacity": 0
+      },
+      {
+       "t": 2.0,
+       "x": 1000,
+       "y": 800,
+       "opacity": 1
+      },
+      {
+       "t": 3.3,
+       "x": 1371,
+       "y": 366,
+       "opacity": 1
+      },
+      {
+       "t": 3.6,
+       "x": 1371,
+       "y": 366
+      },
+      {
+       "t": 4.7,
+       "x": 1295,
+       "y": 556
+      },
+      {
+       "t": 5.4,
+       "x": 1299,
+       "y": 560
+      },
+      {
+       "t": 8.5,
+       "x": 1420,
+       "y": 660
+      },
+      {
+       "t": 9.0,
+       "x": 1420,
+       "y": 660
+      },
+      {
+       "t": 10.6,
+       "x": 1020,
+       "y": 830,
+       "opacity": 1
+      },
+      {
+       "t": 11.2,
+       "x": 1020,
+       "y": 830,
+       "opacity": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
