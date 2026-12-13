@@ -1,0 +1,321 @@
+{
+ "name": "Talent Tracking: duplicate a position",
+ "stage": {
+  "w": 1400,
+  "h": 900,
+  "bg": "#edf2fa",
+  "glow": "radial-gradient(60% 70% at 75% 25%, rgba(31,122,184,.16), transparent 70%), radial-gradient(40% 50% at 8% 95%, rgba(76,199,166,.14), transparent 70%)",
+  "radius": 24
+ },
+ "loop": 10,
+ "posterAt": 5.5,
+ "layers": [
+  {
+   "id": "screen",
+   "label": "Create position screen",
+   "type": "uiBrowser",
+   "x": 100,
+   "y": 70,
+   "z": 1,
+   "props": {
+    "url": "app.eightfold.ai/positions/create",
+    "zoom": 0.75,
+    "screenWidth": 1600,
+    "height": 830,
+    "app": {
+     "product": "Talent Acquisition",
+     "items": [
+      "Positions",
+      "Talent>",
+      "Engage>",
+      "Insights>",
+      "More>"
+     ],
+     "active": 0,
+     "bell": 8,
+     "user": "James Lee"
+    },
+    "pad": "32px 48px",
+    "blocks": [
+     {
+      "type": "banner",
+      "h": 200
+     },
+     {
+      "type": "stack",
+      "gap": 22,
+      "style": "max-width:900px;margin:30px auto 0",
+      "items": [
+       {
+        "type": "h1",
+        "crumb": "Home > Create position",
+        "text": "You can use a role or an existing position to start with",
+        "style": "font-size:30px"
+       },
+       {
+        "type": "option",
+        "icon": "brief",
+        "title": "Duplicate from role",
+        "text": "Streamline your process by duplicating the position details from an existing role"
+       },
+       {
+        "type": "option",
+        "icon": "copy",
+        "title": "Duplicate position",
+        "text": "Simplify your task by duplicating the details of a current position."
+       },
+       {
+        "type": "option",
+        "icon": "clip",
+        "title": "Create from scratch",
+        "text": "Start fresh and build your unique position from the ground up"
+       }
+      ]
+     }
+    ],
+    "overlay": {
+     "kind": "modal",
+     "width": 620,
+     "top": 230,
+     "title": "Duplicate position",
+     "blocks": [
+      {
+       "type": "field",
+       "label": "Select a position",
+       "value": "Product manager (12345) \u00b7 Bengaluru",
+       "kind": "select"
+      },
+      {
+       "type": "list",
+       "items": [
+        {
+         "icon": "check",
+         "title": "Job details and intake form",
+         "sub": "Copied as they are"
+        },
+        {
+         "icon": "check",
+         "title": "Interview plan and hiring team",
+         "sub": "You can edit them in the next steps"
+        }
+       ]
+      },
+      {
+       "type": "buttons",
+       "items": [
+        "Cancel",
+        "Duplicate"
+       ],
+       "primary": 1,
+       "align": "flex-end"
+      }
+     ]
+    }
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 16,
+       "x": 0
+      },
+      {
+       "t": 0.2,
+       "opacity": 0,
+       "y": 16,
+       "x": 0
+      },
+      {
+       "t": 0.8,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ],
+     "target": ".b-option",
+     "stagger": 0.18
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0
+      },
+      {
+       "t": 3.2,
+       "opacity": 0
+      },
+      {
+       "t": 3.6,
+       "opacity": 1
+      },
+      {
+       "t": 9.0,
+       "opacity": 1
+      },
+      {
+       "t": 9.4,
+       "opacity": 0
+      }
+     ],
+     "target": ".u-dim"
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 30,
+       "scale": 0.97
+      },
+      {
+       "t": 3.3,
+       "opacity": 0,
+       "y": 30,
+       "scale": 0.97
+      },
+      {
+       "t": 3.8,
+       "opacity": 1,
+       "y": 0,
+       "scale": 1
+      },
+      {
+       "t": 9.0,
+       "opacity": 1,
+       "y": 0,
+       "scale": 1
+      },
+      {
+       "t": 9.4,
+       "opacity": 0,
+       "y": 10,
+       "scale": 0.98
+      }
+     ],
+     "target": ".u-modal"
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 10,
+       "x": 0
+      },
+      {
+       "t": 4.0,
+       "opacity": 0,
+       "y": 10,
+       "x": 0
+      },
+      {
+       "t": 4.6,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.0,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.5,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ],
+     "target": ".u-modal .u-li",
+     "stagger": 0.3
+    }
+   ]
+  },
+  {
+   "id": "cursor",
+   "label": "Cursor",
+   "type": "cursor",
+   "x": 0,
+   "y": 0,
+   "z": 20,
+   "props": {
+    "color": "#111111",
+    "ring": "rgba(31,122,184,.35)",
+    "clicks": [
+     3.05,
+     7.2
+    ]
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "x": 700,
+       "y": 860,
+       "opacity": 0
+      },
+      {
+       "t": 1.2,
+       "x": 700,
+       "y": 860,
+       "opacity": 1
+      },
+      {
+       "t": 2.9,
+       "x": 973,
+       "y": 633,
+       "opacity": 1
+      },
+      {
+       "t": 3.3,
+       "x": 973,
+       "y": 633,
+       "opacity": 1
+      },
+      {
+       "t": 6.9,
+       "x": 1145,
+       "y": 561,
+       "opacity": 1
+      },
+      {
+       "t": 7.6,
+       "x": 1145,
+       "y": 561,
+       "opacity": 1
+      },
+      {
+       "t": 8.6,
+       "x": 900,
+       "y": 820,
+       "opacity": 1
+      },
+      {
+       "t": 9.1,
+       "x": 900,
+       "y": 820,
+       "opacity": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

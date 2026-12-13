@@ -1,0 +1,334 @@
+{
+ "name": "Talent Tracking: approval center",
+ "stage": {
+  "w": 1400,
+  "h": 900,
+  "bg": "#edf2fa",
+  "glow": "radial-gradient(60% 70% at 75% 25%, rgba(31,122,184,.16), transparent 70%), radial-gradient(40% 50% at 8% 95%, rgba(76,199,166,.14), transparent 70%)",
+  "radius": 24
+ },
+ "loop": 10,
+ "posterAt": 5,
+ "layers": [
+  {
+   "id": "screen",
+   "label": "Approval center screen",
+   "type": "uiBrowser",
+   "x": 100,
+   "y": 70,
+   "z": 1,
+   "props": {
+    "url": "app.eightfold.ai/approvals",
+    "zoom": 0.75,
+    "screenWidth": 1600,
+    "height": 830,
+    "app": {
+     "product": "Talent Acquisition",
+     "items": [
+      "Positions>",
+      "Talent",
+      "Engage",
+      "Insights",
+      "More"
+     ],
+     "active": 0,
+     "bell": 8,
+     "user": "James Lee"
+    },
+    "pad": "32px 48px 0",
+    "blocks": [
+     {
+      "type": "h1",
+      "text": "Approval center"
+     },
+     {
+      "type": "grid",
+      "cols": "auto 1fr auto",
+      "align": "center",
+      "items": [
+       {
+        "type": "tabs",
+        "pill": true,
+        "active": 2,
+        "items": [
+         {
+          "label": "All",
+          "count": 8
+         },
+         {
+          "label": "Positions",
+          "count": 8
+         },
+         {
+          "label": "Offers",
+          "count": 8
+         }
+        ]
+       },
+       {
+        "type": "space",
+        "h": 1
+       },
+       {
+        "type": "filters",
+        "items": [
+         "Role",
+         "Status"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "grid",
+      "cols": "500px 1fr",
+      "gap": 0,
+      "style": "margin:28px -48px 0;border-top:1px solid #e5e7eb",
+      "items": [
+       {
+        "type": "statusList",
+        "items": [
+         {
+          "tag": "Draft",
+          "tone": "draft",
+          "title": "Mass offer",
+          "meta": "Created by me \u00b7 Last updated 8 days ago"
+         },
+         {
+          "tag": "Pending approval",
+          "tone": "pending",
+          "title": "Umesh Dinde",
+          "meta": "Created by Samrudh Sharma \u00b7 12 days ago",
+          "warn": "Action required"
+         },
+         {
+          "tag": "Revoked",
+          "tone": "danger",
+          "title": "Gaurav Singh",
+          "meta": "Vice president \u00b7 Approved 8 days ago",
+          "warn": "Action required",
+          "on": true
+         },
+         {
+          "tag": "Offer accepted",
+          "tone": "ok",
+          "title": "Aritro Saha",
+          "meta": "Created by me \u00b7 Approved 8 days ago"
+         }
+        ]
+       },
+       {
+        "type": "stack",
+        "style": "padding:34px 60px",
+        "items": [
+         {
+          "type": "tabs",
+          "active": 1,
+          "items": [
+           "Offer details",
+           "Approvers & watcher",
+           "Offer history",
+           "Comments"
+          ]
+         },
+         {
+          "type": "card",
+          "items": [
+           {
+            "type": "people",
+            "title": "Approvers",
+            "badge": "Creator",
+            "items": [
+             {
+              "name": "Jane Doe",
+              "role": "Recruiter \u00b7 HR"
+             },
+             {
+              "name": "Leela Krishna Annam",
+              "role": "Hiring manager \u00b7 Principal"
+             },
+             {
+              "name": "Sachit Kamat",
+              "role": "CPO"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "buttons",
+          "items": [
+           "Edit offer",
+           "Candidate response"
+          ],
+          "primary": 1,
+          "align": "flex-end"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 0,
+       "x": -20
+      },
+      {
+       "t": 0.2,
+       "opacity": 0,
+       "y": 0,
+       "x": -20
+      },
+      {
+       "t": 0.8,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ],
+     "target": ".u-sli",
+     "stagger": 0.2
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 12,
+       "x": 0
+      },
+      {
+       "t": 1.2,
+       "opacity": 0,
+       "y": 12,
+       "x": 0
+      },
+      {
+       "t": 1.8,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ],
+     "target": ".u-person",
+     "stagger": 0.5
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "scale": 0.3,
+       "opacity": 0
+      },
+      {
+       "t": 1.5,
+       "scale": 0.3,
+       "opacity": 0
+      },
+      {
+       "t": 1.8,
+       "scale": 1.2,
+       "opacity": 1
+      },
+      {
+       "t": 1.95,
+       "scale": 1,
+       "opacity": 1
+      },
+      {
+       "t": 9.3,
+       "scale": 1,
+       "opacity": 1
+      },
+      {
+       "t": 9.7,
+       "scale": 0.3,
+       "opacity": 0
+      }
+     ],
+     "target": ".u-chk",
+     "stagger": 0.5
+    }
+   ]
+  },
+  {
+   "id": "badge",
+   "label": "Status badge",
+   "type": "uiBadge",
+   "x": 1010,
+   "y": 770,
+   "z": 6,
+   "props": {
+    "theme": "ef",
+    "icon": "check",
+    "value": "3 of 3 approved",
+    "label": "Offer ready to send"
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 20,
+       "x": 0
+      },
+      {
+       "t": 3.4,
+       "opacity": 0,
+       "y": 20,
+       "x": 0
+      },
+      {
+       "t": 4.0,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

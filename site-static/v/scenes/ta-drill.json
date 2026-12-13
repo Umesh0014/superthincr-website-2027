@@ -1,0 +1,545 @@
+{
+ "name": "TA dashboards: time to hire drill-down",
+ "stage": {
+  "w": 1400,
+  "h": 900,
+  "bg": "#edf2fa",
+  "glow": "radial-gradient(60% 70% at 75% 25%, rgba(31,122,184,.16), transparent 70%), radial-gradient(40% 50% at 8% 95%, rgba(76,199,166,.14), transparent 70%)",
+  "radius": 24
+ },
+ "loop": 10,
+ "posterAt": 5.5,
+ "layers": [
+  {
+   "id": "screen",
+   "label": "Overview with drill-down panel",
+   "type": "uiBrowser",
+   "x": 100,
+   "y": 70,
+   "z": 1,
+   "props": {
+    "url": "app.eightfold.ai/positions",
+    "zoom": 0.74,
+    "screenWidth": 1600,
+    "height": 830,
+    "app": {
+     "product": "Talent Acquisition",
+     "items": [
+      "Positions",
+      "Talent>",
+      "Engage>",
+      "Insights>",
+      "More>"
+     ],
+     "active": 0,
+     "bell": 8,
+     "user": "James Lee"
+    },
+    "pad": "28px 48px",
+    "blocks": [
+     {
+      "type": "h1",
+      "text": "Positions"
+     },
+     {
+      "type": "tabs",
+      "active": 0,
+      "items": [
+       "TA manager overview",
+       "Recruiter overview",
+       "Hiring manager overview",
+       {
+        "label": "All positions",
+        "count": 8
+       },
+       {
+        "label": "AI recruiters",
+        "count": 8
+       },
+       {
+        "label": "Approvals",
+        "count": 8
+       }
+      ]
+     },
+     {
+      "type": "title",
+      "text": "Org level goals",
+      "action": "Manage"
+     },
+     {
+      "type": "grid",
+      "cols": "repeat(4,1fr)",
+      "items": [
+       {
+        "type": "goal",
+        "label": "Hired",
+        "value": "200",
+        "delta": "115%",
+        "tone": "ok",
+        "goal": "June goal: 150",
+        "bars": [
+         70,
+         90,
+         95,
+         85,
+         50,
+         60
+        ],
+        "color": "#1d8ae0"
+       },
+       {
+        "type": "goal",
+        "label": "Average time to hire (days)",
+        "value": "36",
+        "delta": "120%",
+        "tone": "danger",
+        "goal": "June goal: 30",
+        "bars": [
+         70,
+         90,
+         95,
+         85,
+         50,
+         60
+        ],
+        "color": "#7c4dff"
+       },
+       {
+        "type": "goal",
+        "label": "Average match score",
+        "value": "4.3",
+        "delta": "4.4%",
+        "tone": "danger",
+        "goal": "June goal: 4.5",
+        "bars": [
+         70,
+         90,
+         95,
+         85,
+         50,
+         60
+        ],
+        "color": "#ef6c00"
+       },
+       {
+        "type": "goal",
+        "label": "Average offer acceptance rate",
+        "value": "75%",
+        "delta": "10%",
+        "tone": "ok",
+        "goal": "June goal: 65%",
+        "bars": [
+         70,
+         90,
+         95,
+         85,
+         50,
+         60
+        ],
+        "color": "#1f9e8c"
+       }
+      ]
+     },
+     {
+      "type": "card",
+      "items": [
+       {
+        "type": "grid",
+        "cols": "auto auto 1fr",
+        "align": "center",
+        "gap": 24,
+        "items": [
+         {
+          "type": "title",
+          "text": "My recruiters"
+         },
+         {
+          "type": "tabs",
+          "pill": true,
+          "active": 1,
+          "items": [
+           {
+            "label": "Open positions",
+            "count": 12
+           },
+           "Hires"
+          ]
+         },
+         {
+          "type": "space",
+          "h": 1
+         }
+        ]
+       },
+       {
+        "type": "filters",
+        "items": [
+         "Location",
+         "Departments",
+         "Last 6 months"
+        ],
+        "active": 2,
+        "right": "Sort by  Latest first"
+       },
+       {
+        "type": "table",
+        "check": true,
+        "cols": [
+         "Recruiters 25",
+         "Hires",
+         "Avg time to hire (days)",
+         "Avg match score",
+         "Candidate NPS",
+         "Offer acceptance",
+         "Source of hire"
+        ],
+        "rows": [
+         [
+          {
+           "person": "Gustavo Botosh",
+           "sub": "Sr. recruiter"
+          },
+          {
+           "value": 15,
+           "bars": [
+            80,
+            95,
+            75,
+            45,
+            35,
+            60
+           ],
+           "color": "#1d8ae0"
+          },
+          "45",
+          {
+           "dots": 4
+          },
+          "8.0",
+          "90%",
+          {
+           "chips": [
+            "LinkedIn 4",
+            "Other 11"
+           ]
+          }
+         ],
+         [
+          {
+           "person": "Marley Bergson",
+           "sub": "Sr. recruiter"
+          },
+          {
+           "value": 15,
+           "bars": [
+            80,
+            95,
+            75,
+            45,
+            35,
+            60
+           ],
+           "color": "#1d8ae0"
+          },
+          "45",
+          {
+           "dots": 4
+          },
+          "8.0",
+          "90%",
+          {
+           "chips": [
+            "LinkedIn 4",
+            "Other 11"
+           ]
+          }
+         ],
+         [
+          {
+           "person": "Ahmad Siphron",
+           "sub": "Sr. recruiter"
+          },
+          {
+           "value": 15,
+           "bars": [
+            80,
+            95,
+            75,
+            45,
+            35,
+            60
+           ],
+           "color": "#1d8ae0"
+          },
+          "45",
+          {
+           "dots": 4
+          },
+          "8.0",
+          "90%",
+          {
+           "chips": [
+            "LinkedIn 4",
+            "Other 11"
+           ]
+          }
+         ],
+         [
+          {
+           "person": "Hanna Geidt",
+           "sub": "Sr. recruiter"
+          },
+          {
+           "value": 15,
+           "bars": [
+            80,
+            95,
+            75,
+            45,
+            35,
+            60
+           ],
+           "color": "#1d8ae0"
+          },
+          "45",
+          {
+           "dots": 4
+          },
+          "8.0",
+          "90%",
+          {
+           "chips": [
+            "LinkedIn 4",
+            "Other 11"
+           ]
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "overlay": {
+     "kind": "panel",
+     "width": 620,
+     "blocks": [
+      {
+       "type": "stack",
+       "style": "padding:30px",
+       "gap": 22,
+       "items": [
+        {
+         "type": "grid",
+         "cols": "1fr auto",
+         "align": "center",
+         "items": [
+          {
+           "type": "title",
+           "text": "Average time to hire"
+          },
+          {
+           "type": "button",
+           "text": "Close",
+           "style": "ghost"
+          }
+         ]
+        },
+        {
+         "type": "goal",
+         "label": "Last 6 months",
+         "value": "36 days",
+         "delta": "6 over goal",
+         "tone": "danger",
+         "goal": "June goal: 30 days",
+         "bars": [
+          55,
+          70,
+          80,
+          95,
+          75,
+          65
+         ],
+         "color": "#7c4dff"
+        },
+        {
+         "type": "text",
+         "text": "Slowest positions",
+         "size": 18,
+         "color": "#1e2430",
+         "weight": 500
+        },
+        {
+         "type": "table",
+         "cols": [
+          "Position",
+          "Recruiter",
+          "Days open",
+          "Stage stuck"
+         ],
+         "rows": [
+          [
+           "UX Designer (12345)",
+           {
+            "person": "Hanna Geidt",
+            "sub": "Sr. recruiter"
+           },
+           "55",
+           {
+            "tag": "HM review",
+            "tone": "pending"
+           }
+          ],
+          [
+           "Data Engineer (12411)",
+           {
+            "person": "Ahmad Siphron",
+            "sub": "Sr. recruiter"
+           },
+           "48",
+           {
+            "tag": "Interview",
+            "tone": "info"
+           }
+          ],
+          [
+           "Product Manager (12345)",
+           {
+            "person": "Marley Bergson",
+            "sub": "Sr. recruiter"
+           },
+           "41",
+           {
+            "tag": "Offer",
+            "tone": "violet"
+           }
+          ]
+         ]
+        },
+        {
+         "type": "buttons",
+         "items": [
+          "Message recruiters",
+          "Open in Insights"
+         ],
+         "primary": 1
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0
+      },
+      {
+       "t": 1.6,
+       "opacity": 0
+      },
+      {
+       "t": 2.0,
+       "opacity": 1
+      },
+      {
+       "t": 9.0,
+       "opacity": 1
+      },
+      {
+       "t": 9.5,
+       "opacity": 0
+      }
+     ],
+     "target": ".u-dim"
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "x": 680
+      },
+      {
+       "t": 1.7,
+       "x": 680
+      },
+      {
+       "t": 2.4,
+       "x": 0,
+       "ease": "cubic-bezier(.2,.8,.2,1)"
+      },
+      {
+       "t": 9.0,
+       "x": 0
+      },
+      {
+       "t": 9.6,
+       "x": 680
+      }
+     ],
+     "target": ".u-panel"
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "sy": 0
+      },
+      {
+       "t": 2.5,
+       "sy": 0
+      },
+      {
+       "t": 3.1,
+       "sy": 1
+      },
+      {
+       "t": 9.6,
+       "sy": 1
+      }
+     ],
+     "target": ".u-panel .u-bars i",
+     "stagger": 0.07
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 0,
+       "x": 24
+      },
+      {
+       "t": 3.0,
+       "opacity": 0,
+       "y": 0,
+       "x": 24
+      },
+      {
+       "t": 3.6,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.0,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.5,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ],
+     "target": ".u-panel .u-tr",
+     "stagger": 0.2
+    }
+   ]
+  }
+ ]
+}

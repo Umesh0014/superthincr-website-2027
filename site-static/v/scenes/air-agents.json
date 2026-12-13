@@ -1,0 +1,349 @@
+{
+ "name": "AI Recruiter: agent list",
+ "stage": {
+  "w": 1400,
+  "h": 900,
+  "bg": "#edf2fa",
+  "glow": "radial-gradient(60% 70% at 75% 25%, rgba(31,122,184,.16), transparent 70%), radial-gradient(40% 50% at 8% 95%, rgba(76,199,166,.14), transparent 70%)",
+  "radius": 24
+ },
+ "loop": 10,
+ "posterAt": 5,
+ "layers": [
+  {
+   "id": "screen",
+   "label": "Recruiter agents screen",
+   "type": "uiBrowser",
+   "x": 100,
+   "y": 70,
+   "z": 1,
+   "props": {
+    "url": "app.eightfold.ai/agents",
+    "zoom": 0.75,
+    "screenWidth": 1600,
+    "height": 830,
+    "app": {
+     "product": "AI One",
+     "items": [
+      "Overview",
+      "Agents",
+      "Insights",
+      "My tasks",
+      "Community"
+     ],
+     "active": 1,
+     "search": "Search demands or resources",
+     "copilot": false,
+     "user": "John Green"
+    },
+    "pad": "28px 48px",
+    "blocks": [
+     {
+      "type": "grid",
+      "cols": "1fr auto",
+      "align": "center",
+      "items": [
+       {
+        "type": "h1",
+        "text": "Recruiter Agents"
+       },
+       {
+        "type": "button",
+        "text": "Create agent",
+        "style": "pri"
+       }
+      ]
+     },
+     {
+      "type": "tabs",
+      "active": 0,
+      "items": [
+       "My agents",
+       "All agents"
+      ]
+     },
+     {
+      "type": "grid",
+      "cols": "repeat(3,170px)",
+      "gap": 16,
+      "items": [
+       {
+        "type": "stat",
+        "label": "All",
+        "value": "35",
+        "tint": "#d9f4fb",
+        "style": "border-radius:20px"
+       },
+       {
+        "type": "stat",
+        "label": "Assisted",
+        "value": "25",
+        "tint": "#e6f8ef",
+        "style": "border-radius:20px"
+       },
+       {
+        "type": "stat",
+        "label": "Disabled",
+        "value": "5",
+        "tint": "#f3f4f6",
+        "style": "border-radius:20px"
+       }
+      ]
+     },
+     {
+      "type": "filters",
+      "items": [
+       "Department",
+       "Level",
+       "Location",
+       "All filters",
+       "Sort by: name"
+      ]
+     },
+     {
+      "type": "table",
+      "cols": [
+       "Agent name",
+       "Department",
+       "Level",
+       "Location",
+       "State"
+      ],
+      "rows": [
+       [
+        {
+         "person": "Alex White",
+         "sub": ""
+        },
+        "Engineering",
+        "P2, P3, P4",
+        "N America, S America",
+        {
+         "tag": "Automated",
+         "tone": "ok"
+        }
+       ],
+       [
+        {
+         "person": "Jane Drew",
+         "sub": ""
+        },
+        "Design",
+        "P2, P3",
+        "Seattle, Boston",
+        {
+         "tag": "Assisted",
+         "tone": "info"
+        }
+       ],
+       [
+        {
+         "person": "Marilyn Arcadis",
+         "sub": ""
+        },
+        "Sales",
+        "P1, P2",
+        "London, Berlin",
+        {
+         "tag": "Automated",
+         "tone": "ok"
+        }
+       ],
+       [
+        {
+         "person": "Nikhil Rao",
+         "sub": ""
+        },
+        "Engineering",
+        "P3, P4",
+        "Bengaluru, Noida",
+        {
+         "tag": "Assisted",
+         "tone": "info"
+        }
+       ],
+       [
+        {
+         "person": "Sam Ortiz",
+         "sub": ""
+        },
+        "Support",
+        "P1",
+        "Remote",
+        {
+         "tag": "Disabled",
+         "tone": "draft"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 14,
+       "x": 0
+      },
+      {
+       "t": 0.2,
+       "opacity": 0,
+       "y": 14,
+       "x": 0
+      },
+      {
+       "t": 0.8,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ],
+     "target": ".u-body > .b",
+     "stagger": 0.1
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 0,
+       "x": -16
+      },
+      {
+       "t": 0.9,
+       "opacity": 0,
+       "y": 0,
+       "x": -16
+      },
+      {
+       "t": 1.5,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ],
+     "target": ".u-tr",
+     "stagger": 0.15
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 10,
+       "x": 0,
+       "scale": 0.9
+      },
+      {
+       "t": 1.0,
+       "opacity": 0,
+       "y": 10,
+       "x": 0,
+       "scale": 0.9
+      },
+      {
+       "t": 1.6,
+       "opacity": 1,
+       "y": 0,
+       "x": 0,
+       "scale": 1
+      },
+      {
+       "t": 9.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0,
+       "scale": 1
+      },
+      {
+       "t": 9.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0,
+       "scale": 1
+      }
+     ],
+     "target": ".b-stat",
+     "stagger": 0.15
+    }
+   ]
+  },
+  {
+   "id": "badge",
+   "label": "Agents badge",
+   "type": "uiBadge",
+   "x": 1000,
+   "y": 760,
+   "z": 6,
+   "props": {
+    "theme": "ef",
+    "icon": "user",
+    "value": "25 assisted agents",
+    "label": "Recruiters approve each step"
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 20,
+       "x": 0
+      },
+      {
+       "t": 2.6,
+       "opacity": 0,
+       "y": 20,
+       "x": 0
+      },
+      {
+       "t": 3.2,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

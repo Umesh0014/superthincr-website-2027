@@ -1,0 +1,415 @@
+{
+ "name": "AI Recruiter: meet Nikhil",
+ "stage": {
+  "w": 1400,
+  "h": 900,
+  "bg": "#edf2fa",
+  "glow": "radial-gradient(60% 70% at 75% 25%, rgba(31,122,184,.16), transparent 70%), radial-gradient(40% 50% at 8% 95%, rgba(76,199,166,.14), transparent 70%)",
+  "radius": 24
+ },
+ "loop": 10,
+ "posterAt": 5,
+ "layers": [
+  {
+   "id": "screen",
+   "label": "Agent list with create modal",
+   "type": "uiBrowser",
+   "x": 100,
+   "y": 70,
+   "z": 1,
+   "props": {
+    "url": "app.eightfold.ai/agents/new",
+    "zoom": 0.75,
+    "screenWidth": 1600,
+    "height": 830,
+    "app": {
+     "product": "AI One",
+     "items": [
+      "Overview",
+      "Agents",
+      "Insights",
+      "My tasks",
+      "Community"
+     ],
+     "active": 1,
+     "search": "Search demands or resources",
+     "copilot": false,
+     "user": "John Green"
+    },
+    "pad": "28px 48px",
+    "blocks": [
+     {
+      "type": "grid",
+      "cols": "1fr auto",
+      "align": "center",
+      "items": [
+       {
+        "type": "h1",
+        "text": "Recruiter Agents"
+       },
+       {
+        "type": "button",
+        "text": "Create agent",
+        "style": "pri"
+       }
+      ]
+     },
+     {
+      "type": "tabs",
+      "active": 0,
+      "items": [
+       "My agents",
+       "All agents"
+      ]
+     },
+     {
+      "type": "grid",
+      "cols": "repeat(3,170px)",
+      "gap": 16,
+      "items": [
+       {
+        "type": "stat",
+        "label": "All",
+        "value": "35",
+        "tint": "#d9f4fb",
+        "style": "border-radius:20px"
+       },
+       {
+        "type": "stat",
+        "label": "Assisted",
+        "value": "25",
+        "tint": "#e6f8ef",
+        "style": "border-radius:20px"
+       },
+       {
+        "type": "stat",
+        "label": "Disabled",
+        "value": "5",
+        "tint": "#f3f4f6",
+        "style": "border-radius:20px"
+       }
+      ]
+     },
+     {
+      "type": "filters",
+      "items": [
+       "Department",
+       "Level",
+       "Location",
+       "All filters",
+       "Sort by: name"
+      ]
+     },
+     {
+      "type": "table",
+      "cols": [
+       "Agent name",
+       "Department",
+       "Level",
+       "Location",
+       "State"
+      ],
+      "rows": [
+       [
+        {
+         "person": "Alex White",
+         "sub": ""
+        },
+        "Engineering",
+        "P2, P3, P4",
+        "N America, S America",
+        {
+         "tag": "Automated",
+         "tone": "ok"
+        }
+       ],
+       [
+        {
+         "person": "Jane Drew",
+         "sub": ""
+        },
+        "Design",
+        "P2, P3",
+        "Seattle, Boston",
+        {
+         "tag": "Assisted",
+         "tone": "info"
+        }
+       ],
+       [
+        {
+         "person": "Marilyn Arcadis",
+         "sub": ""
+        },
+        "Sales",
+        "P1, P2",
+        "London, Berlin",
+        {
+         "tag": "Automated",
+         "tone": "ok"
+        }
+       ],
+       [
+        {
+         "person": "Nikhil Rao",
+         "sub": ""
+        },
+        "Engineering",
+        "P3, P4",
+        "Bengaluru, Noida",
+        {
+         "tag": "Assisted",
+         "tone": "info"
+        }
+       ],
+       [
+        {
+         "person": "Sam Ortiz",
+         "sub": ""
+        },
+        "Support",
+        "P1",
+        "Remote",
+        {
+         "tag": "Disabled",
+         "tone": "draft"
+        }
+       ]
+      ]
+     }
+    ],
+    "overlay": {
+     "kind": "modal",
+     "width": 860,
+     "top": 110,
+     "title": "Create AI recruiter",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Meet Nikhil, your AI recruiter",
+       "size": 34,
+       "color": "#1e2430",
+       "weight": 600,
+       "style": "text-align:center;margin:10px 0 8px"
+      },
+      {
+       "type": "card",
+       "items": [
+        {
+         "type": "grid",
+         "cols": "auto 1fr auto",
+         "align": "center",
+         "gap": 18,
+         "items": [
+          {
+           "type": "people",
+           "check": false,
+           "items": [
+            {
+             "name": "Nikhil",
+             "role": "He/him",
+             "color": "#3b5bdb"
+            }
+           ]
+          },
+          {
+           "type": "space",
+           "h": 1
+          },
+          {
+           "type": "button",
+           "text": "Regenerate",
+           "style": "out"
+          }
+         ]
+        },
+        {
+         "type": "grid",
+         "cols": "1fr 1fr 1fr",
+         "style": "border-top:1px solid #e5e7eb;padding-top:18px",
+         "items": [
+          {
+           "type": "kv",
+           "rows": [
+            [
+             "Ethnicity",
+             ""
+            ]
+           ]
+          },
+          {
+           "type": "kv",
+           "rows": [
+            [
+             "Voice",
+             ""
+            ]
+           ]
+          },
+          {
+           "type": "kv",
+           "rows": [
+            [
+             "Tone",
+             ""
+            ]
+           ]
+          },
+          {
+           "type": "text",
+           "text": "Indian",
+           "size": 19,
+           "color": "#1e2430"
+          },
+          {
+           "type": "text",
+           "text": "Indian American",
+           "size": 19,
+           "color": "#1e2430"
+          },
+          {
+           "type": "text",
+           "text": "Friendly, Professional",
+           "size": 19,
+           "color": "#1e2430"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "buttons",
+       "items": [
+        "Cancel",
+        "Next: Hiring locations"
+       ],
+       "primary": 1,
+       "align": "flex-end"
+      }
+     ]
+    }
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0
+      },
+      {
+       "t": 0.6,
+       "opacity": 0
+      },
+      {
+       "t": 1.0,
+       "opacity": 1
+      },
+      {
+       "t": 9.0,
+       "opacity": 1
+      },
+      {
+       "t": 9.4,
+       "opacity": 0
+      }
+     ],
+     "target": ".u-dim"
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 30,
+       "scale": 0.97
+      },
+      {
+       "t": 0.7,
+       "opacity": 0,
+       "y": 30,
+       "scale": 0.97
+      },
+      {
+       "t": 1.2,
+       "opacity": 1,
+       "y": 0,
+       "scale": 1
+      },
+      {
+       "t": 9.0,
+       "opacity": 1,
+       "y": 0,
+       "scale": 1
+      },
+      {
+       "t": 9.4,
+       "opacity": 0,
+       "y": 10,
+       "scale": 0.98
+      }
+     ],
+     "target": ".u-modal"
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 12,
+       "x": 0
+      },
+      {
+       "t": 1.6,
+       "opacity": 0,
+       "y": 12,
+       "x": 0
+      },
+      {
+       "t": 2.2,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.0,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 9.5,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ],
+     "target": ".u-modal .b-text, .u-modal .b-kv",
+     "stagger": 0.12
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "scale": 1
+      },
+      {
+       "t": 4.0,
+       "scale": 1
+      },
+      {
+       "t": 4.2,
+       "scale": 0.9,
+       "rotate": -20
+      },
+      {
+       "t": 4.6,
+       "scale": 1,
+       "rotate": 0
+      }
+     ],
+     "target": ".u-modal .u-av"
+    }
+   ]
+  }
+ ]
+}

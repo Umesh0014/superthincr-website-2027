@@ -6,7 +6,10 @@
 // it pauses when off screen and it respects reduced motion.
 // Embed: <div data-stv="/v/scenes/name.json"></div><script type="module" src="/v/stv.js"></script>
 // Edit: add ?edit to the page URL (loads /v/editor.js only then).
-import { COMPONENTS, CSS } from './kits/career-hub.js';
+import * as CH from './kits/career-hub.js';
+import * as UI from './kits/ui.js';
+const COMPONENTS = { ...CH.COMPONENTS, ...UI.COMPONENTS };
+const CSS = CH.CSS + UI.CSS;
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Each visual renders inside a shadow root, so the host page's CSS can never leak in (or out).
@@ -29,7 +32,7 @@ const BASE_CSS = `:host{display:block;position:relative;width:100%;overflow:hidd
 @keyframes stv-ring{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.2);opacity:0}}`;
 
 // ---- motion: keyframes in seconds -> WAAPI keyframes with offsets over the loop ----
-const NUM = { x: 0, y: 0, scale: 1, rotate: 0, opacity: 1, draw: 1, sx: 1 };
+const NUM = { x: 0, y: 0, scale: 1, rotate: 0, opacity: 1, draw: 1, sx: 1, sy: 1 };
 function frame(k) {
   const f = {};
   if ('draw' in k) f.strokeDashoffset = String(1 - k.draw);
@@ -39,6 +42,7 @@ function frame(k) {
   if ('rotate' in k) t.push(`rotate(${k.rotate}deg)`);
   if ('scale' in k) t.push(`scale(${k.scale})`);
   if ('sx' in k) t.push(`scaleX(${k.sx})`);
+  if ('sy' in k) t.push(`scaleY(${k.sy})`);
   if (t.length) f.transform = t.join(' ');
   return f;
 }

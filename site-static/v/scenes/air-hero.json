@@ -1,0 +1,449 @@
+{
+ "name": "AI Recruiter hero",
+ "stage": {
+  "w": 1800,
+  "h": 900,
+  "bg": "#edf2fa",
+  "glow": "radial-gradient(60% 70% at 75% 25%, rgba(31,122,184,.16), transparent 70%), radial-gradient(40% 50% at 8% 95%, rgba(76,199,166,.14), transparent 70%)",
+  "radius": 24
+ },
+ "loop": 12,
+ "posterAt": 8.5,
+ "layers": [
+  {
+   "id": "screen",
+   "label": "Create agent screen + agent chat",
+   "type": "uiBrowser",
+   "x": 300,
+   "y": 56,
+   "z": 1,
+   "props": {
+    "url": "app.eightfold.ai/agents/create",
+    "zoom": 0.74,
+    "screenWidth": 1600,
+    "height": 900,
+    "app": {
+     "product": "AI One",
+     "items": [
+      "Overview",
+      "Agents",
+      "Insights",
+      "My tasks",
+      "Community"
+     ],
+     "active": 1,
+     "search": "Search demands or resources",
+     "copilot": false,
+     "user": "John Green"
+    },
+    "pad": "26px 48px",
+    "bg": "#f5f6f8",
+    "blocks": [
+     {
+      "type": "h1",
+      "crumb": "Agents",
+      "text": "Create agent",
+      "sub": "Set up your AI agent in the conversation window and let it guide you through the process"
+     },
+     {
+      "type": "grid",
+      "cols": "1.5fr 1fr",
+      "gap": 36,
+      "style": "max-width:1040px",
+      "items": [
+       {
+        "type": "stack",
+        "gap": 22,
+        "items": [
+         {
+          "type": "tabs",
+          "active": 0,
+          "items": [
+           "Agent identity",
+           "Focus areas",
+           "Company policy",
+           "Interview process",
+           "Other"
+          ],
+          "style": "font-size:16px"
+         },
+         {
+          "type": "card",
+          "title": "Agent identity",
+          "menu": true,
+          "items": [
+           {
+            "type": "kv",
+            "rows": [
+             [
+              "Agent name",
+              "Alex White"
+             ],
+             [
+              "Agent gender",
+              "Non binary"
+             ]
+            ]
+           }
+          ]
+         },
+         {
+          "type": "card",
+          "title": "Focus areas",
+          "menu": true,
+          "items": [
+           {
+            "type": "kv",
+            "rows": [
+             [
+              "Department",
+              "Engineering"
+             ],
+             [
+              "Level",
+              "P2, P3 and P4"
+             ],
+             [
+              "Location",
+              "Seattle, Boston and San Jose"
+             ]
+            ]
+           }
+          ]
+         },
+         {
+          "type": "card",
+          "title": "Interview process",
+          "menu": true,
+          "items": [
+           {
+            "type": "timeline",
+            "note": "If the candidate gets a thumbs up in each stage, advance to the next stage",
+            "button": "Edit in automation centre",
+            "items": [
+             {
+              "title": "Recruiter screen stage",
+              "sub": "Recruiter round"
+             },
+             {
+              "title": "HM screen stage",
+              "sub": "HM round"
+             },
+             {
+              "title": "Face to face stage",
+              "sub": [
+               "Face to face I",
+               "Face to face II"
+              ]
+             },
+             {
+              "title": "Leadership stage",
+              "sub": "Leadership round"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "card",
+        "items": [
+         {
+          "type": "ring",
+          "label": "Profile and hiring process completeness",
+          "value": 32
+         },
+         {
+          "type": "todo",
+          "title": "Tasks to improve completeness",
+          "items": [
+           {
+            "icon": "user",
+            "title": "Agent identity",
+            "sub": "Define agent gender"
+           },
+           {
+            "icon": "doc",
+            "title": "Company policy",
+            "sub": "Screening criteria pending"
+           },
+           {
+            "icon": "clip",
+            "title": "Complete interview process",
+            "sub": "5 stages pending"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "overlay": {
+     "kind": "panel",
+     "width": 520,
+     "dim": false,
+     "blocks": [
+      {
+       "type": "chat",
+       "title": "Agent identity",
+       "messages": [
+        {
+         "from": "ai",
+         "text": "To start setting up the AI recruiter, give me a name. Use one of our preset options or define a custom name",
+         "options": [
+          "Alex White",
+          "Jane Drew",
+          "Marilyn Arcadis"
+         ],
+         "picked": 0
+        },
+        {
+         "from": "user",
+         "name": "John Green",
+         "text": "Alex White",
+         "time": "10:42 am"
+        },
+        {
+         "from": "ai",
+         "text": "Great choice! I'm Alex, your AI recruiter. Which department are we hiring for?"
+        },
+        {
+         "from": "user",
+         "name": "John Green",
+         "text": "Software engineer, Full stack engineer",
+         "time": "10:43 am"
+        },
+        {
+         "from": "ai",
+         "text": "What levels should we target?",
+         "options": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+         ],
+         "picked": 1
+        }
+       ],
+       "input": "Ask me anything"
+      }
+     ]
+    }
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 18,
+       "x": 0
+      },
+      {
+       "t": 0.2,
+       "opacity": 0,
+       "y": 18,
+       "x": 0
+      },
+      {
+       "t": 0.8,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 11.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 11.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ],
+     "target": ".u-body > .b",
+     "stagger": 0.15
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 16,
+       "x": 0
+      },
+      {
+       "t": 0.5,
+       "opacity": 0,
+       "y": 16,
+       "x": 0
+      },
+      {
+       "t": 1.1,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 11.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 11.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ],
+     "target": ".u-card",
+     "stagger": 0.12
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "draw": 0
+      },
+      {
+       "t": 1.0,
+       "draw": 0
+      },
+      {
+       "t": 2.2,
+       "draw": 1,
+       "ease": "ease-out"
+      },
+      {
+       "t": 11.3,
+       "draw": 1
+      },
+      {
+       "t": 11.8,
+       "draw": 0
+      }
+     ],
+     "target": ".u-ring__v"
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "x": 560
+      },
+      {
+       "t": 0.6,
+       "x": 560
+      },
+      {
+       "t": 1.3,
+       "x": 0,
+       "ease": "cubic-bezier(.2,.8,.2,1)"
+      },
+      {
+       "t": 11.4,
+       "x": 0
+      },
+      {
+       "t": 12,
+       "x": 560
+      }
+     ],
+     "target": ".u-panel"
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 14,
+       "x": 0
+      },
+      {
+       "t": 1.6,
+       "opacity": 0,
+       "y": 14,
+       "x": 0
+      },
+      {
+       "t": 2.2,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 11.1,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 11.6,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ],
+     "target": ".u-msg",
+     "stagger": 1.4
+    }
+   ]
+  },
+  {
+   "id": "badge",
+   "label": "Setup badge",
+   "type": "uiBadge",
+   "x": 60,
+   "y": 620,
+   "z": 6,
+   "props": {
+    "theme": "ef",
+    "icon": "spark",
+    "value": "Set up in one chat",
+    "label": "Identity, focus areas, policy, process"
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 20,
+       "x": 0
+      },
+      {
+       "t": 2.2,
+       "opacity": 0,
+       "y": 20,
+       "x": 0
+      },
+      {
+       "t": 2.8,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 11.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 11.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

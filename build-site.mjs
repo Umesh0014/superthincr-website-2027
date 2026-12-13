@@ -125,11 +125,14 @@ function vendorize(html) {
 // Coded visuals (live HTML/CSS + motion, see site-static/v/): these slots no longer use rendered video.
 const CODED = {
   'eightfold-career-hub': [['hero.webp', '/v/scenes/career-hub-hero.json'], ['layered.webp', '/v/scenes/career-hub-home.json']],
+  'eightfold-talent-tracking': [['@hero', '/v/scenes/t3s-hero.json'], ['i35-duplicate.webp', '/v/scenes/t3s-duplicate.json'], ['i39-approvals.webp', '/v/scenes/t3s-approvals.json']],
+  'eightfold-ta-dashboards': [['@hero', '/v/scenes/ta-hero.json'], ['org-goals.webp', '/v/scenes/ta-goals.json'], ['drill-time-hifi.webp', '/v/scenes/ta-drill.json']],
+  'eightfold-ai-recruiter': [['@hero', '/v/scenes/air-hero.json'], ['agent-list.webp', '/v/scenes/air-agents.json'], ['meet-nikhil.webp', '/v/scenes/air-nikhil.json']],
 };
 function codedVisuals(html, slug) {
   const list = CODED[slug]; if (!list) return html;
   for (const [poster, scene] of list) {
-    const re = new RegExp(`<video\\b[^>]*poster="[^"]*/${poster.replace('.', '\\.')}"[^>]*>[\\s\\S]*?</video>`);
+    const re = poster === '@hero' ? /<video class="cs_subhero-banner"[^>]*>[\s\S]*?<\/video>/ : new RegExp(`<video\\b[^>]*poster="[^"]*/${poster.replace('.', '\\.')}"[^>]*>[\\s\\S]*?</video>`);
     html = html.replace(re, `<div class="st-coded" data-stv="${scene}" style="width:100%"></div>`);
   }
   return html.replace('</body>', '<script type="module" src="/v/stv.js"></script></body>');

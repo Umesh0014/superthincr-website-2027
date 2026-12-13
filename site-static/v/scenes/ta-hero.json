@@ -1,0 +1,605 @@
+{
+ "name": "TA dashboards hero",
+ "stage": {
+  "w": 1800,
+  "h": 900,
+  "bg": "#edf2fa",
+  "glow": "radial-gradient(60% 70% at 75% 25%, rgba(31,122,184,.16), transparent 70%), radial-gradient(40% 50% at 8% 95%, rgba(76,199,166,.14), transparent 70%)",
+  "radius": 24
+ },
+ "loop": 12,
+ "posterAt": 6.5,
+ "layers": [
+  {
+   "id": "screen",
+   "label": "TA manager overview",
+   "type": "uiBrowser",
+   "x": 300,
+   "y": 56,
+   "z": 1,
+   "props": {
+    "url": "app.eightfold.ai/positions",
+    "zoom": 0.74,
+    "screenWidth": 1600,
+    "height": 900,
+    "app": {
+     "product": "Talent Acquisition",
+     "items": [
+      "Positions",
+      "Talent>",
+      "Engage>",
+      "Insights>",
+      "More>"
+     ],
+     "active": 0,
+     "bell": 8,
+     "user": "James Lee"
+    },
+    "pad": "28px 48px",
+    "blocks": [
+     {
+      "type": "h1",
+      "text": "Positions"
+     },
+     {
+      "type": "tabs",
+      "active": 0,
+      "items": [
+       "TA manager overview",
+       "Recruiter overview",
+       "Hiring manager overview",
+       {
+        "label": "All positions",
+        "count": 8
+       },
+       {
+        "label": "AI recruiters",
+        "count": 8
+       },
+       {
+        "label": "Approvals",
+        "count": 8
+       }
+      ]
+     },
+     {
+      "type": "tasks",
+      "title": "Hey James \ud83d\udc4b you have 3 tasks due today",
+      "items": [
+       {
+        "text": "UX designer position has low activity",
+        "cta": "Contact recruiter"
+       },
+       {
+        "text": "Assign recruiter to Software designer position",
+        "cta": "Assign recruiter"
+       },
+       {
+        "text": "Position is open for a long time",
+        "cta": "Contact recruiter"
+       }
+      ],
+      "viewAll": "View all"
+     },
+     {
+      "type": "title",
+      "text": "Org level goals",
+      "action": "Manage"
+     },
+     {
+      "type": "grid",
+      "cols": "repeat(4,1fr)",
+      "items": [
+       {
+        "type": "goal",
+        "label": "Hired",
+        "value": "200",
+        "delta": "115%",
+        "tone": "ok",
+        "goal": "June goal: 150",
+        "bars": [
+         70,
+         90,
+         95,
+         85,
+         50,
+         60
+        ],
+        "color": "#1d8ae0"
+       },
+       {
+        "type": "goal",
+        "label": "Average time to hire (days)",
+        "value": "36",
+        "delta": "120%",
+        "tone": "danger",
+        "goal": "June goal: 30",
+        "bars": [
+         70,
+         90,
+         95,
+         85,
+         50,
+         60
+        ],
+        "color": "#7c4dff"
+       },
+       {
+        "type": "goal",
+        "label": "Average match score",
+        "value": "4.3",
+        "delta": "4.4%",
+        "tone": "danger",
+        "goal": "June goal: 4.5",
+        "bars": [
+         70,
+         90,
+         95,
+         85,
+         50,
+         60
+        ],
+        "color": "#ef6c00"
+       },
+       {
+        "type": "goal",
+        "label": "Average offer acceptance rate",
+        "value": "75%",
+        "delta": "10%",
+        "tone": "ok",
+        "goal": "June goal: 65%",
+        "bars": [
+         70,
+         90,
+         95,
+         85,
+         50,
+         60
+        ],
+        "color": "#1f9e8c"
+       }
+      ]
+     },
+     {
+      "type": "card",
+      "items": [
+       {
+        "type": "grid",
+        "cols": "auto auto 1fr",
+        "align": "center",
+        "gap": 24,
+        "items": [
+         {
+          "type": "title",
+          "text": "My recruiters"
+         },
+         {
+          "type": "tabs",
+          "pill": true,
+          "active": 1,
+          "items": [
+           {
+            "label": "Open positions",
+            "count": 12
+           },
+           "Hires"
+          ]
+         },
+         {
+          "type": "space",
+          "h": 1
+         }
+        ]
+       },
+       {
+        "type": "filters",
+        "items": [
+         "Location",
+         "Departments",
+         "Last 6 months"
+        ],
+        "active": 2,
+        "right": "Sort by  Latest first"
+       },
+       {
+        "type": "table",
+        "check": true,
+        "cols": [
+         "Recruiters 25",
+         "Hires",
+         "Avg time to hire (days)",
+         "Avg match score",
+         "Candidate NPS",
+         "Offer acceptance",
+         "Source of hire"
+        ],
+        "rows": [
+         [
+          {
+           "person": "Gustavo Botosh",
+           "sub": "Sr. recruiter"
+          },
+          {
+           "value": 15,
+           "bars": [
+            80,
+            95,
+            75,
+            45,
+            35,
+            60
+           ],
+           "color": "#1d8ae0"
+          },
+          "45",
+          {
+           "dots": 4
+          },
+          "8.0",
+          "90%",
+          {
+           "chips": [
+            "LinkedIn 4",
+            "Other 11"
+           ]
+          }
+         ],
+         [
+          {
+           "person": "Marley Bergson",
+           "sub": "Sr. recruiter"
+          },
+          {
+           "value": 15,
+           "bars": [
+            80,
+            95,
+            75,
+            45,
+            35,
+            60
+           ],
+           "color": "#1d8ae0"
+          },
+          "45",
+          {
+           "dots": 4
+          },
+          "8.0",
+          "90%",
+          {
+           "chips": [
+            "LinkedIn 4",
+            "Other 11"
+           ]
+          }
+         ],
+         [
+          {
+           "person": "Ahmad Siphron",
+           "sub": "Sr. recruiter"
+          },
+          {
+           "value": 15,
+           "bars": [
+            80,
+            95,
+            75,
+            45,
+            35,
+            60
+           ],
+           "color": "#1d8ae0"
+          },
+          "45",
+          {
+           "dots": 4
+          },
+          "8.0",
+          "90%",
+          {
+           "chips": [
+            "LinkedIn 4",
+            "Other 11"
+           ]
+          }
+         ],
+         [
+          {
+           "person": "Hanna Geidt",
+           "sub": "Sr. recruiter"
+          },
+          {
+           "value": 15,
+           "bars": [
+            80,
+            95,
+            75,
+            45,
+            35,
+            60
+           ],
+           "color": "#1d8ae0"
+          },
+          "45",
+          {
+           "dots": 4
+          },
+          "8.0",
+          "90%",
+          {
+           "chips": [
+            "LinkedIn 4",
+            "Other 11"
+           ]
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "overlay": {
+     "kind": "panel",
+     "width": 520,
+     "dim": false,
+     "blocks": [
+      {
+       "type": "chat",
+       "logo": "copilot",
+       "title": "Copilot",
+       "messages": [
+        {
+         "from": "user",
+         "name": "James Lee",
+         "text": "Increase pipeline velocity of UX designer (12345) by 25%",
+         "time": "10:42 am"
+        },
+        {
+         "from": "ai",
+         "text": "Sure, here are some suggestions to increase pipeline velocity",
+         "card": {
+          "title": "UX Designer (12345)",
+          "warn": "Open for 55 days. Average time between candidate stages is 10 days",
+          "items": [
+           {
+            "icon": "user",
+            "title": "Only 3 interviewing candidates",
+            "sub": "12 candidates pending HM quick feedback",
+            "cta": "Send HM a reminder"
+           },
+           {
+            "icon": "ban",
+            "bad": true,
+            "title": "High interviewer cancellation rate",
+            "sub": "5 of 10 interviews have been cancelled",
+            "cta": "Suggest new interviewers"
+           }
+          ]
+         }
+        }
+       ],
+       "suggestions": [
+        "Improve candidate quality",
+        "Chat with Hanna"
+       ],
+       "input": "Type here to ask anything..."
+      }
+     ]
+    }
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 18,
+       "x": 0
+      },
+      {
+       "t": 0.2,
+       "opacity": 0,
+       "y": 18,
+       "x": 0
+      },
+      {
+       "t": 0.8,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 11.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 11.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ],
+     "target": ".u-body > .b",
+     "stagger": 0.1
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "sy": 0
+      },
+      {
+       "t": 1.0,
+       "sy": 0
+      },
+      {
+       "t": 1.6,
+       "sy": 1
+      },
+      {
+       "t": 11.3,
+       "sy": 1
+      },
+      {
+       "t": 11.8,
+       "sy": 0
+      }
+     ],
+     "target": ".u-goal .u-bars i",
+     "stagger": 0.06
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 0,
+       "x": -14
+      },
+      {
+       "t": 1.6,
+       "opacity": 0,
+       "y": 0,
+       "x": -14
+      },
+      {
+       "t": 2.2,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 11.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 11.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ],
+     "target": ".u-tr",
+     "stagger": 0.12
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "x": 560
+      },
+      {
+       "t": 3.6,
+       "x": 560
+      },
+      {
+       "t": 4.3,
+       "x": 0,
+       "ease": "cubic-bezier(.2,.8,.2,1)"
+      },
+      {
+       "t": 10.6,
+       "x": 0
+      },
+      {
+       "t": 11.2,
+       "x": 560
+      }
+     ],
+     "target": ".u-panel"
+    },
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 14,
+       "x": 0
+      },
+      {
+       "t": 4.6,
+       "opacity": 0,
+       "y": 14,
+       "x": 0
+      },
+      {
+       "t": 5.2,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 10.5,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 11.0,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ],
+     "target": ".u-msg",
+     "stagger": 0.6
+    }
+   ]
+  },
+  {
+   "id": "badge",
+   "label": "Hires badge",
+   "type": "uiBadge",
+   "x": 60,
+   "y": 640,
+   "z": 6,
+   "props": {
+    "theme": "ef",
+    "icon": "trophy",
+    "value": "200 hires",
+    "label": "115% of the June goal"
+   },
+   "motion": [
+    {
+     "keys": [
+      {
+       "t": 0,
+       "opacity": 0,
+       "y": 20,
+       "x": 0
+      },
+      {
+       "t": 2.0,
+       "opacity": 0,
+       "y": 20,
+       "x": 0
+      },
+      {
+       "t": 2.6,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 11.3,
+       "opacity": 1,
+       "y": 0,
+       "x": 0
+      },
+      {
+       "t": 11.8,
+       "opacity": 0,
+       "y": 0,
+       "x": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

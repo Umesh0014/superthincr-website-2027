@@ -21,7 +21,7 @@ const SHADOW_EDIT = '.stve-sel{outline:2px solid #3b6cf5;outline-offset:2px}.stv
 
 const isColor = (v) => typeof v === 'string' && /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v);
 const h = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); Object.entries(attrs).forEach(([k, v]) => (k.startsWith('on') ? (e[k] = v) : k === 'html' ? (e.innerHTML = v) : e.setAttribute(k, v))); kids.flat().forEach((k) => k != null && e.append(k)); return e; };
-const KEYPROPS = ['x', 'y', 'scale', 'rotate', 'opacity', 'draw', 'sx', 'ease'];
+const KEYPROPS = ['x', 'y', 'scale', 'rotate', 'opacity', 'draw', 'sx', 'sy', 'ease'];
 const keyToText = (k) => KEYPROPS.filter((p) => p in k).map((p) => `${p}:${k[p]}`).join(' ');
 const textToKey = (t, s) => { const k = { t: +t }; s.trim().split(/\s+/).filter(Boolean).forEach((pair) => { const [p, v] = pair.split(':'); if (p) k[p] = p === 'ease' ? v : +v; }); return k; };
 
@@ -111,7 +111,7 @@ export function start(scenes) {
         h('button', { onclick: () => { const c = JSON.parse(JSON.stringify(l)); c.id = l.id + '-' + Date.now().toString(36).slice(-3); c.x = (l.x || 0) + 40; c.y = (l.y || 0) + 40; d.layers.push(c); sel = c.id; rerender(); draw(); } }, 'Duplicate'),
         h('button', { onclick: () => { if (!confirm('Delete this layer?')) return; d.layers = d.layers.filter((x) => x !== l); sel = null; rerender(); draw(); } }, 'Delete')));
     body.append(h('h5', {}, 'Content and style'), objForm(l.props || (l.props = {})));
-    body.append(h('h5', {}, 'Motion (keys: seconds, then x y scale rotate opacity draw sx)'), motionForm(l));
+    body.append(h('h5', {}, 'Motion (keys: seconds, then x y scale rotate opacity draw sx sy)'), motionForm(l));
     const raw = h('textarea', { rows: 8 }); raw.value = JSON.stringify(l, null, 1);
     raw.onchange = () => { try { Object.assign(l, JSON.parse(raw.value)); rerender(); draw(); } catch (e) { alert('That JSON has an error: ' + e.message); } };
     body.append(h('h5', {}, 'Raw layer JSON'), raw);
