@@ -41,23 +41,7 @@ const caption = (t, x, y, w) => `<div class="abs" style="left:${x}px;top:${y}px;
 export const comps = () => {
   const out = [];
 
-  // ---------- 1. Hero card (1962x824): book a slot -> take the test -> score, phones bleed bottom, chips orbit ----------
-  {
-    const L = 10;
-    const k1 = dip(40, 58), k2 = dip(48, 66), k3 = dip(56, 74);
-    out.push({
-      name: 'hero', w: 1962, h: 824, loop: L, crf: 23,
-      css: k1.css + k2.css + k3.css,
-      html: stage({ bg: LILAC, ly: '30%', lw: '55%', lh: '70%' },
-        place({ x: 196, y: 74 }, bob(P(64, { w: 190, scroll: -60, d: L + 's' }), 5, -5)) +
-        place({ x: 396, y: 44 }, bob(P(121, { w: 190, scroll: -420, d: L + 's', dl: '-1s' }), 5, -5, -1.6)) +
-        place({ x: 596, y: 74 }, bob(P(112, { w: 190, scroll: -380, d: L + 's', dl: '-2s' }), 5, -5, -3.2)) +
-        glassChip('Slot booked · 10:00 AM', 48, 150, k1, L, { color: ACC }) +
-        place({ x: 752, y: 112, z: 10 }, wrap(k2, L, card(S(112), R.scoreBox, 206, { r: 14 }))) +
-        glassChip('Profile live for recruiters', 730, 250, k3, L, { color: GREEN }) +
-        glassChip('Round 1 · Prove your aptitude', 70, 300, k2, L, { color: '#f5a524' }))
-    });
-  }
+  // ---------- 1. Hero: see factory/heroes/relevel-one-score.mjs (round 2) ----------
 
   // ---------- 5. Choose a track (1552x1200): phone scrolls the tracks, the chosen track card pops out ----------
   {
@@ -294,7 +278,7 @@ export const comps = () => {
   }
 
   // ---------- 0 / 12. Section backgrounds: flat dark with one soft accent light (hero text is white) ----------
-  out.push({ name: 'bg-hero', w: 3360, h: 1800, html: stage({ dark: true, accent: ACC, lx: '70%', ly: '55%', lw: '45%', lh: '55%' }, '') });
+  out.push({ name: 'hero-bg', w: 3360, h: 1800, html: stage({ bg: '#100d26', dark: true, accent: '#6b5cff', lx: '12%', ly: '96%', lw: '45%', lh: '45%' }, '') });
   out.push({ name: 'bg-quote', w: 3360, h: 1654, html: stage({ dark: true, accent: ACC, lx: '50%', ly: '60%', lw: '40%', lh: '50%' }, '') });
 
   return out;

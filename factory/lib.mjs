@@ -35,10 +35,11 @@ export function place(pos, inner, opt = {}) {
 }
 
 /** Image element; scroll = px (CSS, negative) to animate a long screenshot inside its viewport. */
-function shot(src, { scroll, d, dl, fit } = {}) {
+function shot(src, { scroll, d, dl, fit, zoom, x0 } = {}) {
   const m = scroll ? 'm-scroll' : '';
   const sv = scroll ? st({ '--dist': scroll + 'px', '--d': d, '--dl': dl }) : '';
-  return `<img src="${url(src)}" class="${m}" style="${sv}${fit ? ';width:100%;height:100%;object-fit:cover;object-position:top' : ''}">`;
+  const zw = zoom ? `;width:${zoom * 100}%;max-width:none;margin-left:${-(x0 || 0) * zoom * 100}%` : '';
+  return `<img src="${url(src)}" class="${m}" style="${sv}${fit ? ';width:100%;height:100%;object-fit:cover;object-position:top' : ''}${zw}">`;
 }
 
 /** Visible height in CSS px of a screenshot shown at width w. */
@@ -66,11 +67,11 @@ export function screen(src, { w, h, r = 14, scroll, d, dl } = {}) {
 }
 
 /** Browser window. h = total height incl. bar (defaults to image height + bar). */
-export function browser(src, { w, h, url: u = 'app.eightfold.ai', bar = 30, r = 12, scroll, d, dl } = {}) {
-  const full = hAt(src, w);
+export function browser(src, { w, h, url: u = 'app.eightfold.ai', bar = 30, r = 12, scroll, d, dl, zoom, x0 } = {}) {
+  const full = hAt(src, w * (zoom || 1));
   const vh = (h ?? full + bar) - bar;
   const dist = scroll === true ? -(full - vh) : scroll;
-  return `<div class="browser" style="width:${w}px;--bar:${bar}px;--r:${r}px"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">${u}</div><div style="width:39px"></div></div><div class="view" style="height:${vh}px">${shot(src, { scroll: dist, d, dl })}</div></div>`;
+  return `<div class="browser" style="width:${w}px;--bar:${bar}px;--r:${r}px"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">${u}</div><div style="width:39px"></div></div><div class="view" style="height:${vh}px">${shot(src, { scroll: dist, d, dl, zoom, x0 })}</div></div>`;
 }
 
 /** Laptop (MacBook-like). Screen shows the top of the screenshot; scroll true = auto-scroll to bottom. */

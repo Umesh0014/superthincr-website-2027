@@ -51,7 +51,12 @@ export const comps = () => {
   const out = [];
   const push = (c) => out.push({ crf: 26, ...(c.w >= 3000 ? { maxVideoW: 1600 } : {}), ...c, css: (c.css || '') + SHADOW_CSS + (c.w >= 3000 ? '.chip{font-size:19px;padding:13px 20px;gap:10px}.chip .dot{width:10px;height:10px}' : '') });
 
-  // ---------- 1. HERO (1642x824): phone trio, the leaderboard auto-scrolls, real proof cards orbit ----------
+  // ---------- 0. Hero background (full-bleed, behind the hero card): flat brand night, one soft accent light bottom-left ----------
+  out.push({ name: 'hero-bg', w: 2880, h: 1542, html: stage({ bg: '#100d26', dark: true, accent: '#6b5cff', lx: '14%', ly: '92%', lw: '48%', lh: '55%' }, '') });
+
+  // ---------- 1. HERO (superseded by factory/heroes/relevel-achievers.mjs, which writes the same hero.* files) ----------
+  // old round-1 hero (1642x824), kept for reference only
+  if (false)
   {
     const L = 10;
     const k1 = pop(52, 62), k2 = pop(66, 76), k3 = pop(80, 90);

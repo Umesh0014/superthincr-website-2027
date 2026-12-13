@@ -86,6 +86,8 @@ function build(c) {
   if (c.videos && Object.keys(c.videos).length && !html.includes('id="st-motion"')) {
     const js = `<script id="st-motion">(function(){var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;var vs=[].slice.call(document.querySelectorAll('video[data-st-lazy],video[autoplay]'));if(!('IntersectionObserver' in window)){vs.forEach(function(v){v.preload='auto';if(!rm)v.play().catch(function(){})});return}var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(v.preload==='none'){v.preload='auto';v.load()}if(!rm)v.play().catch(function(){})}else v.pause()})},{rootMargin:'200px 0px'});vs.forEach(function(v){if(rm)v.removeAttribute('autoplay');io.observe(v)})})();</script>`;
     html = html.replace('</body>', js + '</body>');
+    // hero motion box: full 2:1 frame, rounded, no blend/mask (factory heroes are 1800x900)
+    html = html.replace('</head>', '<style id="st-hero-box">.cs_hero-bottom video.cs-hero-image,.cs_hero-bottom .st-hero-v2{aspect-ratio:2/1!important;height:auto!important;min-height:0!important;border-radius:24px!important;mix-blend-mode:normal!important;-webkit-mask-image:none!important;mask-image:none!important;filter:none!important;object-fit:cover}</style></head>');
   }
   // optional extra blocks (e.g. proof cards), inserted before a marker string inside the page
   for (const ins of c.inserts || []) {

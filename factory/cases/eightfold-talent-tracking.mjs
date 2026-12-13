@@ -64,38 +64,6 @@ const baseCss = `
 export const comps = () => {
   const out = [];
 
-  // ---------- HERO (overlay video in the dark hero, 900x413 CSS box) ----------
-  {
-    const L = 10, n = 4, f = 3;
-    const shots = [S.start, S.wizard, S.approvals, S.calc];
-    const labels = ['Start a position', 'Fill the intake form', 'Route it for approval', 'Build the offer letter'];
-    let css = baseCss, scr = '', chips = '';
-    const seq = (i, on, off) => {
-      const a = i * 25, b = a + 25;
-      if (i === 0) return { 0: on, [b - f]: on, [b]: off, [100 - f]: off, 100: on };
-      if (i === n - 1) return { 0: off, [a - f]: off, [a]: on, [100 - f]: on, 100: off };
-      return { 0: off, [a - f]: off, [a]: on, [b - f]: on, [b]: off, 100: off };
-    };
-    shots.forEach((src, i) => {
-      const k = keyframes(seq(i, 'opacity:1', 'opacity:0'));
-      const kc = keyframes(seq(i, 'opacity:1;translate:0 0', 'opacity:0;translate:0 8px'));
-      css += k.css + kc.css;
-      scr += `<img src="${url(src)}" style="animation:${k.name} ${L}s linear infinite">`;
-      chips += `<div class="stepchip" style="left:118px;top:342px;z-index:40;animation:${kc.name} ${L}s cubic-bezier(.2,.7,.2,1) infinite"><i>${i + 1}</i>${labels[i]}</div>`;
-    });
-    // lid: x 80, screen width 880 CSS (=1760 device px, below the 2880 source)
-    const ox = 80 + 11, oy = 30 + 11, k = 880 / 2880;
-    const P = (x, y) => [ox + x * k, oy + y * k];
-    const c1 = P(1830, 1133), c2 = P(1150, 430), c3 = P(1590, 606), c4 = P(1460, 963);
-    const cp = cursorPath([[0, 760, 300], [16, c1[0], c1[1], true], [23, c1[0], c1[1]], [41, c2[0], c2[1], true], [48, c2[0], c2[1]], [66, c3[0], c3[1], true], [73, c3[0], c3[1]], [91, c4[0], c4[1], true], [96, c4[0], c4[1]], [100, 760, 300]], L);
-    css += cp.css + `.bez .scr{height:600px}`;
-    out.push({
-      name: 'hero', w: 1800, h: 826, loop: L, posterAt: 0, css,
-      html: stage({ bg: '#000', dark: true, light: false, grain: false },
-        place({ x: 80, y: 30, w: 902 }, `<div class="bez"><div class="scr" style="background:#fff">${scr}</div></div>`) + chips + cp.html),
-    });
-  }
-
   // ---------- I5 about: three ways to start (589x401) ----------
   {
     const L = 8, w = 470, k = w / R.startCards.w, x0 = 60, y0 = 24;
@@ -108,22 +76,6 @@ export const comps = () => {
     out.push({
       name: 'i5-start', w: 1178, h: 802, loop: L, posterAt: 4, css: baseCss + cp.css + ring.css,
       html: stage({ bg: BLUE }, place({ x: x0, y: y0 }, card(S.start, R.startCards, w, { r: 16 })) + ring.html + cp.html),
-    });
-  }
-
-  // ---------- I6 about: calculated variable + zoomed formula row (1200x818) ----------
-  {
-    const L = 8, w = 820, k = w / R.calcModal.w, x0 = 190, y0 = 160;
-    const cw = 660, ck = cw / R.formula.w, cx = 110, cy = 562;
-    const addVar = [cx + (1460 - R.formula.x) * ck, cy + (963 - R.formula.y) * ck];
-    const addBtn = [x0 + (2350 - R.calcModal.x) * k, y0 + (1330 - R.calcModal.y) * k];
-    const kc = blink(38, 54, { from: 'opacity:0;scale:.62;translate:120px -150px', to: 'opacity:1;scale:1;translate:0 0' });
-    const cp = cursorPath([[0, 860, 720], [20, addVar[0], addVar[1], true], [34, addVar[0], addVar[1]], [62, addBtn[0], addBtn[1], true], [78, addBtn[0], addBtn[1]], [100, 860, 720]], L);
-    out.push({
-      name: 'i6-calc', w: 2400, h: 1636, loop: L, posterAt: 0, css: baseCss + kc.css + cp.css,
-      html: stage({ bg: BLUE },
-        place({ x: x0, y: y0 }, card(S.calc, R.calcModal, w, { r: 18 })) +
-        place({ x: cx, y: cy, z: 5 }, wrap(kc, L, card(S.calc, R.formula, cw, { r: 16, ring: true }), '30% 0%')) + cp.html),
     });
   }
 
@@ -142,15 +94,6 @@ export const comps = () => {
         place({ x: 846, y: 206, z: 6 }, `<div class="m-drift" style="--d:8s;--dl:-4s;--amp:-10px;--ax:-5px">${card(S.approvals, R.approversCard, 320, { r: 16 })}</div>`) + cp.html),
     });
   }
-
-  // ---------- I24 wireframing: stepped greyscale screens (1170x675, still) ----------
-  out.push({
-    name: 'i24-wire', w: 2340, h: 1350, css: baseCss,
-    html: stage({ bg: GREY },
-      place({ x: 70, y: 52 }, `<div class="gray">${screen(S.tpl, { w: 500, r: 14 })}</div>`) +
-      place({ x: 335, y: 172, z: 2 }, `<div class="gray">${screen(S.wizard, { w: 500, r: 14 })}</div>`) +
-      place({ x: 600, y: 292, z: 3 }, `<div class="gray">${screen(S.offer, { w: 500, r: 14 })}</div>`)),
-  });
 
   // ---------- I29 web app: layered windows (approvals base + duplicate modal + admin config) (1200x722) ----------
   {
@@ -186,23 +129,6 @@ export const comps = () => {
     });
   }
 
-  // ---------- I33 position creation: laptop start options -> duplicate modal pops out (1200x692) ----------
-  {
-    const L = 10, lw = 820, lx = 74, ly = 104;
-    const lcdW = lw * 0.85 - lw * 0.029, k = lcdW / 2880, ox = lx + lw * 0.075 + lw * 0.0145, oy = ly + lw * 0.0145;
-    const btn = [ox + 1830 * k, oy + 1133 * k];
-    const mw = 340, mk = mw / R.dupModal.w, mx = 770, my = 118;
-    const mbtn = [mx + (1700 - R.dupModal.x) * mk, my + (1330 - R.dupModal.y) * mk];
-    const km = blink(32, 60, { from: 'opacity:0;scale:.6;translate:-200px 120px', to: 'opacity:1;scale:1;translate:0 0' });
-    const cp = cursorPath([[0, 980, 640], [16, mbtn[0], mbtn[1], true], [30, mbtn[0], mbtn[1]], [50, btn[0], btn[1], true], [60, btn[0], btn[1]], [84, 980, 640], [100, 980, 640]], L);
-    out.push({
-      name: 'i33-start', w: 2400, h: 1386, loop: L, posterAt: 0, css: baseCss + km.css + cp.css,
-      html: stage({ bg: BLUE, lx: '40%' },
-        place({ x: lx, y: ly, w: lw }, laptop(S.start, { w: lw })) +
-        place({ x: mx, y: my, z: 5 }, wrap(km, L, card(S.dupModal, R.dupModal, mw, { r: 18 }), '0% 80%')) + cp.html),
-    });
-  }
-
   // ---------- I34 template list + preview (778x600, still) ----------
   out.push({
     name: 'i34-templates', w: 1558, h: 1200, css: baseCss,
@@ -210,23 +136,6 @@ export const comps = () => {
       place({ x: 50, y: 62 }, card(S.tpl, R.tplList, 380, { r: 16 })) +
       place({ x: 290, y: 214, z: 3 }, card(S.tpl, R.tplPreview, 440, { r: 18 }))),
   });
-
-  // ---------- I35 duplicate modal: sweep through what gets copied, then confirm (779x600) ----------
-  {
-    const L = 8, w = 400, k = w / R.dupModal.w, x0 = 190, y0 = 70;
-    const rows = [664, 742, 820, 897, 975, 1053, 1131, 1209].map((y) => y0 + (y - R.dupModal.y) * k);
-    const bx = x0 + 6, bw = 250, bh = 30;
-    const f = {}; rows.forEach((y, i) => { const p = 2 + i * 7.5; f[p] = `top:${y - bh / 2}px;opacity:1`; f[p + 5] = `top:${y - bh / 2}px;opacity:1`; });
-    f[0] = `top:${rows[0] - bh / 2}px;opacity:1`; f[64] = `top:${rows[7] - bh / 2}px;opacity:0`; f[96] = `top:${rows[0] - bh / 2}px;opacity:0`; f[100] = `top:${rows[0] - bh / 2}px;opacity:1`;
-    const kb = keyframes(f);
-    const btn = [x0 + (1660 - R.dupModal.x) * k, y0 + (1330 - R.dupModal.y) * k];
-    const cp = cursorPath([[0, 660, 560], [60, 660, 560], [74, btn[0], btn[1], true], [88, btn[0], btn[1]], [100, 660, 560]], L);
-    out.push({
-      name: 'i35-duplicate', w: 1558, h: 1200, loop: L, posterAt: 0, css: baseCss + kb.css + cp.css +
-        `.sweep{position:absolute;left:${bx}px;width:${bw}px;height:${bh}px;border-radius:8px;background:rgba(59,59,245,.08);box-shadow:0 0 0 1.5px rgba(59,59,245,.45);z-index:10;animation:${kb.name} ${L}s cubic-bezier(.65,0,.35,1) infinite}`,
-      html: stage({ bg: BLUE }, place({ x: x0, y: y0 }, card(S.dupModal, R.dupModal, w, { r: 20 })) + '<div class="sweep"></div>' + cp.html),
-    });
-  }
 
   // ---------- I36 three ways to start: carousel, the front window rotates every 3 s (1200x692) ----------
   {
@@ -306,21 +215,6 @@ export const comps = () => {
       place({ x: 115, y: 214 }, card(S.approvers1x, R.chain1x, 550, { r: 18 }))),
   });
 
-  // ---------- I42 offer letter + calculated variable modal (1200x692) ----------
-  {
-    const L = 10, bw = 840, k = bw / 2880, bx = 60, by = 48;
-    const P = (x, y) => [bx + x * k, by + 30 + y * k];
-    const vars = P(2180, 770);
-    const km = blink(42, 64, { from: 'opacity:0;translate:0 24px;scale:.96', to: 'opacity:1;translate:0 0;scale:1' });
-    const cp = cursorPath([[0, 640, 660], [26, 640, 660], [58, vars[0], vars[1], true], [70, vars[0], vars[1]], [100, 640, 660]], L);
-    out.push({
-      name: 'i42-offer', w: 2400, h: 1386, loop: L, posterAt: 0, css: baseCss + km.css + cp.css,
-      html: stage({ bg: GREY, lx: '40%' },
-        place({ x: bx, y: by }, browser(S.offer, { w: bw })) +
-        place({ x: 610, y: 352, z: 4 }, wrap(km, L, card(S.calc, R.calcModal, 530, { r: 18 }), '80% 0%')) + cp.html),
-    });
-  }
-
   // ---------- I43 comment in place: approval center + comments card pops after the Comments tab (1200x692) ----------
   {
     const L = 9, bw = 820, k = bw / 2880, bx = 60, by = 56;
@@ -333,6 +227,96 @@ export const comps = () => {
       html: stage({ bg: GREY, lx: '40%' },
         place({ x: bx, y: by }, browser(S.approvals, { w: bw })) +
         place({ x: 726, y: 236, z: 5 }, wrap(kc, L, card(S.comments, R.comments, 410, { r: 20 }), '0% 30%')) + cp.html),
+    });
+  }
+  // ---------- slot 0: hero background, flat dark with one soft accent light bottom-left ----------
+  out.push({ name: 'hero-bg', w: 2880, h: 1550, html: stage({ bg: '#0a0e1f', dark: true, accent: '#3b6cf5', lx: '10%', ly: '100%', lw: '50%', lh: '55%' }, '') });
+
+  // ---------- I6 about: calculated-variable modal IN CONTEXT (offer template behind its scrim) + zoomed formula callout (1200x818) ----------
+  {
+    const L = 8, bw = 900, k = bw / 2880, bx = 150, by = 48;
+    const P = (x, y) => [bx + x * k, by + 30 + y * k];
+    const cw = 600, ck = cw / R.formula.w, cx = 430, cy = 664;
+    const addVar = [cx + (1460 - R.formula.x) * ck, cy + (963 - R.formula.y) * ck];
+    const addBtn = P(2367, 1368);
+    const kc = blink(38, 54, { from: 'opacity:0;scale:.7;translate:-60px -120px', to: 'opacity:1;scale:1;translate:0 0' });
+    const cp = cursorPath([[0, 860, 760], [20, addVar[0], addVar[1], true], [34, addVar[0], addVar[1]], [62, addBtn[0], addBtn[1], true], [78, addBtn[0], addBtn[1]], [100, 860, 760]], L);
+    out.push({
+      name: 'i6-calc', w: 2400, h: 1636, loop: L, posterAt: 0, css: baseCss + kc.css + cp.css,
+      html: stage({ bg: BLUE, lx: '40%' },
+        place({ x: bx, y: by }, browser(S.calc, { w: bw, url: 'app.eightfold.ai/admin/templates/offer-letter' })) +
+        place({ x: cx, y: cy, z: 5 }, wrap(kc, L, card(S.calc, R.formula, cw, { r: 16, ring: true }), '30% 0%')) + cp.html),
+    });
+  }
+
+  // ---------- I24 wireframing: no lo-fi files survive, so show the shipped flow's states in hi-fi, labelled as such (1170x675, still) ----------
+  {
+    const w = 560, h = 380;
+    const st3 = [[S.wizard, 'Draft', 50, 34], [A + 'intake-crop.png', 'Pending approval', 305, 150], [S.approvers1x, 'Approval step', 560, 266]];
+    let html = '';
+    st3.forEach(([src, lab, x, y], i) => {
+      html += place({ x, y, z: i + 1 }, browser(src, { w, h, url: 'app.eightfold.ai/positions/create' }));
+      html += chip(lab + ' <span style="opacity:.5;font-weight:500">state</span>', { x: x + w - 10, y: y + 44, z: 10, style: { transform: 'translateX(-100%)' }, color: ACC });
+    });
+    out.push({ name: 'i24-wire', w: 2340, h: 1350, css: baseCss, html: stage({ bg: GREY, lx: '60%', ly: '60%' }, html + chip('Final UI, one flow, every state', { x: 50, y: 470, dot: false })) });
+  }
+
+  // ---------- I33 position creation: laptop walks the real flow: start options -> duplicate from role -> duplicate modal over its page (1200x692) ----------
+  {
+    const L = 10, lw = 960, lx = 120, ly = 60;
+    const lcdW = lw * 0.85 - lw * 0.029, k = lcdW / 2880, ox = lx + lw * 0.075 + lw * 0.0145, oy = ly + lw * 0.0145;
+    const P = (x, y) => [ox + x * k, oy + y * k];
+    const kRole = keyframes({ 0: 'opacity:0', 30: 'opacity:0', 33: 'opacity:1', 96: 'opacity:1', 99: 'opacity:0', 100: 'opacity:0' });
+    const kMod = keyframes({ 0: 'opacity:0', 63: 'opacity:0', 66: 'opacity:1', 96: 'opacity:1', 99: 'opacity:0', 100: 'opacity:0' });
+    const ov = (src, kk) => `<img src="${url(src)}" style="position:absolute;left:0;top:0;width:100%;animation:${kk.name} ${L}s linear infinite">`;
+    const lap = laptop(S.start, { w: lw }).replace('</div></div><div class="base">', ov(S.dupRole, kRole) + ov(S.dupModal, kMod) + '</div></div><div class="base">');
+    const b1 = P(1872, 1166), b2 = P(2549, 1057), b3 = P(1711, 1368);
+    const cp = cursorPath([[0, 980, 620], [22, b1[0], b1[1], true], [31, b1[0], b1[1]], [55, b2[0], b2[1], true], [64, b2[0], b2[1]], [86, b3[0], b3[1]], [94, b3[0], b3[1]], [100, 980, 620]], L);
+    const labels = ['Choose how to start', 'Pick a past position', 'Choose what to copy'];
+    let chips = '', ccss = '';
+    const win = [[0, 31], [33, 64], [66, 97]];
+    labels.forEach((t, i) => {
+      const [a, b] = win[i]; const on = 'opacity:1;translate:0 0', off = 'opacity:0;translate:0 8px';
+      const kk = i === 0 ? keyframes({ 0: on, [b - 2]: on, [b]: off, 98: off, 100: on }) : keyframes({ 0: off, [a]: off, [a + 2]: on, [b - 2]: on, [b]: off, 100: off });
+      ccss += kk.css;
+      chips += `<div class="stepchip" style="left:40px;top:24px;z-index:40;animation:${kk.name} ${L}s cubic-bezier(.2,.7,.2,1) infinite"><i>${i + 1}</i>${t}</div>`;
+    });
+    out.push({
+      name: 'i33-start', w: 2400, h: 1386, loop: L, posterAt: 0, css: baseCss + kRole.css + kMod.css + cp.css + ccss,
+      html: stage({ bg: BLUE, lx: '50%' }, place({ x: lx, y: ly, w: lw }, lap) + chips + cp.html),
+    });
+  }
+
+  // ---------- I35 duplicate modal IN CONTEXT: browser zoomed on the modal over its scrimmed page, sweep through what gets copied (779x600) ----------
+  {
+    const L = 8, bw = 700, z = 1.25, x0f = 0.1, k = (bw * z) / 2880, bx = 40, by = 20;
+    const X = (sx) => bx + sx * k - x0f * bw * z, Y = (sy) => by + 30 + sy * k;
+    const rows = [684, 763, 844, 924, 1004, 1084, 1164, 1244].map(Y);
+    const sx = X(995), sw = 480 * k, bh = 66 * k;
+    const f = {}; rows.forEach((y, i) => { const p = 2 + i * 7.5; f[p] = `top:${y - bh / 2}px;opacity:1`; f[p + 5] = `top:${y - bh / 2}px;opacity:1`; });
+    f[0] = `top:${rows[0] - bh / 2}px;opacity:1`; f[64] = `top:${rows[7] - bh / 2}px;opacity:0`; f[96] = `top:${rows[0] - bh / 2}px;opacity:0`; f[100] = `top:${rows[0] - bh / 2}px;opacity:1`;
+    const kb = keyframes(f);
+    const btn = [X(1711), Y(1368)];
+    const cp = cursorPath([[0, 690, 560], [60, 690, 560], [74, btn[0], btn[1], true], [88, btn[0], btn[1]], [100, 690, 560]], L);
+    out.push({
+      name: 'i35-duplicate', w: 1558, h: 1200, loop: L, posterAt: 0, css: baseCss + kb.css + cp.css +
+        `.sweep{position:absolute;left:${sx}px;width:${sw}px;height:${bh}px;border-radius:8px;background:rgba(59,59,245,.08);box-shadow:0 0 0 1.5px rgba(59,59,245,.45);z-index:10;animation:${kb.name} ${L}s cubic-bezier(.65,0,.35,1) infinite}`,
+      html: stage({ bg: BLUE }, place({ x: bx, y: by }, browser(S.dupModal, { w: bw, h: 560, zoom: z, x0: x0f, url: 'app.eightfold.ai/positions/duplicate' })) + '<div class="sweep"></div>' + cp.html),
+    });
+  }
+
+  // ---------- I42 offer letter: the calculated-variable modal opens over the template page, as in the product (1200x692) ----------
+  {
+    const L = 10, bw = 1000, k = bw / 2880, bx = 100, by = 36;
+    const P = (x, y) => [bx + x * k, by + 30 + y * k];
+    const kMod = keyframes({ 0: 'opacity:0', 30: 'opacity:0', 33: 'opacity:1', 90: 'opacity:1', 93: 'opacity:0', 100: 'opacity:0' });
+    const b = browser(S.offer, { w: bw, url: 'app.eightfold.ai/admin/templates/offer-letter' });
+    const html0 = b.replace(/<\/div><\/div>$/, `<img src="${url(S.calc)}" style="position:absolute;left:0;top:0;width:100%;animation:${kMod.name} ${L}s linear infinite"></div></div>`);
+    const v = P(2246, 793), av = P(1457, 992), ad = P(2367, 1368);
+    const cp = cursorPath([[0, 560, 560], [8, 560, 560], [28, v[0], v[1], true], [36, v[0], v[1]], [54, av[0], av[1], true], [64, av[0], av[1]], [80, ad[0], ad[1], true], [88, ad[0], ad[1]], [100, 560, 560]], L);
+    out.push({
+      name: 'i42-offer', w: 2400, h: 1386, loop: L, posterAt: 4.5, css: baseCss + kMod.css + cp.css,
+      html: stage({ bg: GREY, lx: '45%' }, place({ x: bx, y: by }, html0) + cp.html),
     });
   }
   return out;

@@ -3,7 +3,9 @@
     "0": "/assets/v2/eightfold-ta-dashboards/hero-bg.webp",
     "9": "/assets/v2/eightfold-ta-dashboards/ia.webp",
     "12": "/assets/v2/eightfold-ta-dashboards/quote-bg.webp",
-    "21": "/assets/v2/eightfold-ta-dashboards/ds-goals.webp"
+    "21": "/assets/v2/eightfold-ta-dashboards/ds-goals.webp",
+    "34": "/assets/v2/eightfold-ta-dashboards/ds-bars-hifi.webp",
+    "35": "/assets/v2/eightfold-ta-dashboards/ds-monthly-hifi.webp"
   },
   "videos": {
     "1": {
@@ -32,34 +34,34 @@
       "poster": "/assets/v2/eightfold-ta-dashboards/goals-tasks.webp"
     },
     "13": {
-      "mp4": "/assets/v2/eightfold-ta-dashboards/overview-bento.mp4",
-      "webm": "/assets/v2/eightfold-ta-dashboards/overview-bento.webm",
-      "poster": "/assets/v2/eightfold-ta-dashboards/overview-bento.webp"
+      "mp4": "/assets/v2/eightfold-ta-dashboards/overview-tasks.mp4",
+      "webm": "/assets/v2/eightfold-ta-dashboards/overview-tasks.webm",
+      "poster": "/assets/v2/eightfold-ta-dashboards/overview-tasks.webp"
     },
     "14": {
-      "mp4": "/assets/v2/eightfold-ta-dashboards/ai-flag.mp4",
-      "webm": "/assets/v2/eightfold-ta-dashboards/ai-flag.webm",
-      "poster": "/assets/v2/eightfold-ta-dashboards/ai-flag.webp"
+      "mp4": "/assets/v2/eightfold-ta-dashboards/ai-flag-dock.mp4",
+      "webm": "/assets/v2/eightfold-ta-dashboards/ai-flag-dock.webm",
+      "poster": "/assets/v2/eightfold-ta-dashboards/ai-flag-dock.webp"
     },
     "15": {
-      "mp4": "/assets/v2/eightfold-ta-dashboards/heatmap.mp4",
-      "webm": "/assets/v2/eightfold-ta-dashboards/heatmap.webm",
-      "poster": "/assets/v2/eightfold-ta-dashboards/heatmap.webp"
+      "mp4": "/assets/v2/eightfold-ta-dashboards/org-goals.mp4",
+      "webm": "/assets/v2/eightfold-ta-dashboards/org-goals.webm",
+      "poster": "/assets/v2/eightfold-ta-dashboards/org-goals.webp"
     },
     "16": {
-      "mp4": "/assets/v2/eightfold-ta-dashboards/drill-time.mp4",
-      "webm": "/assets/v2/eightfold-ta-dashboards/drill-time.webm",
-      "poster": "/assets/v2/eightfold-ta-dashboards/drill-time.webp"
+      "mp4": "/assets/v2/eightfold-ta-dashboards/drill-time-hifi.mp4",
+      "webm": "/assets/v2/eightfold-ta-dashboards/drill-time-hifi.webm",
+      "poster": "/assets/v2/eightfold-ta-dashboards/drill-time-hifi.webp"
     },
     "17": {
-      "mp4": "/assets/v2/eightfold-ta-dashboards/drill-open.mp4",
-      "webm": "/assets/v2/eightfold-ta-dashboards/drill-open.webm",
-      "poster": "/assets/v2/eightfold-ta-dashboards/drill-open.webp"
+      "mp4": "/assets/v2/eightfold-ta-dashboards/drill-match-hifi.mp4",
+      "webm": "/assets/v2/eightfold-ta-dashboards/drill-match-hifi.webm",
+      "poster": "/assets/v2/eightfold-ta-dashboards/drill-match-hifi.webp"
     },
     "18": {
-      "mp4": "/assets/v2/eightfold-ta-dashboards/drill-offer.mp4",
-      "webm": "/assets/v2/eightfold-ta-dashboards/drill-offer.webm",
-      "poster": "/assets/v2/eightfold-ta-dashboards/drill-offer.webp"
+      "mp4": "/assets/v2/eightfold-ta-dashboards/drill-offer-hifi.mp4",
+      "webm": "/assets/v2/eightfold-ta-dashboards/drill-offer-hifi.webm",
+      "poster": "/assets/v2/eightfold-ta-dashboards/drill-offer-hifi.webp"
     }
   },
   "dropMobile": []

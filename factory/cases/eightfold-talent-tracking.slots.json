@@ -1,5 +1,6 @@
 {
  "images": {
+  "0": "/assets/v2/eightfold-talent-tracking/hero-bg.webp",
   "24": "/assets/v2/eightfold-talent-tracking/i24-wire.webp",
   "30": "/assets/v2/eightfold-talent-tracking/i30-approvers.webp",
   "31": "/assets/v2/eightfold-talent-tracking/i31-comments.webp",
@@ -68,7 +69,7 @@
  "inserts": [
   {
    "before": "<div class=\"st-hero-motion\"",
-   "html": "<style>.st-hero-motion{display:none!important}.st-hero-v2{position:relative;display:block;width:900px;max-width:100%;aspect-ratio:1800/826;margin-left:auto;object-fit:cover;mix-blend-mode:lighten;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%);mask-image:linear-gradient(90deg,transparent 0,#000 9%)}</style><video class=\"st-hero-v2\" autoplay muted loop playsinline preload=\"auto\" poster=\"/assets/v2/eightfold-talent-tracking/hero.webp\" aria-label=\"Talent Tracking: start a position, fill the intake form, route it for approval, build the offer letter\"><source src=\"/assets/v2/eightfold-talent-tracking/hero.webm\" type=\"video/webm\"><source src=\"/assets/v2/eightfold-talent-tracking/hero.mp4\" type=\"video/mp4\"></video>"
+   "html": "<style>.st-hero-motion{display:none!important}.cs-hero-bg{filter:none!important}.st-hero-v2{position:relative;display:block;width:900px;max-width:100%;aspect-ratio:2/1;height:auto;margin-left:auto;object-fit:cover;border-radius:24px;mix-blend-mode:normal;-webkit-mask-image:none;mask-image:none}</style><video class=\"st-hero-v2\" autoplay muted loop playsinline preload=\"auto\" poster=\"/assets/v2/eightfold-talent-tracking/hero.webp\" aria-label=\"Talent Tracking: the position intake form, with the approvers chain and the offer formula tester\"><source src=\"/assets/v2/eightfold-talent-tracking/hero.webm\" type=\"video/webm\"><source src=\"/assets/v2/eightfold-talent-tracking/hero.mp4\" type=\"video/mp4\"></video>"
   }
  ]
 }

@@ -1,5 +1,6 @@
 {
  "images": {
+  "0": "/assets/v2/eightfold-ai-recruiter/hero-bg.webp",
   "1": "/assets/v2/eightfold-ai-recruiter/hero.webp"
  },
  "videos": {
@@ -73,7 +74,7 @@
  "inserts": [
   {
    "before": "</body>",
-   "html": "<script>document.addEventListener(\"DOMContentLoaded\",function(){var v=document.querySelector(\".st-hero-video\");if(!v||v.tagName!==\"VIDEO\")return;v.poster=\"/assets/v2/eightfold-ai-recruiter/hero.webp\";while(v.firstChild)v.removeChild(v.firstChild);[[\"/assets/v2/eightfold-ai-recruiter/hero.webm\",\"video/webm\"],[\"/assets/v2/eightfold-ai-recruiter/hero.mp4\",\"video/mp4\"]].forEach(function(s){var e=document.createElement(\"source\");e.src=s[0];e.type=s[1];v.appendChild(e)});v.load();v.play&&v.play().catch(function(){})});</script>"
+   "html": "<style>.cs-hero-image,.st-hero-video{aspect-ratio:2/1!important;height:auto!important;min-height:0!important;max-height:none!important;border-radius:24px!important;overflow:hidden;mix-blend-mode:normal!important;-webkit-mask:none!important;mask:none!important;object-fit:cover!important;filter:none!important}</style><script>document.addEventListener(\"DOMContentLoaded\",function(){var v=document.querySelector(\".st-hero-video\");if(!v||v.tagName!==\"VIDEO\")return;v.poster=\"/assets/v2/eightfold-ai-recruiter/hero.webp\";while(v.firstChild)v.removeChild(v.firstChild);[[\"/assets/v2/eightfold-ai-recruiter/hero.webm\",\"video/webm\"],[\"/assets/v2/eightfold-ai-recruiter/hero.mp4\",\"video/mp4\"]].forEach(function(s){var e=document.createElement(\"source\");e.src=s[0];e.type=s[1];v.appendChild(e)});v.load();v.play&&v.play().catch(function(){})});</script>"
   }
  ]
 }

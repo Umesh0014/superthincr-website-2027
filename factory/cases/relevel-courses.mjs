@@ -4,7 +4,7 @@
 // Instructor names were replaced with fictional ones at render time; photo slots (achievers, instructors,
 // live class) are left empty on purpose (privacy). 178c = course landing page 178 with the empty
 // "Top Achievers" photo strip spliced out.
-import { stage, place, phone, card, crop, screen, chip, label, cursorPath, window_, keyframes, anim, hAt, dims } from '../lib.mjs';
+import { stage, place, phone, card, crop, screen, chip, label, cursorPath, window_, keyframes, anim, hAt, dims, url } from '../lib.mjs';
 
 export const slug = 'relevel-courses';
 const R = 'assets-src/relevel-courses/raw/';
@@ -23,6 +23,16 @@ const off = (id, y, w) => -Math.round((y - (id.startsWith('178') ? 0 : 72)) * sw
 
 export const comps = () => {
   const out = [];
+
+  // ---------- slot 0: hero background, flat dark violet (replaces the template image) ----------
+  out.push({ name: 'hero-bg', w: 3360, h: 1800, html: stage({ bg: '#100d26', dark: true, accent: '#6b5cff', lx: '12%', ly: '92%', lw: '42%', lh: '48%' }, '') });
+
+  // ---------- slot 10 (Wireframing section): the existing wireframe board, now labelled as wireframes ----------
+  out.push({
+    name: 'states', w: 3120, h: 1800,
+    html: `<div class="stage" style="--bg:#efedf9"><img src="${url('assets-src/relevel-courses/states-wireframes.webp')}" style="position:absolute;inset:0;width:100%;height:100%">` +
+      chip('Wireframes', { x: 52, y: 462, color: '#8a8a94' }) + chip('Final design', { x: 868, y: 118, color: ACC }) + '</div>'
+  });
 
   // ---------- 1. HERO 2010x824: phone trio in tint columns, course -> learn -> practise (0890) ----------
   {
@@ -63,22 +73,38 @@ export const comps = () => {
     });
   }
 
-  // ---------- 6. g2 1552x1040 scholarship: coupon widget + total drop (pattern 1) ----------
+  // ---------- 6. g2 1552x1040 scholarship: the coupon bottom sheet IN CONTEXT over the dimmed payment page ----------
+  // Tap "Apply Coupon" -> scrim + sheet slide up -> tap RELEVEL50 -> sheet closes, total drops (189 -> 190).
   {
-    const L = 8;
-    const kA = keyframes({ 0: 'opacity:1', 44: 'opacity:1', 52: 'opacity:0', 92: 'opacity:0', 100: 'opacity:1' });
-    const kB = keyframes({ 0: 'opacity:0', 44: 'opacity:0', 52: 'opacity:1', 92: 'opacity:1', 100: 'opacity:0' });
-    const kChip = window_(48, 92, { from: 'opacity:0;scale:.9;translate:0 8px', to: 'opacity:1;scale:1;translate:0 0' });
-    const cp = cursorPath([[0, 600, 260], [24, 430, 140], [40, 417, 124, true], [70, 417, 124], [100, 600, 260]], L);
+    const L = 10, pw = 224, px = 120, py = 18;
+    const pad = pw * 0.039, scrW = pw - 2 * pad, k = scrW / 1080, topPx = pw * 0.135;
+    const scrH = pw * 852 / 393 - 2 * pad;
+    const shTop0 = 390, shH = 1640 * k, shY = scrH - shH;           // sheet = 191 rows 390..2030
+    const urlBottom = topPx + (240 - 72) * k;                        // browser URL bar stays undimmed
+    const sx = (x) => px + pad + x, sy = (y) => py + pad + y;
+    const tapPage = [sx(82), sy(topPx + (1147 - 72) * k)];
+    const tapSheet = [sx(808 * k), sy(shY + (1064 - shTop0) * k)];
+    const kScrim = keyframes({ 0: 'opacity:0', 15: 'opacity:0', 20: 'opacity:1', 48: 'opacity:1', 53: 'opacity:0', 100: 'opacity:0' });
+    const kSheet = keyframes({ 0: `translate:0 ${shH + 4}px`, 15: `translate:0 ${shH + 4}px`, 22: 'translate:0 0', 48: 'translate:0 0', 54: `translate:0 ${shH + 4}px`, 100: `translate:0 ${shH + 4}px` });
+    const kAfter = keyframes({ 0: 'opacity:0', 50: 'opacity:0', 53: 'opacity:1', 92: 'opacity:1', 96: 'opacity:0', 100: 'opacity:0' });
+    const kBefore = keyframes({ 0: 'opacity:1', 50: 'opacity:1', 53: 'opacity:0', 92: 'opacity:0', 96: 'opacity:1', 100: 'opacity:1' });
+    const kCoupon = window_(24, 50, { from: 'opacity:0;translate:-24px 0;scale:.95', to: 'opacity:1;translate:0 0;scale:1' });
+    const kChip = window_(56, 92, { from: 'opacity:0;scale:.9;translate:0 8px', to: 'opacity:1;scale:1;translate:0 0' });
+    const cp = cursorPath([[0, 330, 470], [10, tapPage[0] + 4, tapPage[1] - 2, true], [14, tapPage[0] + 4, tapPage[1] - 2], [36, tapSheet[0], tapSheet[1] - 2], [44, tapSheet[0], tapSheet[1] - 2, true], [60, 330, 470], [100, 330, 470]], L);
+    const extra =
+      `<div style="position:absolute;left:0;right:0;top:${topPx}px;bottom:0;overflow:hidden;${anim(kAfter, L, 'linear')}"><img src="${url(R + '190.png')}" style="width:100%;margin-top:${-72 * k}px"></div>` +
+      `<div style="position:absolute;left:0;right:0;top:${urlBottom}px;bottom:0;background:rgba(0,0,0,.36);${anim(kScrim, L, 'linear')}"></div>` +
+      `<div style="position:absolute;left:0;top:${shY}px;width:${scrW}px;height:${shH}px;border-radius:${14}px ${14}px 0 0;overflow:hidden;box-shadow:0 -8px 24px rgba(0,0,0,.12);${anim(kSheet, L, 'cubic-bezier(.3,.7,.2,1)')}">${crop(R + '191.png', { x: 0, y: shTop0, w: 1080, h: 1640 }, scrW)}</div>`;
     out.push({
-      name: 'scholarship', w: 1552, h: 1040, loop: L, posterAt: 6,
-      css: kA.css + kB.css + kChip.css + cp.css,
-      html: stage({ bg: LILAC, accent: ACC },
-        place({ x: 90, y: 70 }, C('191', { x: 60, y: 940, w: 960, h: 500 }, 420, { r: 22 })) +
-        place({ x: 290, y: 330, w: 410, z: 4 }, `<div style="position:relative;height:72px">` +
-          wrap(`position:absolute;inset:0;${anim(kA, L)}`, C('189', { x: 90, y: 1700, w: 930, h: 165 }, 410, { r: 16 })) +
-          wrap(`position:absolute;inset:0;${anim(kB, L)}`, C('190', { x: 90, y: 1900, w: 930, h: 165 }, 410, { r: 16, ring: true })) + '</div>') +
-        wrap(anim(kChip, L) + ';position:absolute;left:452px;top:290px;z-index:20', chip('Scholarship applied: 50% off', { x: 0, y: 0, color: '#1F8877', style: { position: 'relative' } })) +
+      name: 'scholarship', w: 1552, h: 1040, loop: L, posterAt: 3.4,
+      css: kScrim.css + kSheet.css + kAfter.css + kBefore.css + kCoupon.css + kChip.css + cp.css,
+      html: stage({ bg: LILAC, lx: '30%', accent: ACC },
+        place({ x: px, y: py, z: 2 }, P('189', { w: pw, extra })) +
+        place({ x: 408, y: 96, z: 5 }, wrap(anim(kCoupon, L) + ';transform-origin:0 50%', C('191', { x: 60, y: 930, w: 960, h: 520 }, 320, { r: 18, ring: true }))) +
+        place({ x: 392, y: 330, w: 340, z: 4 }, `<div style="position:relative;height:62px">` +
+          wrap(`position:absolute;inset:0;${anim(kBefore, L, 'linear')}`, C('189', { x: 90, y: 1700, w: 930, h: 165 }, 340, { r: 14 })) +
+          wrap(`position:absolute;inset:0;${anim(kAfter, L, 'linear')}`, C('190', { x: 90, y: 1900, w: 930, h: 165 }, 340, { r: 14, ring: true })) + '</div>') +
+        wrap(anim(kChip, L) + ';position:absolute;left:470px;top:282px;z-index:20', chip('Scholarship applied: 50% off', { x: 0, y: 0, color: '#1F8877', style: { position: 'relative' } })) +
         cp.html)
     });
   }

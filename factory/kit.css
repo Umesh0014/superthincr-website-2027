@@ -103,7 +103,7 @@ img { display: block; }
 .dark .phone > .body { box-shadow: inset 0 0 0 .5cqw #5e5e64, inset 0 0 0 1.5cqw #0b0b0c, 0 40px 90px -20px rgba(0,0,0,.7); }
 
 /* ---------- chips, pills, cursor ---------- */
-.chip { position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; background: #fff; box-shadow: var(--hair), var(--sh); white-space: nowrap; }
+.chip { position: absolute; color: var(--ink); display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; background: #fff; box-shadow: var(--hair), var(--sh); white-space: nowrap; }
 .chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 .cursor { position: absolute; width: 22px; height: 22px; z-index: 50; filter: drop-shadow(0 3px 6px rgba(0,0,0,.25));
   background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M4 2l15 11-6.5 1.2L9 21z' fill='%230b0b0c' stroke='white' stroke-width='1.6' stroke-linejoin='round'/></svg>") no-repeat center / contain; }

@@ -6,6 +6,7 @@ const S = 'assets-src/eightfold-ai-recruiter/';
 const A = (f) => S + f + '.png';
 const BLUE = '#eaf1fb', GREY = '#f2f2ef', ACC = '#3b3bf5';
 export const slug = 'eightfold-ai-recruiter';
+const FLCSS = `.fl{filter:drop-shadow(0 24px 34px rgba(16,17,40,.22)) drop-shadow(0 4px 10px rgba(16,17,40,.12))}.fl .card{box-shadow:none}`;
 
 // avatar bubble
 const av = (f, size, extra = '') => `<div style="width:${size}px;height:${size}px;border-radius:50%;background:#fff url(${url(S + 'avatars/' + f + '.png')}) center/cover;box-shadow:0 0 0 4px #fff,var(--sh);${extra}"></div>`;
@@ -19,22 +20,23 @@ function gap(a, b, e = 3, hidden = 'opacity:0;translate:14px 0;scale:.94', shown
 }
 const pill = (t, o = {}) => `<div style="display:inline-flex;align-items:center;gap:8px;padding:${o.pad || '9px 16px'};border-radius:999px;font:600 ${o.fs || 14}px/1 Inter,sans-serif;white-space:nowrap;background:${o.bg || '#fff'};color:${o.ink || '#0b0b0c'};box-shadow:var(--hair),var(--sh)">${t}</div>`;
 
+
+// ---- modals in context: parent page in a browser, product scrim, modal centred at its true size ----
+const MGR = A('manage-ai-recruiter');      // the page "Create AI Recruiter" opens from
+const MK = 1912 / 2880, MH = 1268 / 1912;   // modal width share of the page, modal aspect
+const mimg = (src) => `<img src="${url(src)}" style="display:block;width:100%;height:auto">`;
+function modalWin(parent, inner, { w, h, url: u }) {
+  const vh = h - 30, mw = w * MK, mh = mw * MH;
+  return `<div class="browser" style="width:${w}px;--bar:30px;--r:12px"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">${u}</div><div style="width:39px"></div></div>` +
+    `<div class="view" style="height:${vh}px"><img src="${url(parent)}"><div style="position:absolute;inset:0;background:rgba(12,14,22,.5)"></div>` +
+    `<div style="position:absolute;left:${(w - mw) / 2}px;top:${(vh - mh) / 2}px;width:${mw}px;height:${mh}px;border-radius:${mw * 28 / 1912}px;overflow:hidden;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.35)">${inner}</div></div></div>`;
+}
+
 export const comps = () => {
   const out = [];
 
-  // ---------- 1. HERO (1880x882): create-agent page + agent chat panel scrolling + persona chip ----------
-  {
-    const L = 10;
-    const kc = window_(6, 94, { from: 'opacity:0;translate:0 10px', to: 'opacity:1;translate:0 0' });
-    out.push({
-      name: 'hero', w: 1880, h: 882, loop: L, posterAt: 0, crf: 23,
-      css: kc.css,
-      html: stage({ bg: BLUE, lx: '40%', ly: '30%' },
-        place({ x: 44, y: 38, w: 620 }, browser(A('create-agent-page'), { w: 620, h: 440, url: 'app.eightfold.ai/agents/create', scroll: -420, d: L + 's' })) +
-        place({ x: 628, y: 26, w: 268, z: 5 }, bob(`<div class="screen" style="width:268px;height:392px;--r:18px;box-shadow:var(--hair),var(--sh-lg)"><img class="m-scroll" src="${url(A('agent-chat-panel'))}" style="--dist:-1180px;--d:${L}s"></div>`, 10, -5)) +
-        place({ x: 486, y: 352, z: 8 }, bob(chip(`${av('nikhil', 30, 'box-shadow:none')}<span style="display:flex;flex-direction:column;gap:3px"><b style="font-size:13px">Nikhil</b><span style="font-size:11px;font-weight:500;color:#6b6b78">Your AI recruiter</span></span><span style="margin-left:6px;padding:4px 8px;border-radius:999px;background:#e6f5ee;color:#1d7a55;font-size:11px">Active</span>`, { dot: false, glass: true, style: { position: 'relative', padding: '8px 14px 8px 8px' } }), 5, -6, -1.2)))
-    });
-  }
+  // ---------- 0. HERO BACKGROUND (3360x1800): flat dark with one soft accent light low-left (replaces the template gradient) ----------
+  out.push({ name: 'hero-bg', w: 3360, h: 1800, html: stage({ bg: '#0a0e1f', dark: true, accent: '#3b6cf5', lx: '10%', ly: '100%', lw: '50%', lh: '55%' }, '') });
 
   // ---------- 5. ABOUT 1 (1556x1040): pick a persona, cursor selects Michael ----------
   {
@@ -198,9 +200,10 @@ export const comps = () => {
     });
   }
 
-  // ---------- 16. MEET NIKHIL (3120x1800): persona modal, cursor clicks Regenerate, persona options fan out ----------
+  // ---------- 16. MEET NIKHIL (3120x1800): the Create AI recruiter modal over Manage AI Recruiter (scrim), cursor clicks Regenerate, persona options fan out ----------
   {
-    const L = 10, M = A('modal-meet-nikhil'), mw = 900, k = mw / 1912, mx = 250, my = 150;
+    const L = 10, W = 1120, BX = 70, BY = 60, mw = W * MK, k = mw / 1912;
+    const mx = BX + (W - mw) / 2, my = BY + 30 + (750 - mw * MH) / 2;
     const rg = [mx + 1506 * k, my + 366 * k];
     const cp = cursorPath([[0, 1240, 760], [18, rg[0] - 4, rg[1] - 2], [26, rg[0] - 4, rg[1] - 2, true], [55, rg[0] - 4, rg[1] - 2], [88, 1240, 760], [100, 1240, 760]], L);
     const opts = ['a2', 'a3', 'a4'];
@@ -208,43 +211,45 @@ export const comps = () => {
     const fan = opts.map((f, i) => {
       const kk = gap(8 + i * 2, 30 + i * 4, 4, 'opacity:0;translate:-60px 0;scale:.7', 'opacity:1;translate:0 0;scale:1');
       css += kk.css;
-      return place({ x: 1210, y: 230 + i * 140, z: 6 }, an(kk, L, av(f, 96)));
+      return place({ x: 1250, y: 230 + i * 140, z: 6 }, an(kk, L, av(f, 96)));
     }).join('');
     const lab = gap(8, 32, 4, 'opacity:0;translate:0 8px', 'opacity:1;translate:0 0'); css += lab.css;
     out.push({
       name: 'meet-nikhil', w: 3120, h: 1800, loop: L, crf: 24, css,
       html: stage({ bg: BLUE, lx: '42%' },
-        place({ x: mx, y: my, w: mw }, `<div class="card" style="width:${mw}px;--r:22px">${crop(M, { x: 0, y: 0, w: 1912, h: 1268 }, mw)}</div>`) +
-        place({ x: 1330, y: 390, z: 6 }, an(lab, L, pill('Regenerate persona', { fs: 13 }))) + fan +
-        place({ x: 120, y: 680, z: 6 }, bob(chip(`${av('nikhil', 34, 'box-shadow:none')}Named, voiced and toned like a teammate`, { dot: false, glass: true, style: { position: 'relative', padding: '8px 16px 8px 8px' } }), 5, -6)) + cp.html)
+        place({ x: BX, y: BY, w: W }, modalWin(MGR, mimg(A('modal-meet-nikhil')), { w: W, h: 780, url: 'app.eightfold.ai/configure/ai-recruiter' })) +
+        place({ x: 1370, y: 390, z: 6 }, an(lab, L, pill('Regenerate persona', { fs: 13 }))) + fan +
+        place({ x: 40, y: 806, z: 6 }, bob(chip(`${av('nikhil', 34, 'box-shadow:none')}Named, voiced and toned like a teammate`, { dot: false, glass: true, style: { position: 'relative', padding: '8px 16px 8px 8px' } }), 5, -6)) + cp.html)
     });
   }
 
-  // ---------- 17. PERMITTED ACTIONS (1556x1200): isolated config cards ----------
+  // ---------- 17. PERMITTED ACTIONS (1556x1200): same modal over its page; its body steps between hiring locations and permitted actions ----------
   {
-    const P = A('modal-permitted-actions');
+    const L = 8;
+    const kx = keyframes({ 0: 'opacity:0', 42: 'opacity:0', 50: 'opacity:1', 86: 'opacity:1', 94: 'opacity:0', 100: 'opacity:0' });
+    const body = mimg(A('modal-permitted-actions')) + `<div style="position:absolute;inset:0;${anim(kx, L)}">${mimg(A('modal-locations'))}</div>`;
     out.push({
-      name: 'permissions', w: 1556, h: 1200, loop: 8,
-      html: stage({ bg: BLUE },
-        place({ x: 70, y: 120 }, drift(card(P, { x: 164, y: 128, w: 1496, h: 264 }, 560, { r: 20 }), 8, -5, 3)) +
-        place({ x: 150, y: 260, z: 3 }, drift(card(P, { x: 164, y: 444, w: 1496, h: 660 }, 560, { r: 20 }), 8, -7, -3, -4)))
+      name: 'permissions', w: 1556, h: 1200, loop: L, css: kx.css,
+      html: stage({ bg: BLUE, lx: '40%' },
+        place({ x: 59, y: 40, w: 660 }, modalWin(MGR, body, { w: 660, h: 470, url: 'app.eightfold.ai/configure/ai-recruiter' })) +
+        place({ x: 40, y: 530, z: 7 }, bob(chip('Recruiters choose what the agent may do', { color: '#1fae7a', glass: true, style: { position: 'relative' } }), 5, -5, -2)))
     });
   }
 
-  // ---------- 18. AGENT ANSWER (1556x1200): chat card, capabilities stepping out ----------
+  // ---------- 18. AGENT ANSWER (1556x1200): last modal step (chat with Nikhil) over its page, capabilities stepping out ----------
   {
-    const L = 8, P = A('modal-nikhil-chat'), cw = 520, k = cw / 1498;
+    const L = 8, W = 660, P = A('modal-nikhil-chat');
     const pills = [[279, 635, 256], [279, 707, 352], [279, 778, 289], [279, 849, 394]];
     let css = '';
     const outP = pills.map(([x, y, w], i) => {
       const kk = gap(62 + i * 3, 80 + i * 4);
       css += kk.css;
-      return place({ x: 470 + i * 14, y: 175 + i * 72, z: 6 }, an(kk, L, card(P, { x: x - 6, y: y - 6, w: w + 12, h: 62 }, (w + 12) * k * 1.45, { r: 16 })));
+      return place({ x: 560 + i * 8, y: 196 + i * 54, z: 6 }, `<div class="fl">` + an(kk, L, card(P, { x: x - 6, y: y - 6, w: w + 12, h: 62 }, (w + 12) * 0.42, { r: 16 })) + '</div>');
     }).join('');
     out.push({
-      name: 'agent-answer', w: 1556, h: 1200, loop: L, css,
-      html: stage({ bg: BLUE },
-        place({ x: 50, y: 120 }, card(P, { x: 162, y: 143, w: 1498, h: 962 }, cw, { r: 22 })) + outP)
+      name: 'agent-answer', w: 1556, h: 1200, loop: L, css: FLCSS + css,
+      html: stage({ bg: BLUE, lx: '40%' },
+        place({ x: 20, y: 60, w: W }, modalWin(MGR, mimg(P), { w: W, h: 470, url: 'app.eightfold.ai/configure/ai-recruiter' })) + outP)
     });
   }
 

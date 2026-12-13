@@ -50,29 +50,10 @@ export const comps = () => {
   const out = [];
 
   // =====================================================================
-  // 1) HERO (slot 1, 1798x824): one system, three platforms. Laptop with the
-  //    guideline site, app + mobile web phones, real components floating.
+  // 0) Hero background (3360x1800): flat dark bg, one soft accent light bottom-left.
+  //    The hero video itself lives in factory/heroes/relevel-design-system.mjs.
   // =====================================================================
-  {
-    const L = 10;
-    const tOn = fade(22, 72, 3);
-    out.push({
-      name: 'hero', w: 1798, h: 824, loop: L, posterAt: 0,
-      css: tOn.css,
-      html: stage({ bg: LILAC, ly: '42%', lw: '55%', lh: '60%' },
-        place({ x: 214, y: 26, w: 472 }, laptop(P + 'gl-typography.png', { w: 472, scroll: -430, d: L + 's' })) +
-        place({ x: 92, y: 112, z: 6 }, `<div class="m-bob" style="--d:${L}s;--amp:-5px">` + phone(A + '140.png', { w: 128, scroll: true, d: L + 's', dl: '-2s', variant: 'light-ti' }) + '</div>') +
-        place({ x: 666, y: 80, z: 6 }, `<div class="m-bob" style="--d:${L}s;--amp:-6px;--dl:-5s">` + phone(P + 'mw-jobs.png', { w: 140, scroll: true, d: L + 's', dl: '-4s', skipTop: 0 }) + '</div>') +
-        // floating real components
-        place({ x: 250, y: 330, z: 8 }, `<div class="m-drift" style="--d:${L}s;--amp:-6px;--ax:4px">` + card(BTN('brand', 'default'), BTN_R, 124, { r: 9 }) + '</div>') +
-        place({ x: 404, y: 326, z: 8 }, `<div class="m-drift" style="--d:${L}s;--amp:-5px;--ax:-5px;--dl:-3s">` + crop(P + 'ds-snackbar-web.png', R.snack(4), 228) + '</div>') +
-        place({ x: 734, y: 24, z: 9 }, `<div class="m-bob" style="--d:5s;--amp:-4px">` + card(P + 'ds-controls.png', R.radio(2), 118, { r: 10 }) + '</div>') +
-        place({ x: 150, y: 52, z: 9 }, `<div class="m-bob" style="--d:5s;--amp:-4px;--dl:-2s;position:relative;width:74px;height:20px">` +
-          `<div class="abs" style="inset:0">${crop(P + 'ds-toggle-off.png', { x: 0, y: 0, w: 384, h: 104 }, 74, { r: 4 })}</div>` +
-          `<div class="abs" style="inset:0;${anim(tOn, L, 'linear')}">${crop(P + 'ds-toggle-on.png', { x: 0, y: 0, w: 384, h: 104 }, 74, { r: 4 })}</div></div>`)
-      ),
-    });
-  }
+  out.push({ name: 'hero-bg', w: 3360, h: 1800, html: stage({ bg: '#100d26', dark: true, accent: '#6b5cff', lx: '14%', ly: '96%', lw: '48%', lh: '60%' }, '') });
 
   // =====================================================================
   // 5) Colour tokens close-up (1029x792): accent swatches, ring tours tokens.

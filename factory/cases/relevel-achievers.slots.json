@@ -1,5 +1,7 @@
 {
- "images": {},
+ "images": {
+  "0": "/assets/v2/relevel-achievers/hero-bg.webp"
+ },
  "videos": {
   "1": {
    "mp4": "/assets/v2/relevel-achievers/hero.mp4",

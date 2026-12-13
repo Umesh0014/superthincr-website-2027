@@ -40,7 +40,7 @@ export const comps = () => {
   const out = [];
 
   // ---------- slot 0: hero background, calm flat dark (replaces the generated gradient) ----------
-  out.push({ name: 'hero-bg', w: 2880, h: 1542, html: stage({ bg: DARK, dark: true, accent: ACCENT, lx: '72%', ly: '62%', lw: '46%', lh: '52%' }, '') });
+  out.push({ name: 'hero-bg', w: 2880, h: 1542, html: stage({ bg: '#0a0e1f', dark: true, accent: '#3b6cf5', lx: '16%', ly: '92%', lw: '44%', lh: '46%' }, '') });
   // ---------- slot 12: quote section background, same calm dark ----------
   out.push({ name: 'quote-bg', w: 2880, h: 1418, html: stage({ bg: DARK, dark: true, accent: ACCENT, lx: '50%', ly: '50%', lw: '50%', lh: '55%' }, '') });
 
@@ -173,99 +173,105 @@ export const comps = () => {
     });
   }
 
-  // ---------- slot 13: TA manager overview, bento of real modules (3120x1800) ----------
-  {
-    const L = 10, P = 56, G = 22;
-    const tile = (x, y, w, h, inner, fill = '#fff') => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:26px;overflow:hidden;background:${fill};box-shadow:var(--hair),var(--sh)">${inner}</div>`;
-    const bigW = 780, bigH = 900 - 2 * P;
-    const rx = P + bigW + G, rw = 1560 - P - rx;
-    const pw = Math.min(420, rw - 80); // panel shown at 0.83 of its design width (source 960 px wide)
-    const panel = (src, w, top = 0) => `<div class="abs" style="left:50%;top:${top}px;translate:-50% 0;width:${w}px;border-radius:14px;overflow:hidden;box-shadow:var(--hair),var(--sh)"><img src="${url(src)}" style="width:100%;display:block"></div>`;
-    const h1 = 420, h2 = bigH - h1 - G, sw = (rw - G) / 2;
-    out.push({
-      name: 'overview-bento', w: 3120, h: 1800, loop: L, posterAt: 0,
-      html: stage({ bg: GREY, ly: '45%' },
-        tile(P, P, bigW, bigH, `<div class="abs" style="left:28px;top:28px;right:0;bottom:0;border-radius:14px 0 0 0;overflow:hidden;box-shadow:var(--hair)"><img class="m-scroll" src="${url(F.final)}" style="width:${bigW + 300}px;--dist:-${Math.round(((bigW + 300) * 3852) / 2880 - (bigH - 28))}px;--d:${L}s"></div>`, '#e7e7e2') +
-        tile(rx, P, rw, h1, `<div class="abs" style="left:28px;top:24px;font:600 14px/1 Inter,sans-serif;color:rgba(16,17,20,.6)">My tasks: overdue, due today, upcoming</div>` + place({ x: 0, y: 0 }, '') + `<div class="abs m-bob" style="left:0;right:0;top:56px;bottom:0;--d:${L / 2}s;--amp:-6px">${panel(S + 'panel-my-tasks.png', pw)}</div>`, '#e7e7e2') +
-        tile(rx, P + h1 + G, sw, h2, `<div class="abs" style="left:22px;top:22px;font:600 13px/1.2 Inter,sans-serif;color:rgba(16,17,20,.6)">Every goal opens a panel</div><div class="abs m-bob" style="left:0;right:0;top:52px;bottom:0;--d:${L}s;--amp:-5px">${panel(S + 'panel-hired.png', sw - 40)}</div>`, '#e7e7e2') +
-        tile(rx + sw + G, P + h1 + G, sw, h2, `<div class="abs" style="left:22px;top:22px;font:600 13px/1.2 Inter,sans-serif;color:rgba(16,17,20,.6)">AI copilot on risk flags</div><div class="abs m-bob" style="left:0;right:0;top:52px;bottom:0;--d:${L / 2}s;--amp:-5px;--dl:-1s">${panel(S + 'panel-copilot.png', sw - 40)}</div>`, '#e7e7e2'))
-    });
-  }
+  // ---------- side panels in context ----------
+  // Eightfold side panels are 480 x 900 CSS (source 960 x 1800) and dock to the right edge of a 1440 x 900 viewport over a dimmed page.
+  // dockView draws that viewport at scale s inside a browser: page (optionally scrolling), scrim, docked panel(s).
+  const VW = 1440, VH = 900, SCRIM = 'rgba(16,17,20,.42)';
+  const dockView = ({ bw, page, pageY, panels, scrim, bar = 32, vh }) => {
+    const s = bw / VW;
+    const viewH = vh ?? VH * s;
+    const pg = typeof pageY === 'number'
+      ? `<img src="${url(page)}" style="position:absolute;left:0;top:${-pageY * s}px;width:${bw}px;max-width:none">`
+      : `<img src="${url(page)}" style="position:absolute;left:0;top:0;width:${bw}px;max-width:none;${pageY.style}">`;
+    const sc = scrim ? `<div class="abs" style="inset:0;background:${SCRIM};${scrim}"></div>` : '';
+    const pn = panels.map(([src, style]) => `<div class="abs" style="right:0;top:0;width:${480 * s}px;height:${VH * s}px;filter:drop-shadow(-10px 0 28px rgba(16,17,20,.22));${style}"><img src="${url(src)}" style="width:100%;display:block"></div>`).join('');
+    return `<div class="browser" style="width:${bw}px;--bar:${bar}px;--r:14px"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">app.eightfold.ai/positions/overview</div><div style="width:39px"></div></div><div class="view" style="height:${viewH}px;background:#fff">${pg}${sc}${pn}</div></div>`;
+  };
+  const slideK = (o) => keyframes(o.reduce((a, [p, open]) => ({ ...a, [p]: open ? 'translate:0 0' : 'translate:105% 0' }), {}));
+  const fadeK = (o) => keyframes(o.reduce((a, [p, open]) => ({ ...a, [p]: open ? 'opacity:1' : 'opacity:0' }), {}));
 
-  // ---------- slot 14: AI risk flag. Recruiter rows close-up; cursor clicks the flag and Copilot slides in (1556x1200) ----------
+  // ---------- slot 13: TA manager overview in a browser. Page scrolls to My recruiters; "View all" docks the My tasks panel (3120x1800) ----------
   {
-    const L = 10;
-    const rw = 640, rh = H(R.v1Flags, rw);
-    const rx = 40, ry = 150;
-    // flag text position inside v1Flags crop: Kaiya flag row at source y 1756+? -> measured: flag pill ~ css (66..580, 207..228) of the 1440 view at 0.5 => source (132..1160, 1908..1960)
-    const k = rw / R.v1Flags[1].w;
-    const fx = rx + (1000 - 80) * k, fy = ry + (1934 - 1640) * k;
-    const kp = window_(36, 92, { from: 'opacity:0;translate:60px 0', to: 'opacity:1;translate:0 0', ease: 5 });
-    const kh = keyframes({ 0: 'opacity:0', 30: 'opacity:0', 33: 'opacity:1', 92: 'opacity:1', 95: 'opacity:0', 100: 'opacity:0' });
-    const cp = cursorPath([[0, 560, 520], [26, fx, fy, true], [40, fx + 10, fy + 6], [70, fx + 30, fy + 40], [96, 560, 520], [100, 560, 520]], L);
-    const pw = 300;
+    const L = 12, bw = 1260, s = bw / VW, bx = (1560 - bw) / 2, by = 40, bar = 32;
+    const maxY = 3852 / 2 - VH; // page css scroll range
+    const kPage = keyframes({ 0: 'translate:0 0', 54: 'translate:0 0', 68: `translate:0 ${-760 * s}px`, 84: `translate:0 ${-760 * s}px`, 97: 'translate:0 0', 100: 'translate:0 0' });
+    const open = [[0, 0], [20, 0], [26, 1], [44, 1], [49, 0], [100, 0]];
+    const kP = slideK(open), kS = fadeK(open);
+    const vx = (x) => bx + x * s, vy = (y) => by + bar + y * s;
+    const cp = cursorPath([[0, vx(1000), vy(700)], [10, vx(1000), vy(700)], [18, vx(1328), vy(370), true], [30, vx(1180), vy(330)], [42, vx(1180), vy(300)], [45, vx(1407), vy(45), true], [56, vx(900), vy(640)], [80, vx(860), vy(600)], [100, vx(1000), vy(700)]], L);
     out.push({
-      name: 'ai-flag', w: 1556, h: 1200, loop: L, posterAt: 6, css: kp.css + kh.css + cp.css,
-      html: stage({ bg: GREY, ly: '45%' },
-        tag('My recruiters, ranked by risk', rx, ry - 34, { fs: 14 }) +
-        place({ x: rx, y: ry, z: 2 }, C(R.v1Flags, rw, { r: 16 })) +
-        `<div class="abs" style="left:${rx + 8}px;top:${ry + (1904 - 1640) * k}px;width:${(1170 - 80) * k}px;height:${60 * k + 6}px;border-radius:8px;box-shadow:0 0 0 2px ${ACCENT};z-index:3;${anim(kh, L, 'linear')}"></div>` +
-        place({ x: 778 - pw - 30, y: 90, z: 6 }, wrap(anim(kp, L), `<div class="card" style="width:${pw}px;--r:16px"><img src="${url(S + "panel-copilot.png")}" style="width:100%;display:block"></div>`)) +
+      name: 'overview-tasks', w: 3120, h: 1800, loop: L, posterAt: 0, css: kPage.css + kP.css + kS.css + cp.css,
+      html: stage({ bg: BLUE, lx: '50%', ly: '55%' },
+        place({ x: bx, y: by, z: 2 }, dockView({ bw, bar, page: F.final, pageY: { style: anim(kPage, L, 'cubic-bezier(.55,.05,.35,1)') }, scrim: anim(kS, L, 'linear'), panels: [[S + 'panel-my-tasks.png', anim(kP, L, 'cubic-bezier(.2,.7,.2,1)')]] })) +
         cp.html)
     });
   }
 
-  // ---------- slot 15: heatmap with the highlighted datum. Target card + recruiter heatmap, ring hops over at-risk cells (1556x1200) ----------
+  // ---------- slot 14: AI risk flag. Viewport bleeds off the stage; the flagged row is zoomed out front; clicking the flag docks Copilot (1556x1200) ----------
   {
-    const L = 10;
-    const cw = 318, cx = 46, cy = 140;
-    const hw = 640, hx = 390, hy = 165, hk = hw / R.heatMap[1].w, hh = H(R.heatMap, hw);
-    // at-risk cells (source px): columns start 1176 + 270.6*c, rows start 2278 + 127*r
-    const cells = [[0, 3], [1, 4], [2, 2], [1, 4]];
-    let css = '';
-    const rings = cells.map(([c, r], i) => {
-      const x = hx + (1176 + 270.6 * c - 960) * hk, y = hy + (2278 + 127 * r - 2278) * hk, w = 270.6 * hk, h = 127 * hk;
-      const a = i * 25;
-      const k = keyframes({ 0: i === 0 ? 'opacity:1;scale:1' : 'opacity:0;scale:1.25', ...(i === 0 ? { 20: 'opacity:1;scale:1', 24: 'opacity:0;scale:1.25', 97: 'opacity:0;scale:1.25', 100: 'opacity:1;scale:1' } : { [a - 1]: 'opacity:0;scale:1.25', [a + 3]: 'opacity:1;scale:1', [a + 20]: 'opacity:1;scale:1', [a + 24]: 'opacity:0;scale:1.25', 100: 'opacity:0;scale:1.25' }) });
-      css += k.css;
-      return `<div class="abs" style="left:${x - 3}px;top:${y - 3}px;width:${w + 6}px;height:${h + 6}px;border-radius:6px;box-shadow:0 0 0 2.5px #0b0b0c, 0 10px 24px -6px rgba(194,80,74,.55);z-index:6;${anim(k, L)}"></div>`;
-    }).join('');
+    const L = 10, bw = 980, s = bw / VW, bar = 30, bx = 778 - 26 - bw, by = 44;
+    const pageY = 760; // page css: My recruiters rows in view
+    const open = [[0, 1], [44, 1], [49, 0], [72, 0], [78, 1], [100, 1]];
+    const kP = slideK(open), kS = fadeK(open);
+    const rowR = [F.v1, { x: 80, y: 2262, w: 1140, h: 226 }];
+    const cw = 400, ck = cw / rowR[1].w, cx = 18, cy = 392;
+    // flag pill inside the crop: source x 132..1166, y 2422..2462
+    const fx = cx + (420 - 80) * ck, fy = cy + (2442 - 2262) * ck;
+    const ring = `<div class="abs" style="left:${cx + (126 - 80) * ck}px;top:${cy + (2418 - 2262) * ck}px;width:${(1170 - 126) * ck}px;height:${50 * ck}px;border-radius:7px;box-shadow:0 0 0 2px ${ACCENT};z-index:7;${anim(kS, L, 'linear')}"></div>`;
+    const px0 = bx + bw - 480 * s; // panel left edge on stage
+    const cp = cursorPath([[0, px0 + 200, 520], [38, px0 + 190, 540], [45, bx + bw - 22, by + bar + 24, true], [56, 420, 560], [70, fx, fy, true], [84, px0 + 210, 500], [100, px0 + 200, 520]], L);
     out.push({
-      name: 'heatmap', w: 1556, h: 1200, loop: L, posterAt: 0, css,
+      name: 'ai-flag-dock', w: 1556, h: 1200, loop: L, posterAt: 0.5, css: kP.css + kS.css + cp.css,
       html: stage({ bg: GREY, ly: '45%' },
-        tag('Average time to fill, against target', cx, cy - 34, { fs: 14 }) +
-        place({ x: cx, y: cy, z: 4 }, C(R.heatCard, cw, { r: 16 }), drift(L, -5, 2)) +
-        place({ x: hx, y: hy, z: 2 }, C(R.heatMap, hw, { r: 16 })) + rings +
-        place({ x: hx + 10, y: hy + hh + 24, z: 5 }, chip('Who is behind, month by month', { x: 0, y: 0, color: '#c2504a', style: { position: 'relative' } })))
+        place({ x: bx, y: by, z: 2 }, dockView({ bw, bar, page: F.v1, pageY, scrim: anim(kS, L, 'linear'), panels: [[S + 'panel-copilot.png', anim(kP, L, 'cubic-bezier(.2,.7,.2,1)')]] })) +
+        place({ x: cx, y: cy, z: 6 }, C(rowR, cw, { r: 14 }), drift(L, -4, 2)) + ring +
+        cp.html)
     });
   }
 
-  // ---------- slots 16-18: drill-down panels. Click a metric, scrim, panel slides in over the overview (3120x1800) ----------
-  const drill = (name, panelSrc, target, caption) => {
-    const L = 10;
-    const bw = 1160, bx = 56, by = 70, vh = 900 - by + 40;
-    const k = bw / 2880; // base image scale (css px per source px)
-    const pw = 520, pd = dims(panelSrc), ph = (pw * pd.h) / pd.w;
-    const px = 1560 - 56 - pw, py = 96;
-    // panel visible at frame 0 (poster), leaves at 58-66%, cursor clicks target at 76%, panel back 78-86%
-    const kp = keyframes({ 0: 'translate:0 0;opacity:1', 58: 'translate:0 0;opacity:1', 66: 'translate:110px 0;opacity:0', 78: 'translate:110px 0;opacity:0', 86: 'translate:0 0;opacity:1', 100: 'translate:0 0;opacity:1' });
-    const ks = keyframes({ 0: 'opacity:1', 58: 'opacity:1', 66: 'opacity:0', 77: 'opacity:0', 84: 'opacity:1', 100: 'opacity:1' });
-    const tx = bx + target[0] * k, ty = by + 30 + target[1] * k;
-    const cp = cursorPath([[0, 1240, 720], [56, 1240, 720], [74, tx, ty, true], [86, tx + 20, ty + 30], [100, 1240, 720]], L);
+  // ---------- slot 15: org goals against target. Four final goal cards; the cursor hovers each and it takes its metric colour (1556x1200) ----------
+  {
+    const L = 10, gw = 356, gap = 18, gh = H(R.goal(0, false), gw), X = (778 - 2 * gw - gap) / 2, Y = (600 - 2 * gh - gap) / 2 + 18;
+    let css = '';
+    const pos = [0, 1, 2, 3].map((i) => [X + (i % 2) * (gw + gap), Y + Math.floor(i / 2) * (gh + gap)]);
+    const cards = pos.map(([x, y], i) => {
+      const a = 4 + i * 24, b = a + 20;
+      const k = keyframes({ 0: 'opacity:0', [a]: 'opacity:0', [a + 2]: 'opacity:1', [b]: 'opacity:1', [b + 2]: 'opacity:0', 100: 'opacity:0' });
+      const lift = keyframes({ 0: 'translate:0 0', [a]: 'translate:0 0', [a + 2]: 'translate:0 -6px', [b]: 'translate:0 -6px', [b + 2]: 'translate:0 0', 100: 'translate:0 0' });
+      css += k.css + lift.css;
+      return place({ x, y, z: 4 }, wrap(anim(lift, L), `<div style="position:relative">${C(R.goal(i, false), gw, { r: 12 })}<div class="abs" style="inset:0;${anim(k, L, 'linear')}">${C(R.goal(i, true), gw, { r: 12 })}</div></div>`));
+    }).join('');
+    const pts = [[0, pos[0][0] + 200, pos[0][1] + gh + 40]];
+    pos.forEach(([x, y], i) => { pts.push([4 + i * 24 - 2, x + 250, y + 70]); pts.push([4 + i * 24 + 18, x + 262, y + 78]); });
+    pts.push([100, pos[0][0] + 200, pos[0][1] + gh + 40]);
+    const cp = cursorPath(pts, L); css += cp.css;
+    out.push({
+      name: 'org-goals', w: 1556, h: 1200, loop: L, posterAt: 0, css,
+      html: stage({ bg: GREY, ly: '45%' },
+        tag('Org level goals: value, six-month trend, status against target', X, Y - 34, { fs: 14 }) + cards + cp.html)
+    });
+  }
+
+  // ---------- slots 16-18: drill-down. Final overview; click a goal card, scrim, the metric's side panel docks right at its true width (3120x1800) ----------
+  const drill = (name, panelSrc, target) => {
+    const L = 10, bw = 1260, s = bw / VW, bx = (1560 - bw) / 2, by = 40, bar = 32;
+    const open = [[0, 1], [50, 1], [56, 0], [76, 0], [83, 1], [100, 1]];
+    const kP = slideK(open), kS = fadeK(open);
+    const vx = (x) => bx + x * s, vy = (y) => by + bar + y * s;
+    const px = 960 + 60; // inside the panel, over the bars
+    const cp = cursorPath([[0, vx(px + 150), vy(560)], [22, vx(px + 190), vy(300)], [40, vx(px + 120), vy(620)], [48, vx(1398), vy(48)], [51, vx(1398), vy(48), true], [62, vx(target[0] + 30), vy(target[1] + 40)], [74, vx(target[0]), vy(target[1])], [75, vx(target[0]), vy(target[1]), true], [88, vx(px + 140), vy(520)], [100, vx(px + 150), vy(560)]], L);
     return {
-      name, w: 3120, h: 1800, loop: L, posterAt: 2, css: kp.css + ks.css + cp.css,
+      name, w: 3120, h: 1800, loop: L, posterAt: 0.4, css: kP.css + kS.css + cp.css,
       html: stage({ bg: BLUE, lx: '40%', ly: '50%' },
-        place({ x: bx, y: by, z: 1 }, `<div class="browser" style="width:${bw}px;--bar:30px;--r:14px"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">app.eightfold.ai/positions/overview</div><div style="width:39px"></div></div><div class="view" style="height:${vh}px"><img src="${url(F.iter3)}" style="width:100%"><div class="abs" style="inset:0;background:rgba(14,15,18,.32);${anim(ks, L, 'linear')}"></div></div></div>`) +
-        place({ x: px, y: py, z: 5 }, wrap(anim(kp, L, 'cubic-bezier(.2,.7,.2,1)'), `<div class="card" style="width:${pw}px;--r:18px"><img src="${url(panelSrc)}" style="width:100%;display:block"></div>`)) +
-        (caption ? place({ x: px, y: Math.min(py + ph + 22, 846), z: 6 }, chip(caption, { x: 0, y: 0, color: '#c2504a', style: { position: 'relative' } })) : '') +
+        place({ x: bx, y: by, z: 1 }, dockView({ bw, bar, page: F.final, pageY: 0, scrim: anim(kS, L, 'linear'), panels: [[panelSrc, anim(kP, L, 'cubic-bezier(.2,.7,.2,1)')]] })) +
         cp.html)
     };
   };
-  // targets in source px of iter3 (Time to Fill insight card, donut card, Interview to offer card)
-  out.push(drill('drill-time', S + 'drill-panel-8.png', [1090, 520], 'Split by department, location and stage'));
-  out.push(drill('drill-open', S + 'drill-panel-6.png', [480, 1700], null));
-  out.push(drill('drill-offer', S + 'drill-panel-7.png', [1780, 520], 'Dashed line = target'));
-
+  // targets: goal card centres in page css of the final overview (cards at source x 80+690i, y 1090, 650 x 250)
+  const goalC = (i) => [(80 + 690 * i + 400) / 2, (1090 + 150) / 2];
+  out.push(drill('drill-time-hifi', S + 'panel-time-to-hire.png', goalC(1)));
+  out.push(drill('drill-match-hifi', S + 'panel-match.png', goalC(2)));
+  out.push(drill('drill-offer-hifi', S + 'panel-offer.png', goalC(3)));
   // ---------- slot 21: design system, goal cards in default and hover states (3120x1400, still) ----------
   {
     const gw = 325, gap = 22, X = 780 - (4 * gw + 3 * gap) / 2, gh = H(R.goal(0, false), gw);
@@ -277,6 +283,17 @@ export const comps = () => {
         tag('Default', X, 200) + row(false, 226) +
         tag('Hover: the card takes its metric colour', X, 226 + gh + 44) + row(true, 226 + gh + 70))
     });
+  }
+
+  // ---------- slots 34-35: design system charts, replacing the grey/red wireframe components with the final hi-fi ones (1557x1200, still) ----------
+  {
+    const dsTag = (t, dark) => tag(t, 22, 22, { fs: 11, ink: dark ? 'rgba(255,255,255,.55)' : 'rgba(16,17,20,.5)', style: 'font-weight:500' });
+    const bars = [S + 'panel-offer.png', { x: 0, y: 390, w: 960, h: 650 }];
+    const bw = 520, bh = H(bars, bw);
+    out.push({ name: 'ds-bars-hifi', w: 1556, h: 1200, html: stage({ bg: GREY, ly: '50%' }, dsTag('/breakdown bars') + place({ x: (778 - bw) / 2, y: (600 - bh) / 2 + 10, z: 2 }, C(bars, bw, { r: 16 }))) });
+    const mon = [S + 'panel-time-bars.png', { x: 20, y: 170, w: 920, h: 750 }];
+    const mw = 440, mh = H(mon, mw);
+    out.push({ name: 'ds-monthly-hifi', w: 1556, h: 1200, html: stage({ bg: DARK, dark: true, accent: ACCENT, lx: '85%', ly: '95%', lw: '40%', lh: '40%' }, dsTag('/monthly trend against goal', true) + place({ x: (778 - mw) / 2, y: (600 - mh) / 2 + 10, z: 2 }, C(mon, mw, { r: 16 }))) });
   }
 
   // grain without blend mode: mix-blend-mode over composited (animated) layers paints rectangular patches

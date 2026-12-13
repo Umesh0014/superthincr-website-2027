@@ -1,5 +1,8 @@
 {
- "images": {},
+ "images": {
+  "0": "/assets/v2/eightfold-career-hub/hero-bg.webp",
+  "12": "/assets/v2/eightfold-career-hub/wireframes.webp"
+ },
  "videos": {
   "1": {
    "mp4": "/assets/v2/eightfold-career-hub/hero.mp4",
