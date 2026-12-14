@@ -1749,6 +1749,9 @@ document.addEventListener('DOMContentLoaded',function(){
       phoneShowcase.appendChild(phoneShowcaseInner);
       moodboardFigure.insertAdjacentElement('afterend',phoneShowcase);
     }
+    if(moodboardFigure){
+      moodboardFigure.remove();
+    }
   }
   var timeToFillPanel=document.querySelector('img[src*="sinta-hr-specialists-time-to-fill-full-replacement.png"]');
   if(timeToFillPanel){
