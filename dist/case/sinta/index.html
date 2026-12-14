@@ -1700,6 +1700,10 @@ document.addEventListener('submit',function(event){
 </style>
 <script data-superthincr-brand>
 document.addEventListener('DOMContentLoaded',function(){
+  var problemText=document.querySelector('.cs_ba-content > div:first-child .cs_ba-text');
+  if(problemText){
+    problemText.textContent=problemText.textContent.replace(/\s*—\s*/g,' ');
+  }
   var moodboardPanel=document.querySelector('img[alt="Moodboard featuring the Eightfold mobile talent acquisition dashboard"]');
   if(moodboardPanel){
     moodboardPanel.src='/assets/sinta-moodboard-fcfeeb-transparent.png?v=fcfeeb-bg';
