@@ -88,27 +88,27 @@ document.addEventListener('DOMContentLoaded',function(){
 const sintaCasePolishStyles = `
 <style data-superthincr-sinta-polish>
 .superthincr-sinta-case .cs_section-hero {
+  background: #EBFCEB url('/assets/sinta-hero-green-texture.jpg?v=1') center center / cover no-repeat;
+  color: #141515;
   isolation: isolate;
   overflow: hidden;
   position: relative;
 }
 .superthincr-sinta-case .cs_section-hero::after {
-  background:
-    radial-gradient(circle at 18% 72%, rgba(255, 153, 91, 0.28), transparent 34%),
-    radial-gradient(circle at 72% 18%, rgba(255, 255, 255, 0.08), transparent 28%);
-  content: "";
-  inset: 0;
-  pointer-events: none;
-  position: absolute;
-  z-index: 0;
+  display: none;
 }
 .superthincr-sinta-case .cs_section-hero-bg {
-  filter: saturate(1.08) contrast(1.04);
-  transform: scale(1.015);
+  display: none;
 }
 .superthincr-sinta-case .cs_hero-content {
   position: relative;
   z-index: 1;
+}
+.superthincr-sinta-case .cs_section-hero .heading-style-h1,
+.superthincr-sinta-case .cs_section-hero .breadcrumbs_link,
+.superthincr-sinta-case .cs_section-hero .breadcrumbs_text,
+.superthincr-sinta-case .cs_section-hero .cs_case-tag {
+  color: #141515 !important;
 }
 .superthincr-sinta-case .heading-style-h1 {
   letter-spacing: -0.055em;
@@ -119,8 +119,8 @@ const sintaCasePolishStyles = `
 .superthincr-sinta-case .breadcrumbs {
   align-items: center;
   backdrop-filter: blur(14px);
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.42);
+  border: 1px solid rgba(20, 21, 21, 0.14);
   border-radius: 999px;
   display: inline-flex;
   padding: 0.65rem 1rem;
@@ -128,9 +128,9 @@ const sintaCasePolishStyles = `
 }
 .superthincr-sinta-case .cs_case-tag {
   backdrop-filter: blur(14px);
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.28) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.38);
+  border-color: rgba(20, 21, 21, 0.18) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 .superthincr-sinta-case .cs_section-subhero {
   background: linear-gradient(180deg, #f4f5f7 0%, #ffffff 38%);
@@ -185,6 +185,87 @@ const sintaCasePolishStyles = `
   }
 }
 </style>`;
+
+const sintaCaseRuntimeMarkup = `
+<style data-superthincr-sinta-runtime>
+.cs_ba-content > div:first-child .cs_ba-content-block {
+  background-color: #FCFEEB !important;
+}
+.cs_ba-content > div:nth-child(2) .cs_ba-content-block {
+  background-color: #EBFCEB !important;
+}
+.cs_ba-content > div:nth-child(2) .cs_ba-text {
+  color: #141515 !important;
+}
+</style>
+<script data-superthincr-sinta-runtime>
+document.addEventListener('DOMContentLoaded',function(){
+  var problemText=document.querySelector('.cs_ba-content > div:first-child .cs_ba-text');
+  if(problemText){
+    problemText.textContent=problemText.textContent.replace(/\s*—\s*/g,' ');
+  }
+  var moodboardHeading=Array.from(document.querySelectorAll('.cs_rich-text-1024 > h2')).find(function(heading){
+    return heading.textContent.trim()==='Moodboard';
+  });
+  if(moodboardHeading){
+    var moodboardNode=moodboardHeading.nextElementSibling;
+    while(moodboardNode&&moodboardNode.tagName!=='H2'){
+      var nextMoodboardNode=moodboardNode.nextElementSibling;
+      moodboardNode.remove();
+      moodboardNode=nextMoodboardNode;
+    }
+    moodboardHeading.remove();
+  }
+  var timeToFillPanel=document.querySelector('img[src*="sinta-hr-specialists-time-to-fill-full-replacement.png"]');
+  if(timeToFillPanel){
+    timeToFillPanel.src='/assets/sinta-hr-specialists-time-to-fill-transparent.png?v=fcfeeb-bg';
+    var timeToFillBackground=timeToFillPanel.parentElement;
+    if(timeToFillBackground){
+      timeToFillBackground.style.backgroundColor='#FCFEEB';
+      timeToFillBackground.style.borderRadius='20px';
+      timeToFillBackground.style.overflow='hidden';
+    }
+  }
+  var specialistsPanel=document.querySelector('img[src*="sinta-hr-specialists-laptop-historical-dashboard.png"]');
+  if(specialistsPanel){
+    specialistsPanel.src='/assets/sinta-hr-specialists-device-panels-clean-cutout.png?v=ebfceb-clean-cutout';
+    specialistsPanel.alt='Historical hiring dashboards shown on a laptop, tablet, and overlapping mobile phone';
+    var specialistsBackground=specialistsPanel.parentElement;
+    if(specialistsBackground){
+      specialistsBackground.style.backgroundColor='transparent';
+      specialistsBackground.style.position='relative';
+      specialistsBackground.style.borderRadius='20px';
+      specialistsBackground.style.overflow='hidden';
+      specialistsPanel.style.position='relative';
+      specialistsPanel.style.zIndex='1';
+      ['left','right'].forEach(function(side){
+        var panelBackground=document.createElement('span');
+        panelBackground.setAttribute('aria-hidden','true');
+        panelBackground.setAttribute('data-specialists-panel-background',side);
+        panelBackground.style.position='absolute';
+        panelBackground.style.top='0';
+        panelBackground.style.bottom='0';
+        panelBackground.style.width='calc(50% - 3px)';
+        panelBackground.style[side]='0';
+        panelBackground.style.backgroundColor='#EBFCEB';
+        panelBackground.style.borderRadius='20px';
+        panelBackground.style.pointerEvents='none';
+        panelBackground.style.zIndex='0';
+        specialistsBackground.insertBefore(panelBackground,specialistsPanel);
+      });
+    }
+  }
+  var uiCollage=document.querySelector('img[alt="__wf_reserved_inherit"]');
+  if(uiCollage){
+    uiCollage.src='/assets/sinta-ui-collage-fcfeeb-4k.png?v=fcfeeb-4k';
+    uiCollage.alt='Sinta talent acquisition interface collage';
+    var uiCollageBackground=uiCollage.parentElement;
+    if(uiCollageBackground){
+      uiCollageBackground.style.backgroundColor='#FCFEEB';
+    }
+  }
+});
+</script>`;
 
 const additionalTrustedLogos = `
 <img data-superthincr-trusted-logo loading="eager" src="/assets/unacademy-white.svg" alt="Unacademy logo" class="trusted_logo" style="height:28px;width:auto;max-width:190px;object-fit:contain">
@@ -1139,6 +1220,17 @@ export function applyBranding(
     );
   } else {
     branded = branded.replace('</body>', `${brandMarkup}</body>`);
+  }
+
+  if (sintaCasePage) {
+    if (branded.includes('data-superthincr-sinta-runtime')) {
+      branded = branded.replace(
+        /<style data-superthincr-sinta-runtime>[\s\S]*?<\/style>\s*<script data-superthincr-sinta-runtime>[\s\S]*?<\/script>/,
+        sintaCaseRuntimeMarkup.trim(),
+      );
+    } else {
+      branded = branded.replace('</body>', `${sintaCaseRuntimeMarkup}</body>`);
+    }
   }
 
   if (hrWorkCyclesPage) {
