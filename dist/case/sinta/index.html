@@ -1697,6 +1697,14 @@ document.addEventListener('submit',function(event){
 </style>
 <script data-superthincr-brand>
 document.addEventListener('DOMContentLoaded',function(){
+  var moodboardPanel=document.querySelector('img[alt="Moodboard featuring the Eightfold mobile talent acquisition dashboard"]');
+  if(moodboardPanel){
+    moodboardPanel.src='/assets/sinta-moodboard-fcfeeb-transparent.png?v=fcfeeb-bg';
+    var moodboardBackground=moodboardPanel.parentElement;
+    if(moodboardBackground){
+      moodboardBackground.style.backgroundColor='#FCFEEB';
+    }
+  }
   var timeToFillPanel=document.querySelector('img[src*="sinta-hr-specialists-time-to-fill-full-replacement.png"]');
   if(timeToFillPanel){
     timeToFillPanel.src='/assets/sinta-hr-specialists-time-to-fill-transparent.png?v=fcfeeb-bg';
