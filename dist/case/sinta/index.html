@@ -1678,6 +1678,19 @@ document.addEventListener('submit',function(event){
 .cs_ba-content > div:nth-child(2) .cs_ba-text {
   color: #141515 !important;
 }
+.sinta-nft-phone-showcase {
+  display: block !important;
+  float: none !important;
+  width: min(100%, 800px) !important;
+  max-width: 800px !important;
+  margin: 3rem auto 5rem !important;
+}
+.sinta-nft-phone-showcase > div,
+.sinta-nft-phone-showcase img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 @media (min-width: 992px) {
   .navbar_dropmenu.superthincr-industries-grid.is-desktop .navbar_dropmenu-section-wrapper {
     display: grid !important;
@@ -1716,6 +1729,23 @@ document.addEventListener('DOMContentLoaded',function(){
     var moodboardBackground=moodboardPanel.parentElement;
     if(moodboardBackground){
       moodboardBackground.style.backgroundColor='#FCFEEB';
+    }
+    var moodboardFigure=moodboardPanel.closest('figure');
+    if(moodboardFigure&&!document.querySelector('.sinta-nft-phone-showcase')){
+      var phoneShowcase=document.createElement('figure');
+      phoneShowcase.className='w-richtext-figure-type-image w-richtext-align-center sinta-nft-phone-showcase';
+      phoneShowcase.setAttribute('data-rt-type','image');
+      phoneShowcase.setAttribute('data-rt-align','center');
+      var phoneShowcaseInner=document.createElement('div');
+      var phoneShowcaseImage=document.createElement('img');
+      phoneShowcaseImage.src='/assets/sinta-nft-phone-mockups.png';
+      phoneShowcaseImage.alt='NFT marketplace mobile application shown on three phone mockups';
+      phoneShowcaseImage.width=800;
+      phoneShowcaseImage.height=800;
+      phoneShowcaseImage.loading='lazy';
+      phoneShowcaseInner.appendChild(phoneShowcaseImage);
+      phoneShowcase.appendChild(phoneShowcaseInner);
+      moodboardFigure.insertAdjacentElement('afterend',phoneShowcase);
     }
   }
   var timeToFillPanel=document.querySelector('img[src*="sinta-hr-specialists-time-to-fill-full-replacement.png"]');
