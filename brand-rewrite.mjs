@@ -1107,6 +1107,7 @@ export function applyBranding(
     hrTechPage = false,
     hrWorkCyclesPage = false,
     sintaCasePage = false,
+    gradworkCasePage = false,
   } = {},
 ) {
   let branded = html
@@ -1258,6 +1259,13 @@ export function applyBranding(
         /<h2 id="">Styleguide<\/h2>[\s\S]*?(?=<\/div><\/div><\/div><\/section>)/,
         '',
       );
+  }
+
+  if (gradworkCasePage) {
+    branded = branded.replace(
+      '<div class="breadcrumbs_link is-current is-third">Gradwork</div>',
+      '<div class="breadcrumbs_link is-current is-third">AI RECRUITER</div>',
+    );
   }
 
   if (branded.includes('data-superthincr-brand')) {
@@ -1500,6 +1508,8 @@ function rewriteDirectory(directory, rootDirectory = directory) {
         path === join(rootDirectory, 'works', 'hrworkcycles', 'index.html'),
       sintaCasePage:
         path === join(rootDirectory, 'case', 'sinta', 'index.html'),
+      gradworkCasePage:
+        path === join(rootDirectory, 'case', 'gradwork', 'index.html'),
     });
     if (branded !== original) {
       writeFileSync(path, branded);
