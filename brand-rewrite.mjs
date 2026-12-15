@@ -1316,6 +1316,14 @@ export function applyBranding(
         '',
       )
       .replace(
+        '<h2 id="">Web Application Design</h2>',
+        '<h2 id="">Hiring with AI</h2>',
+      )
+      .replace(
+        '<p id="">We delivered a neat and consistent Gradwork web application design. It simplifies the user journey on the HR platform and helps customers find what they’re looking for. We also incorporated engaging visual elements to create a cohesive UX and visually appealing UI.</p>',
+        '<p id="">We designed an intuitive experience for hiring teams to create, customise, and manage AI recruiters through guided setup, conversational workflows, and performance dashboards.</p>',
+      )
+      .replace(
         /<h2 id="">Mobile Application Design<\/h2>[\s\S]*?(?=<\/div><\/div><\/div><\/section><div class="cs_fs-components">)/,
         '',
       )
