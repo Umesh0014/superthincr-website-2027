@@ -1284,6 +1284,10 @@ export function applyBranding(
         '<div class="cs_subhero-cards"><div class="cs_subhero-card"><div class="cs_subhero-label">Industry</div><div class="cs_subhero-card-value">HR tech · AI agent</div></div><div class="cs_subhero-card"><div class="cs_subhero-label">Role</div><div class="cs_subhero-card-value">Principal product designer</div></div><div class="cs_subhero-card"><div class="cs_subhero-label">Time</div><div class="cs_subhero-card-value">24 weeks</div></div><div class="cs_subhero-card"><div class="cs_subhero-label">Status</div><div class="cs_subhero-card-value">Customer-validated</div></div></div><div class="cs_subhero-about">',
       )
       .replace(
+        '<div class="cs_hero-tags cs_subhero w-dyn-list"><div role="list" class="cs_hero-tags-list cs_subhero w-dyn-items"><div role="listitem" class="cs_hero-tag w-dyn-item"><div class="cs_case-tag is-colored">Website Design</div></div><div role="listitem" class="cs_hero-tag w-dyn-item"><div class="cs_case-tag is-colored">UI/UX Design</div></div><div role="listitem" class="cs_hero-tag w-dyn-item"><div class="cs_case-tag is-colored">Web Development</div></div></div></div>',
+        '',
+      )
+      .replace(
         /<h2 id="">Wireframing<\/h2>[\s\S]*?(?=<h2 id="">Connecting Grads with Employers Through the User-Friendly Platform<\/h2>)/,
         '',
       )
