@@ -317,8 +317,13 @@ document.addEventListener('DOMContentLoaded',function(){
 const gradworkCaseGradientStyles = `
 <style data-superthincr-gradwork-gradient>
 .superthincr-gradwork-case .cs_section-hero {
-  background: #050505;
+  background-color: #7f9fb5;
+  background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.52) 42%, rgba(0, 0, 0, 0.08) 100%), url("/assets/gradwork-hero-laptop-ui-composite.png?v=1");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
   isolation: isolate;
+  min-height: clamp(42rem, 65vw, 58rem);
   overflow: hidden;
   position: relative;
 }
@@ -327,35 +332,20 @@ const gradworkCaseGradientStyles = `
   display: none !important;
 }
 .superthincr-gradwork-case .gradwork-hero-gradient-canvas {
-  display: block;
-  height: 100%;
-  inset: 0;
-  pointer-events: none;
-  position: absolute;
-  width: 100%;
-  z-index: 0;
+  display: none !important;
 }
 .superthincr-gradwork-case .cs_hero-content {
   position: relative;
   z-index: 1;
 }
-.superthincr-gradwork-case .cs_section-hero > .cs-container-l {
-  position: relative;
-  z-index: 1;
+.superthincr-gradwork-case .cs_section-subhero .cs_subhero-banner {
+  display: none !important;
 }
-.superthincr-gradwork-case .cs_section-hero .gradwork-hero-mockup {
-  border-radius: 20px;
-  display: block;
-  height: auto;
-  margin: clamp(3rem, 6vw, 6rem) 0 0 !important;
-  max-width: none;
-  position: relative;
-  transform: none !important;
-  width: 100%;
-  z-index: 1;
-}
-.superthincr-gradwork-case .cs_section-subhero .cs_subhero-content {
-  padding-top: clamp(3rem, 6vw, 6rem);
+@media (max-width: 767px) {
+  .superthincr-gradwork-case .cs_section-hero {
+    background-position: 55% center;
+    min-height: 38rem;
+  }
 }
 .superthincr-gradwork-case .cs_ba-main {
   position: relative;
@@ -387,8 +377,7 @@ const gradworkCaseGradientStyles = `
 }
 </style>`;
 
-const gradworkCaseGradientRuntime = `
-<script src="/assets/gradwork-hero-gradient.js?v=2" defer data-superthincr-gradwork-gradient-runtime></script>`;
+const gradworkCaseGradientRuntime = ``;
 
 const additionalTrustedLogos = `
 <img data-superthincr-trusted-logo loading="eager" src="/assets/unacademy-white.svg" alt="Unacademy logo" class="trusted_logo" style="height:28px;width:auto;max-width:190px;object-fit:contain">
