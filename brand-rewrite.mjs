@@ -396,7 +396,7 @@ const gradworkCaseGradientStyles = `
 </style>`;
 
 const gradworkCaseGradientRuntime = `
-<script src="/assets/gradwork-hero-gradient.js?v=6" defer data-superthincr-gradwork-gradient-runtime></script>`;
+<script src="/assets/gradwork-hero-gradient.js?v=7" defer data-superthincr-gradwork-gradient-runtime></script>`;
 
 const additionalTrustedLogos = `
 <img data-superthincr-trusted-logo loading="eager" src="/assets/unacademy-white.svg" alt="Unacademy logo" class="trusted_logo" style="height:28px;width:auto;max-width:190px;object-fit:contain">
