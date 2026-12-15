@@ -1321,7 +1321,7 @@ export function applyBranding(
       )
       .replace(
         /(<h2 id="">Process<\/h2>[\s\S]*?<figure\b[^>]*><div id="">)<img\b[^>]*>(<\/div><\/figure>)/,
-        '$1<img id="" alt="__wf_reserved_inherit" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b16b9a442c52db21aa4cb80_6b169d885066b7483ab7e0ad_66f3c257359212df55622c67_66f3c1388c2d92071c89482a_Frame%252525201991424591.avif" width="auto" height="auto" loading="lazy">$2',
+        '$1<img id="" alt="AI recruiter profile and learning dashboard interface" src="/assets/gradwork-process-ai-recruiter-composite.png?v=1" width="auto" height="auto" loading="lazy">$2',
       )
       .replace(
         /(<h2 id="">Hiring with AI<\/h2>[\s\S]*?<figure\b[^>]*><div id="">)<img\b[^>]*>(<\/div><\/figure>)/,
