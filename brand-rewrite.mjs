@@ -1304,6 +1304,10 @@ export function applyBranding(
         '<p class="cs_ba-text">We designed a guided experience that enables hiring teams to create AI recruiters, set goals, and define permissions, automating repetitive tasks while keeping people in control of hiring decisions.</p>',
       )
       .replace(
+        '<img id="" alt="__wf_reserved_inherit" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b16b9a442c52db21aa4cb80_6b169d885066b7483ab7e0ad_66f3c257359212df55622c67_66f3c1388c2d92071c89482a_Frame%252525201991424591.avif" width="auto" height="auto" loading="lazy">',
+        '<img id="" alt="Eightfold AI Recruiter product interface collage" src="/assets/gradwork-ai-recruiter-4k.png?v=1" width="auto" height="auto" loading="lazy">',
+      )
+      .replace(
         /<h2 id="">Wireframing<\/h2>[\s\S]*?(?=<h2 id="">Connecting Grads with Employers Through the User-Friendly Platform<\/h2>)/,
         '',
       )
