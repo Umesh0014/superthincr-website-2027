@@ -1288,6 +1288,10 @@ export function applyBranding(
         '',
       )
       .replace(
+        '<p class="cs_about-details">Gradwork is a recruitment platform that helps graduates find employment at the world’s fastest-growing tech companies. They offer personalized career coaching, mentorship, and job-search resources, bridging the gap between grads and employers.</p>',
+        '<p class="cs_about-details" style="font-weight: 400;">Eightfold AI Recruiter is an AI-powered recruitment agent that helps enterprises automate sourcing, screening, and interview scheduling. It enables hiring teams to customise AI recruiters, set hiring goals, and define guardrails while keeping humans in control of hiring decisions.</p>',
+      )
+      .replace(
         /<h2 id="">Wireframing<\/h2>[\s\S]*?(?=<h2 id="">Connecting Grads with Employers Through the User-Friendly Platform<\/h2>)/,
         '',
       )
