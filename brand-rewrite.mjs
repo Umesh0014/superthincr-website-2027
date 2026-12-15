@@ -1434,7 +1434,7 @@ export function applyBranding(
       )
       .replace(
         /(<h2 id="">Hiring with AI<\/h2>[\s\S]*?<figure\b[^>]*><div id="">)<img\b[^>]*>(<\/div><\/figure>)/,
-        '$1<img id="" alt="Eightfold AI Recruiter product interface collage" src="/assets/gradwork-ai-recruiter-4k.png?v=1" width="auto" height="auto" loading="lazy">$2',
+        '$1<img id="" alt="Eightfold AI Recruiter product interface collage on a blue background" src="/assets/gradwork-ai-recruiter-blue-v2.png?v=1" width="auto" height="auto" loading="lazy">$2',
       )
       .replace(
         /<h2 id="">Mobile Application Design<\/h2>[\s\S]*?(?=<\/div><\/div><\/div><\/section><div class="cs_fs-components">)/,
