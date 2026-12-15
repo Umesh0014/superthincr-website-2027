@@ -1312,6 +1312,10 @@ export function applyBranding(
         '',
       )
       .replace(
+        /<h2 id="">Mobile Application Design<\/h2>[\s\S]*?(?=<\/div><\/div><\/div><\/section><div class="cs_fs-components">)/,
+        '',
+      )
+      .replace(
         /<h2 id="">Styleguide \/ Design System<\/h2>[\s\S]*?(?=<\/div><\/div><\/div><\/section>)/,
         '',
       );
