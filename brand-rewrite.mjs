@@ -1277,7 +1277,7 @@ export function applyBranding(
       )
       .replace(
         /<img\b(?=[^>]*\bclass="[^"]*\bcs_subhero-banner\b[^"]*")[^>]*>/i,
-        '<img src="/assets/gradwork-ai-recruiter-personas.png?v=2" loading="eager" fetchpriority="high" alt="Eightfold AI Recruiter persona selection interface" class="cs_subhero-banner">',
+        '<img src="/assets/gradwork-ai-recruiter-laptop-composite.png?v=1" loading="eager" fetchpriority="high" alt="Eightfold AI Recruiter interface displayed on a laptop" class="cs_subhero-banner">',
       )
       .replace(
         /<h2 id="">Wireframing<\/h2>[\s\S]*?(?=<h2 id="">Connecting Grads with Employers Through the User-Friendly Platform<\/h2>)/,
