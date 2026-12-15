@@ -1150,7 +1150,7 @@ export function applyBranding(
     );
     branded = branded.replace(
       /<img\b(?=[^>]*\bclass="cs_subhero-banner")[^>]*>/i,
-      '<img src="/assets/sinta-eightfold-dashboard-mockup-exact.png?v=fcfeeb" loading="eager" fetchpriority="high" alt="Eightfold talent acquisition performance dashboard displayed on a laptop" class="cs_subhero-banner">',
+      '<img src="/assets/sinta-eightfold-dashboard-mockup-exact.png?v=cedea4" loading="eager" fetchpriority="high" alt="Eightfold talent acquisition performance dashboard displayed on a laptop" class="cs_subhero-banner">',
     );
     branded = branded
       .replace(
