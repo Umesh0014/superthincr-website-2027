@@ -104,7 +104,32 @@
 <link
   rel="stylesheet"
   href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"
-/></head><body class="body"><div class="cs_page-wrapper"><div class="w-embed"><style>
+/>
+<style data-superthincr-gradwork-gradient>
+.superthincr-gradwork-case .cs_section-hero {
+  background: #050505;
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+}
+.superthincr-gradwork-case .cs_section-hero::after,
+.superthincr-gradwork-case .cs_section-hero-bg {
+  display: none !important;
+}
+.superthincr-gradwork-case .gradwork-hero-gradient-canvas {
+  display: block;
+  height: 100%;
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+  z-index: 0;
+}
+.superthincr-gradwork-case .cs_hero-content {
+  position: relative;
+  z-index: 1;
+}
+</style></head><body class="body superthincr-gradwork-case"><div class="cs_page-wrapper"><div class="w-embed"><style>
   * {
     box-sizing: border-box;
     margin: 0;
@@ -1607,4 +1632,5 @@ document.addEventListener('DOMContentLoaded',function(){
     button.setAttribute('fs-copyclip-text','hello@superthincr.com');
   });
 });
-</script></body></html>
+</script>
+<script src="/assets/gradwork-hero-gradient.js?v=1" defer data-superthincr-gradwork-gradient-runtime></script></body></html>

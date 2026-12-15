@@ -314,6 +314,36 @@ document.addEventListener('DOMContentLoaded',function(){
 </script>
 <script src="/assets/sinta-hero-shader.js?v=1" defer data-superthincr-sinta-shader></script>`;
 
+const gradworkCaseGradientStyles = `
+<style data-superthincr-gradwork-gradient>
+.superthincr-gradwork-case .cs_section-hero {
+  background: #050505;
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+}
+.superthincr-gradwork-case .cs_section-hero::after,
+.superthincr-gradwork-case .cs_section-hero-bg {
+  display: none !important;
+}
+.superthincr-gradwork-case .gradwork-hero-gradient-canvas {
+  display: block;
+  height: 100%;
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+  z-index: 0;
+}
+.superthincr-gradwork-case .cs_hero-content {
+  position: relative;
+  z-index: 1;
+}
+</style>`;
+
+const gradworkCaseGradientRuntime = `
+<script src="/assets/gradwork-hero-gradient.js?v=1" defer data-superthincr-gradwork-gradient-runtime></script>`;
+
 const additionalTrustedLogos = `
 <img data-superthincr-trusted-logo loading="eager" src="/assets/unacademy-white.svg" alt="Unacademy logo" class="trusted_logo" style="height:28px;width:auto;max-width:190px;object-fit:contain">
 <img data-superthincr-trusted-logo loading="eager" src="/assets/uber-white.svg" alt="Uber logo" class="trusted_logo" style="height:28px;width:auto;max-width:190px;object-fit:contain">
@@ -1262,6 +1292,22 @@ export function applyBranding(
   }
 
   if (gradworkCasePage) {
+    if (branded.includes('data-superthincr-gradwork-gradient')) {
+      branded = branded.replace(
+        /<style data-superthincr-gradwork-gradient>[\s\S]*?<\/style>/,
+        gradworkCaseGradientStyles.trim(),
+      );
+    } else {
+      branded = branded.replace('</head>', `${gradworkCaseGradientStyles}</head>`);
+    }
+    branded = branded.replace(
+      /<body class="([^"]*)">/,
+      function(match, classes) {
+        return classes.includes('superthincr-gradwork-case')
+          ? match
+          : `<body class="${classes} superthincr-gradwork-case">`;
+      },
+    );
     branded = branded
       .replace(
         '<div class="breadcrumbs_link is-current is-third">Gradwork</div>',
@@ -1370,6 +1416,17 @@ export function applyBranding(
       );
     } else {
       branded = branded.replace('</body>', `${sintaCaseRuntimeMarkup}</body>`);
+    }
+  }
+
+  if (gradworkCasePage) {
+    if (branded.includes('data-superthincr-gradwork-gradient-runtime')) {
+      branded = branded.replace(
+        /<script[^>]*data-superthincr-gradwork-gradient-runtime[^>]*><\/script>/,
+        gradworkCaseGradientRuntime.trim(),
+      );
+    } else {
+      branded = branded.replace('</body>', `${gradworkCaseGradientRuntime}</body>`);
     }
   }
 
