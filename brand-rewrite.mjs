@@ -1437,6 +1437,10 @@ export function applyBranding(
         '$1<img id="" alt="Eightfold AI Recruiter product interface collage on a blue background" src="/assets/gradwork-ai-recruiter-blue-v2.png?v=1" width="auto" height="auto" loading="lazy">$2',
       )
       .replace(
+        /<img id="" alt="__wf_reserved_inherit" src="[^"]*Screens\.avif" width="auto" height="auto" loading="lazy">/,
+        '<img id="" alt="Gradwork laptop and learning dashboard with a light blue left panel" src="/assets/gradwork-career-dashboard-split-blue-v2.png?v=1" width="auto" height="auto" loading="lazy">',
+      )
+      .replace(
         /<h2 id="">Mobile Application Design<\/h2>[\s\S]*?(?=<\/div><\/div><\/div><\/section><div class="cs_fs-components">)/,
         '',
       )
