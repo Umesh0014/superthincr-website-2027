@@ -339,6 +339,24 @@ const gradworkCaseGradientStyles = `
   position: relative;
   z-index: 1;
 }
+.superthincr-gradwork-case .cs_section-hero > .cs-container-l {
+  position: relative;
+  z-index: 1;
+}
+.superthincr-gradwork-case .cs_section-hero .gradwork-hero-mockup {
+  border-radius: 20px;
+  display: block;
+  height: auto;
+  margin: clamp(3rem, 6vw, 6rem) 0 0 !important;
+  max-width: none;
+  position: relative;
+  transform: none !important;
+  width: 100%;
+  z-index: 1;
+}
+.superthincr-gradwork-case .cs_section-subhero .cs_subhero-content {
+  padding-top: clamp(3rem, 6vw, 6rem);
+}
 .superthincr-gradwork-case .cs_ba-main {
   position: relative;
 }
@@ -370,7 +388,7 @@ const gradworkCaseGradientStyles = `
 </style>`;
 
 const gradworkCaseGradientRuntime = `
-<script src="/assets/gradwork-hero-gradient.js?v=1" defer data-superthincr-gradwork-gradient-runtime></script>`;
+<script src="/assets/gradwork-hero-gradient.js?v=2" defer data-superthincr-gradwork-gradient-runtime></script>`;
 
 const additionalTrustedLogos = `
 <img data-superthincr-trusted-logo loading="eager" src="/assets/unacademy-white.svg" alt="Unacademy logo" class="trusted_logo" style="height:28px;width:auto;max-width:190px;object-fit:contain">
