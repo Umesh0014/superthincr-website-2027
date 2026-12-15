@@ -1334,6 +1334,22 @@ export function applyBranding(
       .replace(
         /<h2 id="">Styleguide \/ Design System<\/h2>[\s\S]*?(?=<\/div><\/div><\/div><\/section>)/,
         '',
+      )
+      .replace(
+        '<h3>35%</h3><p>Improved customer reach</p><p>Gradwork was able to reach a larger audience by relying on the consistent mobile and web design we provided.</p>',
+        '<h3>60%</h3><p>Reduced manual workload</p><p>Automating repetitive recruitment tasks could free up time for strategic hiring activities.</p>',
+      )
+      .replace(
+        '<h3>5%</h3><p>User engagement rate</p><p>The sleek <a href="/services/ui-ux-design">UI/UX design</a> of the Gradwork recruitment platform encouraged customers to use this product frequently and make more in-app actions.</p>',
+        '<h3>40%</h3><p>Faster hiring cycles</p><p>AI-assisted sourcing, screening, and scheduling could accelerate the recruitment process.</p>',
+      )
+      .replace(
+        '<h3>4%</h3><p>Conversion rate</p><p>Our team delivered the <a href="/services/ui-ux-design">UI/UX design</a> of the HR platform that boosts conversion.</p>',
+        '<h3>35%</h3><p>Lower recruitment costs</p><p>Automated workflows could reduce operational expenses and improve resource allocation.</p>',
+      )
+      .replace(
+        '<h3>80%</h3><p>User satisfaction rate</p><p>Most of Gradwork`s users are satisfied with the platform, owing to our top-notch design services.</p>',
+        '<h3>50%</h3><p>Faster interview coordination</p><p>AI-powered scheduling and automated follow-ups could reduce coordination delays.</p>',
       );
   }
 
