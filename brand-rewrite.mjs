@@ -376,7 +376,7 @@ const gradworkCaseGradientStyles = `
 }
 .superthincr-gradwork-case .cs_ba-main::before,
 .superthincr-gradwork-case .cs_ba-main::after {
-  background: radial-gradient(circle at center, #fff 0 5px, transparent 6px), #FFEFEF;
+  background: radial-gradient(circle at center, #fff 0 5px, transparent 6px), #FFDCDC;
   border-radius: 50%;
   content: "";
   height: 46px;
@@ -391,7 +391,7 @@ const gradworkCaseGradientStyles = `
   left: 25%;
 }
 .superthincr-gradwork-case .cs_ba-main::after {
-  background: radial-gradient(circle at center, #fff 0 5px, transparent 6px), #EEFFF1;
+  background: radial-gradient(circle at center, #fff 0 5px, transparent 6px), #DDF7E3;
   left: 75%;
 }
 </style>`;
