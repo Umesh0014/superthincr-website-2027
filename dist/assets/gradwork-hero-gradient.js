@@ -96,7 +96,7 @@
     shape: 0,
     shapeScale: 0.45,
     softness: 0.47,
-    speed: (7.5 / 100) * 5,
+    speed: (4.5 / 100) * 5,
     swirl: 0.5,
     swirlIterations: 16,
   };
