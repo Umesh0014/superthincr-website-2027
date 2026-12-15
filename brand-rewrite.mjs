@@ -1262,10 +1262,15 @@ export function applyBranding(
   }
 
   if (gradworkCasePage) {
-    branded = branded.replace(
-      '<div class="breadcrumbs_link is-current is-third">Gradwork</div>',
-      '<div class="breadcrumbs_link is-current is-third">AI RECRUITER</div>',
-    );
+    branded = branded
+      .replace(
+        '<div class="breadcrumbs_link is-current is-third">Gradwork</div>',
+        '<div class="breadcrumbs_link is-current is-third">AI RECRUITER</div>',
+      )
+      .replace(
+        '<h1 class="heading-style-h1">Web and Mobile App Design for a recruitment platform</h1>',
+        '<h1 class="heading-style-h1">Eightfold AI Recruiter</h1>',
+      );
   }
 
   if (branded.includes('data-superthincr-brand')) {
