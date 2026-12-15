@@ -339,6 +339,34 @@ const gradworkCaseGradientStyles = `
   position: relative;
   z-index: 1;
 }
+.superthincr-gradwork-case .cs_ba-main {
+  position: relative;
+}
+.superthincr-gradwork-case .cs_ba-content > div:nth-child(2) .cs_ba-content-block {
+  background-color: #B0F3FE !important;
+}
+.superthincr-gradwork-case .cs_ba-main::before,
+.superthincr-gradwork-case .cs_ba-main::after {
+  border-radius: 50%;
+  content: "";
+  left: 75%;
+  pointer-events: none;
+  position: absolute;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+.superthincr-gradwork-case .cs_ba-main::before {
+  background: #B0F3FE;
+  height: 46px;
+  top: 3px;
+  width: 46px;
+}
+.superthincr-gradwork-case .cs_ba-main::after {
+  background: #fff;
+  height: 10px;
+  top: 21px;
+  width: 10px;
+}
 </style>`;
 
 const gradworkCaseGradientRuntime = `
@@ -1348,6 +1376,10 @@ export function applyBranding(
       .replace(
         /<p class="cs_ba-text">In this human resource product work example,[\s\S]*?<\/p>/,
         '<p class="cs_ba-text">We designed a guided experience that enables hiring teams to create AI recruiters, set goals, and define permissions, automating repetitive tasks while keeping people in control of hiring decisions.</p>',
+      )
+      .replace(
+        '<div style="background-color:#d6ff79" class="cs_ba-content-block">',
+        '<div style="background-color:#B0F3FE" class="cs_ba-content-block">',
       )
       .replace(
         /<h2 id="">Wireframing<\/h2>[\s\S]*?(?=<h2 id="">Connecting Grads with Employers Through the User-Friendly Platform<\/h2>)/,
