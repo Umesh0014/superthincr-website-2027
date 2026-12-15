@@ -1281,7 +1281,7 @@ export function applyBranding(
       )
       .replace(
         /<div class="cs_subhero-cards">[\s\S]*?<div class="cs_subhero-about">/,
-        '<div class="cs_subhero-cards"><div class="cs_subhero-card"><div class="cs_subhero-label">Industry</div><div class="cs_subhero-card-value">HR tech · Analytics</div></div><div class="cs_subhero-card"><div class="cs_subhero-label">Role</div><div class="cs_subhero-card-value">Principal product designer</div></div><div class="cs_subhero-card"><div class="cs_subhero-label">Time</div><div class="cs_subhero-card-value">24 weeks</div></div><div class="cs_subhero-card"><div class="cs_subhero-label">Status</div><div class="cs_subhero-card-value">Customer-validated</div></div></div><div class="cs_subhero-about">',
+        '<div class="cs_subhero-cards"><div class="cs_subhero-card"><div class="cs_subhero-label">Industry</div><div class="cs_subhero-card-value">HR tech · AI agent</div></div><div class="cs_subhero-card"><div class="cs_subhero-label">Role</div><div class="cs_subhero-card-value">Principal product designer</div></div><div class="cs_subhero-card"><div class="cs_subhero-label">Time</div><div class="cs_subhero-card-value">24 weeks</div></div><div class="cs_subhero-card"><div class="cs_subhero-label">Status</div><div class="cs_subhero-card-value">Customer-validated</div></div></div><div class="cs_subhero-about">',
       )
       .replace(
         /<h2 id="">Wireframing<\/h2>[\s\S]*?(?=<h2 id="">Connecting Grads with Employers Through the User-Friendly Platform<\/h2>)/,
