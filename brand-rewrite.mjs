@@ -1300,6 +1300,10 @@ export function applyBranding(
         '<p class="cs_ba-text">Our main challenge was to simplify repetitive hiring tasks while giving recruitment teams control over AI activities, ensuring transparency, accountability, and human oversight throughout the hiring process.</p>',
       )
       .replace(
+        /<p class="cs_ba-text">In this human resource product work example,[\s\S]*?<\/p>/,
+        '<p class="cs_ba-text">We designed a guided experience that enables hiring teams to create AI recruiters, set goals, and define permissions, automating repetitive tasks while keeping people in control of hiring decisions.</p>',
+      )
+      .replace(
         /<h2 id="">Wireframing<\/h2>[\s\S]*?(?=<h2 id="">Connecting Grads with Employers Through the User-Friendly Platform<\/h2>)/,
         '',
       )
