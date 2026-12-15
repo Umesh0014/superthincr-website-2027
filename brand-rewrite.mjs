@@ -1270,6 +1270,18 @@ export function applyBranding(
       .replace(
         '<h1 class="heading-style-h1">Web and Mobile App Design for a recruitment platform</h1>',
         '<h1 class="heading-style-h1">Eightfold AI Recruiter</h1>',
+      )
+      .replace(
+        /<h2 id="">Wireframing<\/h2>[\s\S]*?(?=<h2 id="">Connecting Grads with Employers Through the User-Friendly Platform<\/h2>)/,
+        '',
+      )
+      .replace(
+        /<h2 id="">Connecting Grads with Employers Through the User-Friendly Platform<\/h2>[\s\S]*?(?=<h2 id="">Web Application Design<\/h2>)/,
+        '',
+      )
+      .replace(
+        /<h2 id="">Styleguide \/ Design System<\/h2>[\s\S]*?(?=<\/div><\/div><\/div><\/section>)/,
+        '',
       );
   }
 
