@@ -368,30 +368,31 @@ const gradworkCaseGradientStyles = `
 .superthincr-gradwork-case .cs_ba-main {
   position: relative;
 }
+.superthincr-gradwork-case .cs_ba-content > div:first-child .cs_ba-content-block {
+  background-color: #FFEFEF !important;
+}
 .superthincr-gradwork-case .cs_ba-content > div:nth-child(2) .cs_ba-content-block {
-  background-color: #B0F3FE !important;
+  background-color: #EEFFF1 !important;
 }
 .superthincr-gradwork-case .cs_ba-main::before,
 .superthincr-gradwork-case .cs_ba-main::after {
+  background: radial-gradient(circle at center, #fff 0 5px, transparent 6px), #FFEFEF;
   border-radius: 50%;
   content: "";
-  left: 75%;
+  height: 46px;
   pointer-events: none;
   position: absolute;
+  top: 3px;
   transform: translateX(-50%);
+  width: 46px;
   z-index: 2;
 }
 .superthincr-gradwork-case .cs_ba-main::before {
-  background: #B0F3FE;
-  height: 46px;
-  top: 3px;
-  width: 46px;
+  left: 25%;
 }
 .superthincr-gradwork-case .cs_ba-main::after {
-  background: #fff;
-  height: 10px;
-  top: 21px;
-  width: 10px;
+  background: radial-gradient(circle at center, #fff 0 5px, transparent 6px), #EEFFF1;
+  left: 75%;
 }
 </style>`;
 
@@ -1404,8 +1405,12 @@ export function applyBranding(
         '<p class="cs_ba-text">We designed a guided experience that enables hiring teams to create AI recruiters, set goals, and define permissions, automating repetitive tasks while keeping people in control of hiring decisions.</p>',
       )
       .replace(
-        '<div style="background-color:#d6ff79" class="cs_ba-content-block">',
-        '<div style="background-color:#B0F3FE" class="cs_ba-content-block">',
+        '<div style="background-color:#e7eaec" class="cs_ba-content-block">',
+        '<div style="background-color:#FFEFEF" class="cs_ba-content-block">',
+      )
+      .replace(
+        /<div style="background-color:#(?:d6ff79|B0F3FE)" class="cs_ba-content-block">/,
+        '<div style="background-color:#EEFFF1" class="cs_ba-content-block">',
       )
       .replace(
         /<h2 id="">Wireframing<\/h2>[\s\S]*?(?=<h2 id="">Connecting Grads with Employers Through the User-Friendly Platform<\/h2>)/,
