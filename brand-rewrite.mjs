@@ -1296,6 +1296,10 @@ export function applyBranding(
         '',
       )
       .replace(
+        /<p class="cs_ba-text">Our main challenge was to meet the needs of four user categories:[\s\S]*?<\/p>/,
+        '<p class="cs_ba-text">Our main challenge was to simplify repetitive hiring tasks while giving recruitment teams control over AI activities, ensuring transparency, accountability, and human oversight throughout the hiring process.</p>',
+      )
+      .replace(
         /<h2 id="">Wireframing<\/h2>[\s\S]*?(?=<h2 id="">Connecting Grads with Employers Through the User-Friendly Platform<\/h2>)/,
         '',
       )
