@@ -317,13 +317,9 @@ document.addEventListener('DOMContentLoaded',function(){
 const gradworkCaseGradientStyles = `
 <style data-superthincr-gradwork-gradient>
 .superthincr-gradwork-case .cs_section-hero {
-  background-color: #7f9fb5;
-  background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.52) 42%, rgba(0, 0, 0, 0.08) 100%), url("/assets/gradwork-hero-laptop-ui-composite.png?v=1");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
+  background: #050505;
   isolation: isolate;
-  min-height: clamp(42rem, 65vw, 58rem);
+  min-height: clamp(38rem, 48vw, 42rem);
   overflow: hidden;
   position: relative;
 }
@@ -332,19 +328,41 @@ const gradworkCaseGradientStyles = `
   display: none !important;
 }
 .superthincr-gradwork-case .gradwork-hero-gradient-canvas {
-  display: none !important;
+  display: block;
+  height: 100%;
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+  z-index: 0;
 }
 .superthincr-gradwork-case .cs_hero-content {
   position: relative;
   z-index: 1;
 }
+.superthincr-gradwork-case .cs_section-hero > .cs-container-l {
+  position: relative;
+  z-index: 1;
+}
+.superthincr-gradwork-case .cs_section-subhero {
+  position: relative;
+  z-index: 2;
+}
 .superthincr-gradwork-case .cs_section-subhero .cs_subhero-banner {
-  display: none !important;
+  border-radius: 20px;
+  display: block !important;
+  margin-top: clamp(-13rem, -12vw, -8rem) !important;
+  position: relative;
+  transform: none !important;
+  width: 100%;
+  z-index: 2;
 }
 @media (max-width: 767px) {
   .superthincr-gradwork-case .cs_section-hero {
-    background-position: 55% center;
-    min-height: 38rem;
+    min-height: 34rem;
+  }
+  .superthincr-gradwork-case .cs_section-subhero .cs_subhero-banner {
+    margin-top: -6rem !important;
   }
 }
 .superthincr-gradwork-case .cs_ba-main {
@@ -377,7 +395,8 @@ const gradworkCaseGradientStyles = `
 }
 </style>`;
 
-const gradworkCaseGradientRuntime = ``;
+const gradworkCaseGradientRuntime = `
+<script src="/assets/gradwork-hero-gradient.js?v=3" defer data-superthincr-gradwork-gradient-runtime></script>`;
 
 const additionalTrustedLogos = `
 <img data-superthincr-trusted-logo loading="eager" src="/assets/unacademy-white.svg" alt="Unacademy logo" class="trusted_logo" style="height:28px;width:auto;max-width:190px;object-fit:contain">

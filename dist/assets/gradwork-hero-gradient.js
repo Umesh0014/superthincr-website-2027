@@ -169,15 +169,6 @@
     var hero = document.querySelector('.superthincr-gradwork-case .cs_section-hero');
     if (!hero) return;
 
-    var heroContainer = hero.querySelector('.cs-container-l');
-    var mockup = document.querySelector(
-      '.superthincr-gradwork-case .cs_section-subhero .cs_subhero-banner',
-    );
-    if (heroContainer && mockup) {
-      mockup.classList.add('gradwork-hero-mockup');
-      heroContainer.appendChild(mockup);
-    }
-
     if (hero.querySelector('[data-gradwork-hero-gradient]')) return;
 
     var canvas = document.createElement('canvas');
