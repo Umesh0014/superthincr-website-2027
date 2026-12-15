@@ -1272,8 +1272,12 @@ export function applyBranding(
         '<h1 class="heading-style-h1">Eightfold AI Recruiter</h1>',
       )
       .replace(
-        /<img\b(?=[^>]*\bsrc="[^"]*66f3bfd46e7b38e9f5a76c57_Frame%252525201261153338\.avif")[^>]*>/i,
         '<img id="" alt="Eightfold AI Recruiter persona selection interface" src="/assets/gradwork-ai-recruiter-personas.png?v=1" width="auto" height="auto" loading="lazy">',
+        '<img id="" alt="Gradwork learning dashboard displayed on a laptop" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b16b9a442c52db21aa4cb73_6b169d845066b7483ab7de14_66f3c0d76c062bbde62dbc44_66f3bfd46e7b38e9f5a76c57_Frame%252525201261153338.avif" width="auto" height="auto" loading="lazy">',
+      )
+      .replace(
+        /<img\b(?=[^>]*\bclass="[^"]*\bcs_subhero-banner\b[^"]*")[^>]*>/i,
+        '<img src="/assets/gradwork-ai-recruiter-personas.png?v=2" loading="eager" fetchpriority="high" alt="Eightfold AI Recruiter persona selection interface" class="cs_subhero-banner">',
       )
       .replace(
         /<h2 id="">Wireframing<\/h2>[\s\S]*?(?=<h2 id="">Connecting Grads with Employers Through the User-Friendly Platform<\/h2>)/,
