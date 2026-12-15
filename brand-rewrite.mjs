@@ -88,7 +88,9 @@ document.addEventListener('DOMContentLoaded',function(){
 const sintaCasePolishStyles = `
 <style data-superthincr-sinta-polish>
 .superthincr-sinta-case .cs_section-hero {
-  background: #EBFCEB url('/assets/sinta-hero-green-texture.jpg?v=1') center center / cover no-repeat;
+  background:
+    radial-gradient(120% 90% at 20% 0%, rgba(101, 163, 13, 0.3), transparent 70%),
+    #FCFEEB;
   color: #141515;
   isolation: isolate;
   overflow: hidden;
@@ -100,6 +102,15 @@ const sintaCasePolishStyles = `
 .superthincr-sinta-case .cs_section-hero-bg {
   display: none;
 }
+.superthincr-sinta-case .sinta-hero-shader-canvas {
+  display: block;
+  height: 100%;
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+  z-index: 0;
+}
 .superthincr-sinta-case .cs_hero-content {
   position: relative;
   z-index: 1;
@@ -109,6 +120,14 @@ const sintaCasePolishStyles = `
 .superthincr-sinta-case .cs_section-hero .breadcrumbs_text,
 .superthincr-sinta-case .cs_section-hero .cs_case-tag {
   color: #141515 !important;
+}
+.superthincr-sinta-case .nabar_logo-white::after,
+.superthincr-sinta-case .navbar_links-desktop .navbar_link-title:not(.is-green),
+.superthincr-sinta-case .navbar_dropdown-toggle-icon {
+  color: #141515 !important;
+}
+.superthincr-sinta-case .navbar_dropdown-toggle-icon svg path {
+  stroke: #141515 !important;
 }
 .superthincr-sinta-case .heading-style-h1 {
   letter-spacing: -0.055em;
@@ -265,7 +284,8 @@ document.addEventListener('DOMContentLoaded',function(){
     }
   }
 });
-</script>`;
+</script>
+<script src="/assets/sinta-hero-shader.js?v=1" defer data-superthincr-sinta-shader></script>`;
 
 const additionalTrustedLogos = `
 <img data-superthincr-trusted-logo loading="eager" src="/assets/unacademy-white.svg" alt="Unacademy logo" class="trusted_logo" style="height:28px;width:auto;max-width:190px;object-fit:contain">
@@ -1225,7 +1245,7 @@ export function applyBranding(
   if (sintaCasePage) {
     if (branded.includes('data-superthincr-sinta-runtime')) {
       branded = branded.replace(
-        /<style data-superthincr-sinta-runtime>[\s\S]*?<\/style>\s*<script data-superthincr-sinta-runtime>[\s\S]*?<\/script>/,
+        /<style data-superthincr-sinta-runtime>[\s\S]*?<\/style>\s*<script data-superthincr-sinta-runtime>[\s\S]*?<\/script>(?:\s*<script[^>]*data-superthincr-sinta-shader[^>]*><\/script>)?/,
         sintaCaseRuntimeMarkup.trim(),
       );
     } else {

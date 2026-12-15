@@ -107,7 +107,9 @@
 />
 <style data-superthincr-sinta-polish>
 .superthincr-sinta-case .cs_section-hero {
-  background: #EBFCEB url('/assets/sinta-hero-green-texture.jpg?v=1') center center / cover no-repeat;
+  background:
+    radial-gradient(120% 90% at 20% 0%, rgba(101, 163, 13, 0.3), transparent 70%),
+    #FCFEEB;
   color: #141515;
   isolation: isolate;
   overflow: hidden;
@@ -119,6 +121,15 @@
 .superthincr-sinta-case .cs_section-hero-bg {
   display: none;
 }
+.superthincr-sinta-case .sinta-hero-shader-canvas {
+  display: block;
+  height: 100%;
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+  z-index: 0;
+}
 .superthincr-sinta-case .cs_hero-content {
   position: relative;
   z-index: 1;
@@ -128,6 +139,14 @@
 .superthincr-sinta-case .cs_section-hero .breadcrumbs_text,
 .superthincr-sinta-case .cs_section-hero .cs_case-tag {
   color: #141515 !important;
+}
+.superthincr-sinta-case .nabar_logo-white::after,
+.superthincr-sinta-case .navbar_links-desktop .navbar_link-title:not(.is-green),
+.superthincr-sinta-case .navbar_dropdown-toggle-icon {
+  color: #141515 !important;
+}
+.superthincr-sinta-case .navbar_dropdown-toggle-icon svg path {
+  stroke: #141515 !important;
 }
 .superthincr-sinta-case .heading-style-h1 {
   letter-spacing: -0.055em;
@@ -1785,4 +1804,5 @@ document.addEventListener('DOMContentLoaded',function(){
     }
   }
 });
-</script></body></html>
+</script>
+<script src="/assets/sinta-hero-shader.js?v=1" defer data-superthincr-sinta-shader></script></body></html>
