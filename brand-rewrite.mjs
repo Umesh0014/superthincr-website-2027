@@ -1292,6 +1292,10 @@ export function applyBranding(
         '<p class="cs_about-details" style="font-weight: 400;">Eightfold AI Recruiter is an AI-powered recruitment agent that helps enterprises automate sourcing, screening, and interview scheduling. It enables hiring teams to customise AI recruiters, set hiring goals, and define guardrails while keeping humans in control of hiring decisions.</p>',
       )
       .replace(
+        /<div class="cs_subhero-image-grid w-richtext">[\s\S]*?<\/div>(?=<\/div><\/div><\/section><section class="cs_section-ba">)/,
+        '',
+      )
+      .replace(
         /<h2 id="">Wireframing<\/h2>[\s\S]*?(?=<h2 id="">Connecting Grads with Employers Through the User-Friendly Platform<\/h2>)/,
         '',
       )
