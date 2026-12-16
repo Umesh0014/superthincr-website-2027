@@ -1255,7 +1255,6 @@ export function applyBranding(
     hrWorkCyclesPage = false,
     sintaCasePage = false,
     gradworkCasePage = false,
-    qtalentCasePage = false,
   } = {},
 ) {
   let branded = html
@@ -1405,38 +1404,6 @@ export function applyBranding(
       )
       .replace(
         /<h2 id="">Styleguide<\/h2>[\s\S]*?(?=<\/div><\/div><\/div><\/section>)/,
-        '',
-      );
-  }
-
-  if (qtalentCasePage) {
-    branded = branded
-      .replace(
-        '<div class="breadcrumbs_link is-current is-third">QTalent</div>',
-        '<div class="breadcrumbs_link is-current is-third">CAREER PLANER</div>',
-      )
-      .replace(
-        '<h1 class="heading-style-h1">HR Platform Design for the Largest Professional Community in Canada</h1>',
-        '<h1 class="heading-style-h1">Eightfold Career Planner</h1>',
-      )
-      .replace(
-        /(<h1 class="heading-style-h1">Eightfold Career Planner<\/h1>)<div class="cs_hero-tags w-dyn-list">[\s\S]*?(<\/div><\/div><\/div><\/section>)/,
-        '$1$2',
-      )
-      .replace(
-        /<h2 id="">Wireframing<\/h2>[\s\S]*?(?=<h2 id="">Moodboard<\/h2>)/,
-        '',
-      )
-      .replace(
-        /<h2 id="">Moodboard<\/h2>[\s\S]*?(?=<h2 id="">QTalent for companies<\/h2>)/,
-        '',
-      )
-      .replace(
-        /<h2 id="">QTalent for companies<\/h2>[\s\S]*?(?=<h2 id="">QTalent for professionals<\/h2>)/,
-        '',
-      )
-      .replace(
-        /<h2 id="">Styleguide \/ Design System<\/h2>[\s\S]*?(?=<\/div><\/div><\/div><\/section>)/,
         '',
       );
   }
@@ -1818,8 +1785,6 @@ function rewriteDirectory(directory, rootDirectory = directory) {
         path === join(rootDirectory, 'case', 'sinta', 'index.html'),
       gradworkCasePage:
         path === join(rootDirectory, 'case', 'gradwork', 'index.html'),
-      qtalentCasePage:
-        path === join(rootDirectory, 'case', 'qtalent', 'index.html'),
     });
     if (branded !== original) {
       writeFileSync(path, branded);
