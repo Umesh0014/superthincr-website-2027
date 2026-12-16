@@ -1410,10 +1410,15 @@ export function applyBranding(
   }
 
   if (qtalentCasePage) {
-    branded = branded.replace(
-      '<div class="breadcrumbs_link is-current is-third">QTalent</div>',
-      '<div class="breadcrumbs_link is-current is-third">CAREER PLANER</div>',
-    );
+    branded = branded
+      .replace(
+        '<div class="breadcrumbs_link is-current is-third">QTalent</div>',
+        '<div class="breadcrumbs_link is-current is-third">CAREER PLANER</div>',
+      )
+      .replace(
+        '<h1 class="heading-style-h1">HR Platform Design for the Largest Professional Community in Canada</h1>',
+        '<h1 class="heading-style-h1">Eightfold Career Planner</h1>',
+      );
   }
 
   if (gradworkCasePage) {
