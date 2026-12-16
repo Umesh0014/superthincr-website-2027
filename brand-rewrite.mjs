@@ -411,7 +411,7 @@ const gradworkCaseGradientStyles = `
 .superthincr-gradwork-case .gradwork-split-visual-panel {
   aspect-ratio: 1560 / 1201;
   background: #BCE5FF;
-  border-radius: 20px;
+  border-radius: 12px;
   overflow: hidden;
 }
 .superthincr-gradwork-case .gradwork-split-visual-panel.is-left,
