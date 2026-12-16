@@ -1438,7 +1438,7 @@ export function applyBranding(
       )
       .replace(
         /<img id="" alt="(?:__wf_reserved_inherit|Gradwork laptop and learning dashboard[^"]*)" src="(?:[^"]*Screens\.avif|\/assets\/gradwork-career-dashboard-split-[^"]+\.png\?v=1)" width="auto" height="auto" loading="lazy">/,
-        '<img id="" alt="Gradwork laptop and learning dashboard on matching light blue panels" src="/assets/gradwork-career-dashboard-split-both-blue-v3.png?v=1" width="auto" height="auto" loading="lazy">',
+        '<img id="" alt="Gradwork laptop and learning dashboard on a continuous light blue background" src="/assets/gradwork-career-dashboard-split-blue-no-black-v4.png?v=1" width="auto" height="auto" loading="lazy">',
       )
       .replace(
         /<h2 id="">Mobile Application Design<\/h2>[\s\S]*?(?=<\/div><\/div><\/div><\/section><div class="cs_fs-components">)/,
