@@ -1422,6 +1422,22 @@ export function applyBranding(
       .replace(
         /(<h1 class="heading-style-h1">Eightfold Career Planner<\/h1>)<div class="cs_hero-tags w-dyn-list">[\s\S]*?(<\/div><\/div><\/div><\/section>)/,
         '$1$2',
+      )
+      .replace(
+        /<h2 id="">Wireframing<\/h2>[\s\S]*?(?=<h2 id="">Moodboard<\/h2>)/,
+        '',
+      )
+      .replace(
+        /<h2 id="">Moodboard<\/h2>[\s\S]*?(?=<h2 id="">QTalent for companies<\/h2>)/,
+        '',
+      )
+      .replace(
+        /<h2 id="">QTalent for companies<\/h2>[\s\S]*?(?=<h2 id="">QTalent for professionals<\/h2>)/,
+        '',
+      )
+      .replace(
+        /<h2 id="">Styleguide \/ Design System<\/h2>[\s\S]*?(?=<\/div><\/div><\/div><\/section>)/,
+        '',
       );
   }
 
