@@ -433,6 +433,9 @@ const gradworkCaseGradientStyles = `
   transform: none;
   width: 100% !important;
 }
+.superthincr-gradwork-case .gradwork-split-visual-panel.is-right {
+  padding: 16px;
+}
 .superthincr-gradwork-case .cs_fs-results_item {
   border-color: #BCE5FF !important;
   transition: background-color 220ms ease, border-color 220ms ease;
