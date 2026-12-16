@@ -406,6 +406,10 @@ const gradworkCaseGradientStyles = `
   border-radius: 20px;
   overflow: hidden;
 }
+.superthincr-gradwork-case .gradwork-split-visual-panel.is-left,
+.superthincr-gradwork-case .gradwork-split-visual-panel.is-right {
+  background-color: #BCE5FF !important;
+}
 .superthincr-gradwork-case .gradwork-split-visual-panel img {
   display: block;
   height: 100% !important;
