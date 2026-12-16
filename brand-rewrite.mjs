@@ -404,6 +404,10 @@ const gradworkCaseGradientStyles = `
 .superthincr-gradwork-case img[alt="Eightfold AI Recruiter product interface collage on a blue background"] {
   display: block;
 }
+.superthincr-gradwork-case figure:has(img[alt="Eightfold AI Recruiter product interface collage on a blue background"]) > div {
+  display: block;
+  line-height: 0;
+}
 .superthincr-gradwork-case .gradwork-split-visual-panel {
   aspect-ratio: 1560 / 1201;
   background: #BCE5FF;
