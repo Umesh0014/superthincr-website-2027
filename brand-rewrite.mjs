@@ -394,6 +394,33 @@ const gradworkCaseGradientStyles = `
   background: radial-gradient(circle at center, #fff 0 5px, transparent 6px), #DDF7E3;
   left: 75%;
 }
+.superthincr-gradwork-case .gradwork-split-visuals {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+}
+.superthincr-gradwork-case .gradwork-split-visual-panel {
+  aspect-ratio: 1560 / 1201;
+  background: #BCE5FF;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.superthincr-gradwork-case .gradwork-split-visual-panel img {
+  display: block;
+  height: 100% !important;
+  margin: 0 !important;
+  max-width: none !important;
+  width: 200% !important;
+}
+.superthincr-gradwork-case .gradwork-split-visual-panel.is-right img {
+  transform: translateX(-50%);
+}
+@media (max-width: 767px) {
+  .superthincr-gradwork-case .gradwork-split-visuals {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 </style>`;
 
 const gradworkCaseGradientRuntime = `
@@ -1437,8 +1464,12 @@ export function applyBranding(
         '$1<img id="" alt="Eightfold AI Recruiter product interface collage on a blue background" src="/assets/gradwork-ai-recruiter-blue-v2.png?v=1" width="auto" height="auto" loading="lazy">$2',
       )
       .replace(
-        /<img id="" alt="(?:__wf_reserved_inherit|Gradwork laptop and learning dashboard[^"]*)" src="(?:[^"]*Screens\.avif|\/assets\/gradwork-career-dashboard-split-[^"]+\.png\?v=1)" width="auto" height="auto" loading="lazy">/,
-        '<img id="" alt="Gradwork laptop and learning dashboard on a continuous light blue background" src="/assets/gradwork-career-dashboard-split-blue-no-black-v4.png?v=1" width="auto" height="auto" loading="lazy">',
+        /(?:<img id="" alt="(?:__wf_reserved_inherit|Gradwork laptop and learning dashboard[^"]*)" src="(?:[^"]*Screens\.avif|\/assets\/gradwork-career-dashboard-split-[^"]+\.png\?v=1)" width="auto" height="auto" loading="lazy">|<div class="gradwork-split-visuals"[^>]*><div class="gradwork-split-visual-panel is-left"><img[^>]*><\/div><div class="gradwork-split-visual-panel is-right"><img[^>]*><\/div><\/div>)/,
+        '<div class="gradwork-split-visuals" role="group" aria-label="Gradwork laptop and learning dashboard visuals"><div class="gradwork-split-visual-panel is-left"><img alt="Gradwork career fair laptop interface" src="/assets/gradwork-career-dashboard-split-blue-no-black-v4.png?v=1" loading="lazy"></div><div class="gradwork-split-visual-panel is-right"><img alt="Gradwork learning dashboard interface" src="/assets/gradwork-career-dashboard-split-blue-no-black-v4.png?v=1" loading="lazy"></div></div>',
+      )
+      .replace(
+        /(<div class="gradwork-split-visuals"[^>]*><div class="gradwork-split-visual-panel is-left"><img[^>]*><\/div><div class="gradwork-split-visual-panel is-right"><img[^>]*><\/div><\/div>)(?=<\/figure>)/,
+        '$1</div>',
       )
       .replace(
         /<h2 id="">Mobile Application Design<\/h2>[\s\S]*?(?=<\/div><\/div><\/div><\/section><div class="cs_fs-components">)/,
