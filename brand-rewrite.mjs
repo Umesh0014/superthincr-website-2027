@@ -1254,6 +1254,7 @@ export function applyBranding(
     hrTechPage = false,
     hrWorkCyclesPage = false,
     sintaCasePage = false,
+    qtalentCasePage = false,
     gradworkCasePage = false,
   } = {},
 ) {
@@ -1404,6 +1405,26 @@ export function applyBranding(
       )
       .replace(
         /<h2 id="">Styleguide<\/h2>[\s\S]*?(?=<\/div><\/div><\/div><\/section>)/,
+        '',
+      );
+  }
+
+  if (qtalentCasePage) {
+    branded = branded
+      .replace(
+        /<h2 id="">Wireframing<\/h2>[\s\S]*?(?=<h2 id="">Moodboard<\/h2>)/,
+        '',
+      )
+      .replace(
+        /<h2 id="">Moodboard<\/h2>[\s\S]*?(?=<h2 id="">QTalent for companies<\/h2>)/,
+        '',
+      )
+      .replace(
+        /<h2 id="">QTalent for companies<\/h2>[\s\S]*?(?=<h2 id="">QTalent for professionals<\/h2>)/,
+        '',
+      )
+      .replace(
+        /<h2 id="">Styleguide \/ Design System<\/h2>[\s\S]*?(?=<\/div><\/div><\/div><\/section>)/,
         '',
       );
   }
@@ -1783,6 +1804,8 @@ function rewriteDirectory(directory, rootDirectory = directory) {
         path === join(rootDirectory, 'works', 'hrworkcycles', 'index.html'),
       sintaCasePage:
         path === join(rootDirectory, 'case', 'sinta', 'index.html'),
+      qtalentCasePage:
+        path === join(rootDirectory, 'case', 'qtalent', 'index.html'),
       gradworkCasePage:
         path === join(rootDirectory, 'case', 'gradwork', 'index.html'),
     });
