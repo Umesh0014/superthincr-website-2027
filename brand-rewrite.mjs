@@ -1255,6 +1255,7 @@ export function applyBranding(
     hrWorkCyclesPage = false,
     sintaCasePage = false,
     gradworkCasePage = false,
+    qtalentCasePage = false,
   } = {},
 ) {
   let branded = html
@@ -1406,6 +1407,13 @@ export function applyBranding(
         /<h2 id="">Styleguide<\/h2>[\s\S]*?(?=<\/div><\/div><\/div><\/section>)/,
         '',
       );
+  }
+
+  if (qtalentCasePage) {
+    branded = branded.replace(
+      '<div class="breadcrumbs_link is-current is-third">QTalent</div>',
+      '<div class="breadcrumbs_link is-current is-third">CAREER PLANER</div>',
+    );
   }
 
   if (gradworkCasePage) {
@@ -1785,6 +1793,8 @@ function rewriteDirectory(directory, rootDirectory = directory) {
         path === join(rootDirectory, 'case', 'sinta', 'index.html'),
       gradworkCasePage:
         path === join(rootDirectory, 'case', 'gradwork', 'index.html'),
+      qtalentCasePage:
+        path === join(rootDirectory, 'case', 'qtalent', 'index.html'),
     });
     if (branded !== original) {
       writeFileSync(path, branded);
