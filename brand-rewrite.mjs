@@ -423,10 +423,15 @@ const gradworkCaseGradientStyles = `
   height: 100% !important;
   margin: 0 !important;
   max-width: none !important;
+}
+.superthincr-gradwork-case .gradwork-split-visual-panel.is-left img {
   width: 200% !important;
 }
 .superthincr-gradwork-case .gradwork-split-visual-panel.is-right img {
-  transform: translateX(-50%);
+  object-fit: cover;
+  object-position: center top;
+  transform: none;
+  width: 100% !important;
 }
 @media (max-width: 767px) {
   .superthincr-gradwork-case .gradwork-split-visuals {
@@ -1477,7 +1482,7 @@ export function applyBranding(
       )
       .replace(
         /(?:<img id="" alt="(?:__wf_reserved_inherit|Gradwork laptop and learning dashboard[^"]*)" src="(?:[^"]*Screens\.avif|\/assets\/gradwork-career-dashboard-split-[^"]+\.png\?v=1)" width="auto" height="auto" loading="lazy">|<div class="gradwork-split-visuals"[^>]*><div class="gradwork-split-visual-panel is-left"><img[^>]*><\/div><div class="gradwork-split-visual-panel is-right"><img[^>]*><\/div><\/div>)/,
-        '<div class="gradwork-split-visuals" role="group" aria-label="Eightfold recruiter laptop and Gradwork learning dashboard visuals"><div class="gradwork-split-visual-panel is-left"><img alt="Eightfold recruiter overview displayed inside a laptop" src="/assets/gradwork-career-dashboard-eightfold-screen-v3.png?v=1" loading="lazy"></div><div class="gradwork-split-visual-panel is-right"><img alt="Gradwork learning dashboard interface" src="/assets/gradwork-career-dashboard-split-blue-no-black-v4.png?v=1" loading="lazy"></div></div>',
+        '<div class="gradwork-split-visuals" role="group" aria-label="Eightfold recruiter laptop and AI recruiter profile visuals"><div class="gradwork-split-visual-panel is-left"><img alt="Eightfold recruiter overview displayed inside a laptop" src="/assets/gradwork-career-dashboard-eightfold-screen-v3.png?v=1" loading="lazy"></div><div class="gradwork-split-visual-panel is-right"><img alt="Daniella AI recruiter profile and goals interface" src="/assets/gradwork-daniella-ai-recruiter-panel-v1.png?v=1" loading="lazy"></div></div>',
       )
       .replace(
         /(<div class="gradwork-split-visuals"[^>]*><div class="gradwork-split-visual-panel is-left"><img[^>]*><\/div><div class="gradwork-split-visual-panel is-right"><img[^>]*><\/div><\/div>)(?=<\/figure>)/,
