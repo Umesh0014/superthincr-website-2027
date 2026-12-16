@@ -1412,6 +1412,14 @@ export function applyBranding(
   if (qtalentCasePage) {
     branded = branded
       .replace(
+        'It was important to create an ecosystem of two products, interlink their functionality and maintain the common design. Moreover, QTalent for companies had to bring maximum benefit to employers. Our team aimed to include all functions necessary for the competitive product. And yet we wanted to keep the interface simple and not overload it. ',
+        'Employees lacked visibility into career opportunities and the skills needed to grow. Our challenge was to simplify career exploration while making career progression clear and actionable.',
+      )
+      .replace(
+        'Superthincr team developed a complex UX and UI design for the human resource platform in several iterations. We investigated the user flow and created a design to convey an atmosphere of friendliness and openness. The light and intuitive interface encourages recruiters and job seekers to interact with the platform. ',
+        'We designed an interactive career planner that connects personalized career paths, skill assessments and internal opportunities, helping employees discover and plan their next career move.',
+      )
+      .replace(
         /<h2 id="">Wireframing<\/h2>[\s\S]*?(?=<h2 id="">Moodboard<\/h2>)/,
         '',
       )
