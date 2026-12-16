@@ -428,6 +428,7 @@ const gradworkCaseGradientStyles = `
   width: 200% !important;
 }
 .superthincr-gradwork-case .gradwork-split-visual-panel.is-right img {
+  border-radius: 12px;
   height: auto !important;
   left: 0;
   object-fit: contain;
