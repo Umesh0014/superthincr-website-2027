@@ -398,6 +398,7 @@ const gradworkCaseGradientStyles = `
   display: grid;
   gap: 16px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 16px;
   width: 100%;
 }
 .superthincr-gradwork-case .gradwork-split-visual-panel {
