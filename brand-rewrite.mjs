@@ -1418,6 +1418,10 @@ export function applyBranding(
       .replace(
         '<h1 class="heading-style-h1">HR Platform Design for the Largest Professional Community in Canada</h1>',
         '<h1 class="heading-style-h1">Eightfold Career Planner</h1>',
+      )
+      .replace(
+        /(<h1 class="heading-style-h1">Eightfold Career Planner<\/h1>)<div class="cs_hero-tags w-dyn-list">[\s\S]*?(<\/div><\/div><\/div><\/section>)/,
+        '$1$2',
       );
   }
 
