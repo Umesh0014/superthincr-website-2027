@@ -1449,7 +1449,11 @@ export function applyBranding(
       )
       .replace(
         'Superthincr team developed a complex UX and UI design for the human resource platform in several iterations. We investigated the user flow and created a design to convey an atmosphere of friendliness and openness. The light and intuitive interface encourages recruiters and job seekers to interact with the platform. ',
+        'We designed an interactive career planner that brings personalized career paths, skill insights, mentorship and internal job opportunities together, helping employees make informed decisions about their professional growth.',
+      )
+      .replace(
         'We designed an interactive career planner that connects personalized career paths, skill assessments and internal opportunities, helping employees discover and plan their next career move.',
+        'We designed an interactive career planner that brings personalized career paths, skill insights, mentorship and internal job opportunities together, helping employees make informed decisions about their professional growth.',
       )
       .replace(
         /<h2 id="">Wireframing<\/h2>[\s\S]*?(?=<h2 id="">Moodboard<\/h2>)/,
