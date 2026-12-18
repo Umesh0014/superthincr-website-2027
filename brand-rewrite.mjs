@@ -1432,6 +1432,14 @@ export function applyBranding(
         '<p class="cs_about-details">Eightfold Career Planner helps employees explore personalized career paths within their organization. It connects career opportunities, skill requirements, learning resources and mentorship to help employees plan their professional growth.</p>',
       )
       .replace(
+        '<div class="cs_hero-tags cs_subhero w-dyn-list"><div role="list" class="cs_hero-tags-list cs_subhero w-dyn-items"><div role="listitem" class="cs_hero-tag w-dyn-item"><div class="cs_case-tag is-colored">UI/UX Design</div></div><div role="listitem" class="cs_hero-tag w-dyn-item"><div class="cs_case-tag is-colored">Website Design</div></div></div></div>',
+        '',
+      )
+      .replace(
+        '<div class="cs_about-link"><a href="https://www.qtalent.com/" data-wf--button-primary--variant="black-fill-hover-text-m" class="button-primary w-variant-faf3097d-023f-88e1-10f3-7162a31949f8 w-inline-block"><div class="button-primary_text-wrapper w-variant-faf3097d-023f-88e1-10f3-7162a31949f8"><div class="button-primary_text w-variant-faf3097d-023f-88e1-10f3-7162a31949f8">Visit website</div></div></a></div>',
+        '',
+      )
+      .replace(
         'It was important to create an ecosystem of two products, interlink their functionality and maintain the common design. Moreover, QTalent for companies had to bring maximum benefit to employers. Our team aimed to include all functions necessary for the competitive product. And yet we wanted to keep the interface simple and not overload it. ',
         'Employees lacked visibility into career opportunities and the skills needed to grow. Our challenge was to simplify career exploration while making career progression clear and actionable.',
       )
