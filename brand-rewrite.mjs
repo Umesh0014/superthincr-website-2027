@@ -1412,6 +1412,10 @@ export function applyBranding(
   if (qtalentCasePage) {
     branded = branded
       .replace(
+        '<div class="breadcrumbs_link is-current is-third">QTalent</div>',
+        '<div class="breadcrumbs_link is-current is-third">CAREER PLANNER</div>',
+      )
+      .replace(
         'It was important to create an ecosystem of two products, interlink their functionality and maintain the common design. Moreover, QTalent for companies had to bring maximum benefit to employers. Our team aimed to include all functions necessary for the competitive product. And yet we wanted to keep the interface simple and not overload it. ',
         'Employees lacked visibility into career opportunities and the skills needed to grow. Our challenge was to simplify career exploration while making career progression clear and actionable.',
       )
