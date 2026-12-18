@@ -1441,7 +1441,11 @@ export function applyBranding(
       )
       .replace(
         'It was important to create an ecosystem of two products, interlink their functionality and maintain the common design. Moreover, QTalent for companies had to bring maximum benefit to employers. Our team aimed to include all functions necessary for the competitive product. And yet we wanted to keep the interface simple and not overload it. ',
+        'Employees struggled to visualize their career progression within the organization. Limited visibility into internal opportunities, skill requirements and development resources made it difficult to plan their next career move.',
+      )
+      .replace(
         'Employees lacked visibility into career opportunities and the skills needed to grow. Our challenge was to simplify career exploration while making career progression clear and actionable.',
+        'Employees struggled to visualize their career progression within the organization. Limited visibility into internal opportunities, skill requirements and development resources made it difficult to plan their next career move.',
       )
       .replace(
         'Superthincr team developed a complex UX and UI design for the human resource platform in several iterations. We investigated the user flow and created a design to convey an atmosphere of friendliness and openness. The light and intuitive interface encourages recruiters and job seekers to interact with the platform. ',
