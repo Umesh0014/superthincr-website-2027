@@ -1428,6 +1428,10 @@ export function applyBranding(
         '<div class="cs_hero-tags w-dyn-list"><div role="list" class="cs_hero-tags-list w-dyn-items" style="column-gap:4px;row-gap:4px"><div role="listitem" class="cs_hero-tag w-dyn-item"><a aria-label="case services link" href="/services/ui-ux-design" class="cs_case-tag">Interaction Design</a></div><div role="listitem" class="cs_hero-tag w-dyn-item"><a aria-label="case services link" href="/services/ui-ux-design" class="cs_case-tag">UX Strategy</a></div><div role="listitem" class="cs_hero-tag w-dyn-item"><a aria-label="case services link" href="/services/ui-ux-design" class="cs_case-tag">Product Design</a></div></div></div>',
       )
       .replace(
+        '<p class="cs_about-details">QTalent hosts Canada’s largest community of professionals in food, beverage, CPG, and cannabis manufacturing. It allows F&amp;B professionals to share their stories beyond resumes and apply to companies without current openings. </p>',
+        '<p class="cs_about-details">Eightfold Career Planner helps employees explore personalized career paths within their organization. It connects career opportunities, skill requirements, learning resources and mentorship to help employees plan their professional growth.</p>',
+      )
+      .replace(
         'It was important to create an ecosystem of two products, interlink their functionality and maintain the common design. Moreover, QTalent for companies had to bring maximum benefit to employers. Our team aimed to include all functions necessary for the competitive product. And yet we wanted to keep the interface simple and not overload it. ',
         'Employees lacked visibility into career opportunities and the skills needed to grow. Our challenge was to simplify career exploration while making career progression clear and actionable.',
       )
