@@ -1456,6 +1456,10 @@ export function applyBranding(
         'We designed an interactive career planner that brings personalized career paths, skill insights, mentorship and internal job opportunities together, helping employees make informed decisions about their professional growth.',
       )
       .replace(
+        'To make sure QTalent stood out, we studied the functionalities offered by competitors. We aimed to identify the most effective ones and integrate them into our client’s platform, optimizing workflow and access to essential features for all user types.',
+        'To understand how existing career development platforms support professional growth, we explored their approaches to career mapping, skill assessment and internal mobility. Our goal was to identify opportunities to make career planning more personalized, intuitive and actionable.',
+      )
+      .replace(
         /<h2 id="">Wireframing<\/h2>[\s\S]*?(?=<h2 id="">Moodboard<\/h2>)/,
         '',
       )
