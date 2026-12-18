@@ -1420,6 +1420,10 @@ export function applyBranding(
         '<h1 class="heading-style-h1">Eightfold Career Planner</h1>',
       )
       .replace(
+        '<div class="cs_hero-tags w-dyn-list"><div role="list" class="cs_hero-tags-list w-dyn-items"><div role="listitem" class="cs_hero-tag w-dyn-item"><a aria-label="case services link" href="/services/ui-ux-design" class="cs_case-tag">UI/UX Design</a></div><div role="listitem" class="cs_hero-tag w-dyn-item"><a aria-label="case services link" href="/services/web-design" class="cs_case-tag">Website Design</a></div></div></div>',
+        '<div class="cs_hero-tags w-dyn-list"><div role="list" class="cs_hero-tags-list w-dyn-items"><div role="listitem" class="cs_hero-tag w-dyn-item"><a aria-label="case services link" href="/services/ui-ux-design" class="cs_case-tag">Interaction Design</a></div><div role="listitem" class="cs_hero-tag w-dyn-item"><a aria-label="case services link" href="/services/ui-ux-design" class="cs_case-tag">UX Strategy</a></div><div role="listitem" class="cs_hero-tag w-dyn-item"><a aria-label="case services link" href="/services/ui-ux-design" class="cs_case-tag">Product Design</a></div></div></div>',
+      )
+      .replace(
         'It was important to create an ecosystem of two products, interlink their functionality and maintain the common design. Moreover, QTalent for companies had to bring maximum benefit to employers. Our team aimed to include all functions necessary for the competitive product. And yet we wanted to keep the interface simple and not overload it. ',
         'Employees lacked visibility into career opportunities and the skills needed to grow. Our challenge was to simplify career exploration while making career progression clear and actionable.',
       )
