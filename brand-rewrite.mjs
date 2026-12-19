@@ -1410,10 +1410,23 @@ export function applyBranding(
   }
 
   if (qtalentCasePage) {
+    const qtalentProfessionalsCareerNavigatorMarkup = '<figure id="" class="qtalent-professionals-career-navigator w-richtext-figure-type-image w-richtext-align-center" data-rt-type="image" data-rt-align="center"><div id=""><img id="" alt="Career Navigator interface displayed on a laptop" src="/assets/qtalent-career-navigator-laptop-mockup-v1.png?v=1" width="auto" height="auto" loading="lazy"></div></figure>';
     branded = branded.replace(
-      /<img\b(?=[^>]*\bclass="[^\"]*\bcs_subhero-banner\b[^\"]*")[^>]*>/i,
       '<img src="/assets/qtalent-career-navigator-laptop-mockup-v1.png?v=1" loading="eager" fetchpriority="high" alt="Career Navigator interface displayed on a laptop" class="cs_subhero-banner">',
+      '<img src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/66ff888c28d6d9ed75c4f2ed_Frame%201991424797.avif" loading="eager" fetchpriority="high" alt="QTalent recruitment platform displayed on a laptop" class="cs_subhero-banner">',
     );
+    while (branded.includes(`${qtalentProfessionalsCareerNavigatorMarkup}${qtalentProfessionalsCareerNavigatorMarkup}`)) {
+      branded = branded.replace(
+        `${qtalentProfessionalsCareerNavigatorMarkup}${qtalentProfessionalsCareerNavigatorMarkup}`,
+        qtalentProfessionalsCareerNavigatorMarkup,
+      );
+    }
+    if (!branded.includes('qtalent-professionals-career-navigator')) {
+      branded = branded.replace(
+        '<h2 id="">QTalent for professionals</h2><p id="">When the most tricky and demanding part of the project was completed, we switched to QTalent for professionals. We improved the existing UX and redesigned the UI to keep the two solutions aligned.</p>',
+        `<h2 id="">QTalent for professionals</h2><p id="">When the most tricky and demanding part of the project was completed, we switched to QTalent for professionals. We improved the existing UX and redesigned the UI to keep the two solutions aligned.</p>${qtalentProfessionalsCareerNavigatorMarkup}`,
+      );
+    }
     const qtalentCompetitorTableMarkup = `<div class="qtalent-competitor-table" role="table" aria-label="Competitor analysis">
 <div class="qtalent-competitor-table-header" role="row"><div class="qtalent-competitor-header is-name" role="columnheader">Competitors</div><div class="qtalent-competitor-header" role="columnheader">Advantages</div><div class="qtalent-competitor-header" role="columnheader">Disadvantages</div></div>
 <div class="qtalent-competitor-row" role="row"><div class="qtalent-competitor-cell is-name" role="rowheader" data-label="Competitor">LinkedIn Learning</div><div class="qtalent-competitor-cell" role="cell" data-label="Advantages"><ul><li>Personalized career recommendations</li><li>Extensive learning resources</li><li>Interactive career path visualization</li></ul></div><div class="qtalent-competitor-cell" role="cell" data-label="Disadvantages"><ul><li>Limited recommendations for roles with insufficient data</li><li>Internal job visibility requires additional subscriptions</li></ul></div></div>
