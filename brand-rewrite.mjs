@@ -1432,6 +1432,7 @@ export function applyBranding(
 <section class="qtalent-flow-column"><h3>Open jobs</h3><div class="qtalent-flow-pill is-light">Internal openings</div><div class="qtalent-flow-pill is-light">Job details</div><div class="qtalent-flow-pill is-action is-highlight">Apply for a job</div></section>
 </div>
 </div>`;
+    const qtalentResultsMarkup = `<div class="qtalent-results-heading"><h2 class="heading-style-h2">Results</h2><p class="qtalent-results-note"><em>Illustrative metrics for the case study.</em></p></div><div class="cs_fs-results-list"><div style="border-color:#152a4f" class="cs_fs-results_item is-1st"><div class="cs_fs-results-richtext w-richtext"><h3>+45%</h3><p><strong>Increased career exploration</strong></p><p>Personalized career recommendations and interactive career paths encouraged employees to discover new opportunities within their organization.</p></div></div><div style="border-color:#152a4f" class="cs_fs-results_item"><div class="cs_fs-results-richtext w-richtext"><h3>+38%</h3><p><strong>Growth in internal job applications</strong></p><p>Clear role requirements and relevant job recommendations helped employees identify and pursue suitable internal positions.</p></div></div><div style="border-color:#152a4f" class="cs_fs-results_item"><div class="cs_fs-results-richtext w-richtext"><h3>2.4×</h3><p><strong>Higher development plan adoption</strong></p><p>Personalized skill insights and learning recommendations encouraged employees to create actionable career development plans.</p></div></div><div style="border-color:#152a4f" class="cs_fs-results_item is-last"><div class="cs_fs-results-richtext w-richtext"><h3>1.8×</h3><p><strong>Improved employee engagement</strong></p><p>Integrated mentorship, saved career interests and personalized opportunities encouraged employees to actively engage with the platform.</p></div></div></div>`;
     const qtalentCompetitorPointsStyles = `<style data-superthincr-qtalent-competitor-points>
 .qtalent-competitor-table{width:100%;color:#111!important;font-size:clamp(14px,1.25vw,18px)!important;line-height:1.45!important}
 .qtalent-competitor-table-header,.qtalent-competitor-row{display:grid;grid-template-columns:20% 38% 42%;gap:4px;margin-bottom:2px!important}
@@ -1468,6 +1469,13 @@ export function applyBranding(
 @media(max-width:991px){.qtalent-flow-branch{width:100%}.qtalent-flow-pill{padding:12px 10px}.qtalent-flow-results{gap:10px}.qtalent-flow-column{gap:9px}}
 @media(max-width:767px){.qtalent-app-flow{font-size:15px}.qtalent-flow-connectors{display:none!important}.qtalent-flow-branch{grid-template-columns:repeat(2,minmax(0,1fr));margin:50px 0 48px!important;width:100%!important}.qtalent-flow-results{grid-template-columns:1fr;margin-top:28px!important;gap:18px}.qtalent-flow-column{padding:16px;border:1px solid #dfe4ed;border-radius:20px;background:#f8faff}.qtalent-flow-column h3{min-height:0}.qtalent-flow-primary{width:100%!important}}
 </style>`;
+    const qtalentResultsStyles = `<style data-superthincr-qtalent-results>
+.qtalent-results-heading{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.qtalent-results-heading .heading-style-h2{margin:0!important}
+.qtalent-results-note{max-width:320px;margin:0!important;color:#596274!important;font-size:clamp(15px,1.15vw,18px)!important;font-style:italic;font-weight:400!important;line-height:1.45!important}
+.cs_fs-results-richtext p strong{font-weight:650}
+@media(max-width:767px){.qtalent-results-heading{padding:0 1.6rem;gap:10px}.qtalent-results-note{max-width:none}}
+</style>`;
     if (branded.includes('data-superthincr-qtalent-competitor-points')) {
       branded = branded.replace(
         /<style data-superthincr-qtalent-competitor-points>[\s\S]*?<\/style>/,
@@ -1486,6 +1494,14 @@ export function applyBranding(
       );
     } else {
       branded = branded.replace('</head>', `${qtalentAppFlowStyles}</head>`);
+    }
+    if (branded.includes('data-superthincr-qtalent-results')) {
+      branded = branded.replace(
+        /<style data-superthincr-qtalent-results>[\s\S]*?<\/style>/,
+        qtalentResultsStyles,
+      );
+    } else {
+      branded = branded.replace('</head>', `${qtalentResultsStyles}</head>`);
     }
     branded = branded
       .replace(
@@ -1555,6 +1571,10 @@ export function applyBranding(
       .replace(
         /<h2 id="">App Flow<\/h2>[\s\S]*?<figure\b[^>]*>[\s\S]*?<\/figure>/,
         `<h2 id="">App Flow</h2><p id="">We designed Career Planner so employees can explore paths from their current role or search for a role they have in mind. Each role shows the skills they need, people they can learn from and jobs they can apply for.</p><figure id="" class="qtalent-app-flow-figure w-richtext-figure-type-image w-richtext-align-center" data-rt-type="image" data-rt-align="center"><div id="">${qtalentAppFlowMarkup}</div></figure>`,
+      )
+      .replace(
+        /<div class="cs_fs-results-main">[\s\S]*?<\/div><\/div>(?=<div fs-richtext-component="fs-appflow-tablet")/,
+        `<div class="cs_fs-results-main">${qtalentResultsMarkup}</div></div>`,
       )
       .replace(
         /<h2 id="">Wireframing<\/h2>[\s\S]*?(?=<h2 id="">Moodboard<\/h2>)/,
