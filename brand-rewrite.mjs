@@ -1414,6 +1414,7 @@ export function applyBranding(
 .qtalent-competitor-visual{position:relative;overflow:hidden}
 .qtalent-competitor-visual>img{display:block;width:100%;height:auto}
 .qtalent-competitor-points{position:absolute!important;left:20.8%!important;top:15%!important;width:38.7%!important;height:20.5%!important;box-sizing:border-box!important;background:#e8ebf5!important;color:#111!important;display:flex!important;align-items:flex-start!important;padding:.45% .6%!important}
+.qtalent-competitor-points.is-careerbuilder{top:36.7%!important;height:19.7%!important}
 .qtalent-competitor-points ul{box-sizing:border-box!important;margin:0!important;padding-left:8.5%!important;width:100%!important}
 .qtalent-competitor-points li{color:#111!important;margin:0 0 .3%!important;font-size:clamp(4px,.78vw,11px)!important;font-weight:600!important;line-height:1.35!important}
 </style>`;
@@ -1480,6 +1481,10 @@ export function applyBranding(
       .replace(
         '<img id="" alt="__wf_reserved_inherit" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b16ad1d91eab717017dcdaf_6b169c4482c53710d0a84e7b_66ff8cb7f4c4f269d4192867_Frame%2525201991424717.avif" width="auto" height="auto" loading="lazy">',
         '<div class="qtalent-competitor-visual"><img id="" alt="Competitor analysis comparing career development platforms" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b16ad1d91eab717017dcdaf_6b169c4482c53710d0a84e7b_66ff8cb7f4c4f269d4192867_Frame%2525201991424717.avif" width="auto" height="auto" loading="lazy"><div class="qtalent-competitor-points"><ul><li>Personalized career recommendations</li><li>Extensive learning resources</li><li>Interactive career path visualization</li></ul></div></div>',
+      )
+      .replace(
+        '<div class="qtalent-competitor-visual"><img id="" alt="Competitor analysis comparing career development platforms" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b16ad1d91eab717017dcdaf_6b169c4482c53710d0a84e7b_66ff8cb7f4c4f269d4192867_Frame%2525201991424717.avif" width="auto" height="auto" loading="lazy"><div class="qtalent-competitor-points"><ul><li>Personalized career recommendations</li><li>Extensive learning resources</li><li>Interactive career path visualization</li></ul></div></div>',
+        '<div class="qtalent-competitor-visual"><img id="" alt="Competitor analysis comparing career development platforms" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b16ad1d91eab717017dcdaf_6b169c4482c53710d0a84e7b_66ff8cb7f4c4f269d4192867_Frame%2525201991424717.avif" width="auto" height="auto" loading="lazy"><div class="qtalent-competitor-points"><ul><li>Personalized career recommendations</li><li>Extensive learning resources</li><li>Interactive career path visualization</li></ul></div><div class="qtalent-competitor-points is-careerbuilder"><ul><li>AI-powered role recommendations</li><li>Skill gap assessment</li><li>Career readiness insights</li></ul></div></div>',
       )
       .replace(
         /<h2 id="">Wireframing<\/h2>[\s\S]*?(?=<h2 id="">Moodboard<\/h2>)/,
