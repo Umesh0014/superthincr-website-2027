@@ -1413,6 +1413,15 @@ export function applyBranding(
     const qtalentProfessionalsCareerNavigatorMarkup = '<figure id="" class="qtalent-professionals-career-navigator w-richtext-figure-type-image w-richtext-align-center" data-rt-type="image" data-rt-align="center"><div id=""><img id="" alt="Career Navigator interface displayed on a laptop" src="/assets/qtalent-career-navigator-laptop-mockup-v1.png?v=1" width="auto" height="auto" loading="lazy"></div></figure>';
     const qtalentProfessionalsLegacyKeepMarkup = '<figure id="" class="qtalent-professionals-legacy-keep w-richtext-figure-type-image w-richtext-align-center" data-rt-type="image" data-rt-align="center"><div class="qtalent-professionals-showcase"><div class="qtalent-professionals-showcase-panel is-back"><img id="" alt="Career Planner role details with jobs, paths, skills, learning and mentors" src="/assets/qtalent-role-details-career-paths-v1.png?v=1" width="auto" height="auto" loading="lazy"></div><div class="qtalent-professionals-showcase-panel is-front"><img id="" alt="Career Navigator with Spotlight roles panel" src="/assets/qtalent-career-navigator-spotlight-roles-v1.png?v=1" width="auto" height="auto" loading="lazy"></div></div></figure>';
     const qtalentCareerInterestsFramedMarkup = '<div class="qtalent-career-interests-framed"><img class="qtalent-career-interests-background" alt="" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b16ad1c91eab717017dcd8a_6b169c4099ee1641980e1185_66ff892e07e8ff0ad130e13e_3.avif" width="auto" height="auto" loading="lazy"><div class="qtalent-career-interests-screen"><img alt="Career Navigator with My career interests panel" src="/assets/qtalent-career-interests-v1.png?v=1" width="auto" height="auto" loading="lazy"></div></div>';
+    branded = branded
+      .replace(
+        /<figure\b(?:(?!<\/figure>)[\s\S])*66ff891c37bd41daa99b131e(?:(?!<\/figure>)[\s\S])*<\/figure>/,
+        '',
+      )
+      .replace(
+        /<figure\b(?:(?!<\/figure>)[\s\S])*66ff8923b79971ea9be62b73(?:(?!<\/figure>)[\s\S])*<\/figure>/,
+        '',
+      );
     branded = branded.replace(
       '<img id="" alt="__wf_reserved_inherit" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b16ad1c91eab717017dcd8a_6b169c4099ee1641980e1185_66ff892e07e8ff0ad130e13e_3.avif" width="auto" height="auto" loading="lazy">',
       qtalentCareerInterestsFramedMarkup,
