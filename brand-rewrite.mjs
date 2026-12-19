@@ -1419,7 +1419,8 @@ export function applyBranding(
 </div>`;
     const qtalentCompetitorPointsStyles = `<style data-superthincr-qtalent-competitor-points>
 .qtalent-competitor-table{width:100%;color:#111!important;font-size:clamp(14px,1.25vw,18px)!important;line-height:1.45!important}
-.qtalent-competitor-table-header,.qtalent-competitor-row{display:grid;grid-template-columns:20% 38% 42%;gap:4px;margin-bottom:4px}
+.qtalent-competitor-table-header,.qtalent-competitor-row{display:grid;grid-template-columns:20% 38% 42%;gap:4px;margin-bottom:2px!important}
+.qtalent-competitor-row:last-child{margin-bottom:0!important}
 .qtalent-competitor-header,.qtalent-competitor-cell{box-sizing:border-box;border-radius:12px;background:#e8ebf5;color:#111!important;font-size:clamp(14px,1.25vw,18px)!important;line-height:1.45!important;padding:clamp(16px,2vw,28px);text-align:left}
 .qtalent-competitor-header{background:#e9ad67;font-weight:600;display:flex;align-items:center}
 .qtalent-competitor-header.is-name{background:#20296b;color:#fff!important}
@@ -1428,7 +1429,7 @@ export function applyBranding(
 .qtalent-competitor-cell ul{margin:0!important;padding-left:1.2em!important;width:100%}
 .qtalent-competitor-cell li{color:inherit!important;margin:0 0 .45em!important;font-size:inherit!important;font-weight:500!important;line-height:1.45!important}
 .qtalent-competitor-cell li:last-child{margin-bottom:0!important}
-@media(max-width:767px){.qtalent-competitor-table-header{display:none}.qtalent-competitor-row{grid-template-columns:1fr;gap:4px;margin-bottom:16px}.qtalent-competitor-cell{min-height:0;padding:18px 20px;display:block}.qtalent-competitor-cell:before{content:attr(data-label);display:block;margin-bottom:8px;color:#5b6272;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.qtalent-competitor-cell.is-name{background:#20296b;color:#fff!important;font-size:18px}.qtalent-competitor-cell.is-name:before{color:#bce5ff}}
+@media(max-width:767px){.qtalent-competitor-table-header{display:none}.qtalent-competitor-row{grid-template-columns:1fr;gap:4px;margin-bottom:2px!important}.qtalent-competitor-cell{min-height:0;padding:18px 20px;display:block}.qtalent-competitor-cell:before{content:attr(data-label);display:block;margin-bottom:8px;color:#5b6272;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.qtalent-competitor-cell.is-name{background:#20296b;color:#fff!important;font-size:18px}.qtalent-competitor-cell.is-name:before{color:#bce5ff}}
 </style>`;
     if (branded.includes('data-superthincr-qtalent-competitor-points')) {
       branded = branded.replace(
