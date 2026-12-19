@@ -1413,6 +1413,7 @@ export function applyBranding(
     const qtalentProfessionalsCareerNavigatorMarkup = '<figure id="" class="qtalent-professionals-career-navigator w-richtext-figure-type-image w-richtext-align-center" data-rt-type="image" data-rt-align="center"><div id=""><img id="" alt="Career Navigator interface displayed on a laptop" src="/assets/qtalent-career-navigator-laptop-mockup-v1.png?v=1" width="auto" height="auto" loading="lazy"></div></figure>';
     const qtalentProfessionalsLegacyKeepMarkup = '<figure id="" class="qtalent-professionals-legacy-keep w-richtext-figure-type-image w-richtext-align-center" data-rt-type="image" data-rt-align="center"><div class="qtalent-professionals-showcase"><div class="qtalent-professionals-showcase-panel is-back"><img id="" alt="Career Planner role details with jobs, paths, skills, learning and mentors" src="/assets/qtalent-role-details-career-paths-v1.png?v=1" width="auto" height="auto" loading="lazy"></div><div class="qtalent-professionals-showcase-panel is-front"><img id="" alt="Career Navigator with Spotlight roles panel" src="/assets/qtalent-career-navigator-spotlight-roles-v1.png?v=1" width="auto" height="auto" loading="lazy"></div></div></figure>';
     const qtalentCareerInterestsFramedMarkup = '<div class="qtalent-career-interests-framed"><img class="qtalent-career-interests-background" alt="" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b16ad1c91eab717017dcd8a_6b169c4099ee1641980e1185_66ff892e07e8ff0ad130e13e_3.avif" width="auto" height="auto" loading="lazy"><div class="qtalent-career-interests-screen"><img alt="Career Navigator with My career interests panel" src="/assets/qtalent-career-interests-v1.png?v=1" width="auto" height="auto" loading="lazy"></div></div>';
+    const qtalentHeroDesktopMarkup = '<div class="cs_subhero-banner qtalent-hero-desktop-mockup"><img class="qtalent-hero-desktop-background" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/66ff888c28d6d9ed75c4f2ed_Frame%201991424797.avif" alt="" loading="eager" fetchpriority="high"><div class="qtalent-hero-desktop-screen"><img src="/assets/qtalent-career-navigator-hero-screen-v1.png?v=1" alt="Career Navigator interface displayed on a desktop monitor" loading="eager" fetchpriority="high"></div></div>';
     branded = branded
       .replace(
         /<figure\b(?:(?!<\/figure>)[\s\S])*66ff891c37bd41daa99b131e(?:(?!<\/figure>)[\s\S])*<\/figure>/,
@@ -1431,8 +1432,8 @@ export function applyBranding(
       qtalentCareerInterestsFramedMarkup,
     );
     branded = branded.replace(
-      '<img src="/assets/qtalent-career-navigator-laptop-mockup-v1.png?v=1" loading="eager" fetchpriority="high" alt="Career Navigator interface displayed on a laptop" class="cs_subhero-banner">',
-      '<img src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/66ff888c28d6d9ed75c4f2ed_Frame%201991424797.avif" loading="eager" fetchpriority="high" alt="QTalent recruitment platform displayed on a laptop" class="cs_subhero-banner">',
+      /<img\b(?=[^>]*\bclass="[^"]*\bcs_subhero-banner\b[^"]*")[^>]*>/i,
+      qtalentHeroDesktopMarkup,
     );
     while (branded.includes(`${qtalentProfessionalsCareerNavigatorMarkup}${qtalentProfessionalsCareerNavigatorMarkup}`)) {
       branded = branded.replace(
@@ -1534,6 +1535,10 @@ export function applyBranding(
 .qtalent-career-interests-background{display:block!important;width:100%!important;height:100%!important;object-fit:cover}
 .qtalent-career-interests-screen{position:absolute;left:11.35%;top:6.35%;width:77.25%;height:77%;border-radius:34px;overflow:hidden;background:#fff;box-shadow:0 12px 36px rgba(19,43,80,.15)}
 .qtalent-career-interests-screen img{display:block!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;object-position:center top;border-radius:0!important}
+.qtalent-hero-desktop-mockup{position:relative!important;display:block!important;width:100%!important;aspect-ratio:3120/1760;overflow:hidden;border-radius:20px}
+.qtalent-hero-desktop-background{display:block!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover}
+.qtalent-hero-desktop-screen{position:absolute;left:27.42%;top:28.07%;width:44.65%;height:42.64%;overflow:hidden;background:#fff}
+.qtalent-hero-desktop-screen img{display:block!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;object-position:center top}
 @media(max-width:767px){.qtalent-professionals-showcase-panel.is-back{left:-8%;width:64%}.qtalent-professionals-showcase-panel.is-front{left:18%;width:86%}}
 .cs_fs-results-richtext p strong{font-weight:650}
 @media(max-width:767px){.qtalent-results-heading{padding:0 1.6rem;gap:10px}.qtalent-results-note{max-width:none}}
