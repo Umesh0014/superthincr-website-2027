@@ -1416,7 +1416,7 @@ export function applyBranding(
 .qtalent-competitor-points{position:absolute!important;left:20.8%!important;top:15%!important;width:38.7%!important;height:20.5%!important;box-sizing:border-box!important;background:#e8ebf5!important;color:#111!important;display:flex!important;align-items:flex-start!important;padding:.45% .6%!important}
 .qtalent-competitor-points.is-careerbuilder{top:36.7%!important;height:19.7%!important}
 .qtalent-competitor-points ul{box-sizing:border-box!important;margin:0!important;padding-left:8.5%!important;width:100%!important}
-.qtalent-competitor-points li{color:#111!important;margin:0 0 .3%!important;font-size:clamp(4px,.78vw,11px)!important;font-weight:600!important;line-height:1.35!important}
+.qtalent-competitor-points li{color:#111!important;margin:0 0 .3%!important;font-size:clamp(4px,.9vw,12px)!important;font-weight:500!important;line-height:1.35!important}
 .qtalent-competitor-points.is-careerbuilder li{font-weight:500!important}
 </style>`;
     if (branded.includes('data-superthincr-qtalent-competitor-points')) {
