@@ -1413,7 +1413,7 @@ export function applyBranding(
     const qtalentCompetitorPointsStyles = `<style data-superthincr-qtalent-competitor-points>
 .qtalent-competitor-visual{position:relative;overflow:hidden;container-type:inline-size}
 .qtalent-competitor-visual>img{display:block;width:100%;height:auto}
-.qtalent-competitor-points{position:absolute!important;left:20.8%!important;top:15%!important;width:38.7%!important;height:20.5%!important;box-sizing:border-box!important;background:#e8ebf5!important;color:#111!important;display:flex!important;align-items:flex-start!important;padding:.45% .6%!important}
+.qtalent-competitor-points{position:absolute!important;left:20.8%!important;top:15%!important;width:38.7%!important;height:20.5%!important;box-sizing:border-box!important;background:#e8ebf5!important;color:#111!important;display:flex!important;align-items:center!important;text-align:left!important;padding:.45% .6%!important}
 .qtalent-competitor-points.is-careerbuilder{top:36.7%!important;height:19.7%!important}
 .qtalent-competitor-points.is-glassdoor{top:58.4%!important;height:19.7%!important}
 .qtalent-competitor-points ul{box-sizing:border-box!important;margin:0!important;padding-left:8.5%!important;width:100%!important}
