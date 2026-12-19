@@ -1417,6 +1417,18 @@ export function applyBranding(
 <div class="qtalent-competitor-row" role="row"><div class="qtalent-competitor-cell is-name" role="rowheader" data-label="Competitor">Oracle HCM</div><div class="qtalent-competitor-cell" role="cell" data-label="Advantages"><ul><li>Multiple career progression paths</li><li>Lateral and vertical mobility</li><li>Advanced search and filtering</li></ul></div><div class="qtalent-competitor-cell" role="cell" data-label="Disadvantages"><ul><li>Career paths require dedicated filtering</li><li>Relevance sorting prioritizes recently created paths</li></ul></div></div>
 <div class="qtalent-competitor-row" role="row"><div class="qtalent-competitor-cell is-name" role="rowheader" data-label="Competitor">Lattice</div><div class="qtalent-competitor-cell" role="cell" data-label="Advantages"><ul><li>Structured career tracks</li><li>Competency-based development</li><li>Individual growth plans</li></ul></div><div class="qtalent-competitor-cell" role="cell" data-label="Disadvantages"><ul><li>Visibility depends on assigned permissions</li><li>Career exploration relies on predefined organizational tracks</li></ul></div></div>
 </div>`;
+    const qtalentAppFlowMarkup = `<div class="qtalent-app-flow" aria-label="Career Planner app flow">
+<div class="qtalent-flow-stage is-hub"><div class="qtalent-flow-primary">Career Navigator</div></div>
+<div class="qtalent-flow-branch is-entry" aria-label="Career discovery routes"><div class="qtalent-flow-pill is-dark">Recommended paths</div><div class="qtalent-flow-pill is-dark">Search by job title</div><div class="qtalent-flow-pill is-dark">My career interests</div><div class="qtalent-flow-pill is-dark">Spotlight roles</div></div>
+<div class="qtalent-flow-stage is-role"><div class="qtalent-flow-primary">Role details</div></div>
+<div class="qtalent-flow-results">
+<section class="qtalent-flow-column"><h3>Career paths</h3><div class="qtalent-flow-pill is-light">Roles leading here</div><div class="qtalent-flow-pill is-light">Possible next roles</div><div class="qtalent-flow-pill is-action">Save career interest</div></section>
+<section class="qtalent-flow-column"><h3>Skills</h3><div class="qtalent-flow-pill is-light">Matching skills</div><div class="qtalent-flow-pill is-light">Skills to improve</div><div class="qtalent-flow-pill is-action is-highlight">Start a development plan</div></section>
+<section class="qtalent-flow-column"><h3>Learning</h3><div class="qtalent-flow-pill is-light">Related courses</div><div class="qtalent-flow-pill is-light">Relevant projects</div><div class="qtalent-flow-pill is-action">Explore courses</div></section>
+<section class="qtalent-flow-column"><h3>People</h3><div class="qtalent-flow-pill is-light">Current role holders</div><div class="qtalent-flow-pill is-light">Past role holders</div><div class="qtalent-flow-pill is-action">Find a mentor</div></section>
+<section class="qtalent-flow-column"><h3>Open jobs</h3><div class="qtalent-flow-pill is-light">Internal openings</div><div class="qtalent-flow-pill is-light">Job details</div><div class="qtalent-flow-pill is-action is-highlight">Apply for a job</div></section>
+</div>
+</div>`;
     const qtalentCompetitorPointsStyles = `<style data-superthincr-qtalent-competitor-points>
 .qtalent-competitor-table{width:100%;color:#111!important;font-size:clamp(14px,1.25vw,18px)!important;line-height:1.45!important}
 .qtalent-competitor-table-header,.qtalent-competitor-row{display:grid;grid-template-columns:20% 38% 42%;gap:4px;margin-bottom:2px!important}
@@ -1431,6 +1443,34 @@ export function applyBranding(
 .qtalent-competitor-cell li:last-child{margin-bottom:0!important}
 @media(max-width:767px){.qtalent-competitor-table-header{display:none}.qtalent-competitor-row{grid-template-columns:1fr;gap:4px;margin-bottom:2px!important}.qtalent-competitor-cell{min-height:0;padding:18px 20px;display:block}.qtalent-competitor-cell:before{content:attr(data-label);display:block;margin-bottom:8px;color:#5b6272;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.qtalent-competitor-cell.is-name{background:#20296b;color:#fff!important;font-size:18px}.qtalent-competitor-cell.is-name:before{color:#bce5ff}}
 </style>`;
+    const qtalentAppFlowStyles = `<style data-superthincr-qtalent-app-flow>
+.qtalent-app-flow-figure{display:block!important;width:100%!important;max-width:none!important;margin:clamp(32px,5vw,64px) 0 0!important}
+.qtalent-app-flow-figure>div{width:100%!important}
+.qtalent-app-flow{box-sizing:border-box;width:100%;padding:8px 0 0;color:#111217!important;font-family:inherit;font-size:clamp(14px,1.2vw,18px)!important;line-height:1.25!important;text-align:center}
+.qtalent-flow-stage{display:flex;justify-content:center;position:relative;z-index:2;font-size:inherit!important;line-height:inherit!important}
+.qtalent-flow-primary{width:min(100%,340px)!important;border-radius:999px;background:#3f72d8;color:#fff!important;padding:14px 24px;font-size:1.05em!important;font-weight:650;line-height:1.2!important}
+.qtalent-flow-branch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,30px);margin:72px auto 70px!important;position:relative;width:78%!important;font-size:inherit!important;line-height:inherit!important}
+.qtalent-flow-branch:before{content:"";position:absolute;left:12.5%;right:12.5%;top:-36px;border-top:2px solid #cbd3e2}
+.qtalent-flow-branch:after{content:"";position:absolute;left:12.5%;right:12.5%;bottom:-36px;border-top:2px solid #cbd3e2}
+.qtalent-flow-pill{box-sizing:border-box;border-radius:999px;padding:13px 18px;font-size:1em!important;font-weight:500;line-height:1.2!important;text-align:center}
+.qtalent-flow-pill.is-dark{background:#111217;color:#fff!important;font-weight:650;position:relative}
+.qtalent-flow-branch .qtalent-flow-pill:before,.qtalent-flow-branch .qtalent-flow-pill:after{content:"";position:absolute;left:50%;height:36px;border-left:2px solid #cbd3e2}
+.qtalent-flow-branch .qtalent-flow-pill:before{bottom:100%}
+.qtalent-flow-branch .qtalent-flow-pill:after{top:100%}
+.qtalent-flow-stage.is-hub:after{content:"";position:absolute;left:50%;top:100%;height:36px;border-left:2px solid #cbd3e2}
+.qtalent-flow-stage.is-role:before{content:"";position:absolute;left:50%;bottom:100%;height:36px;border-left:2px solid #cbd3e2}
+.qtalent-flow-stage.is-role:after{content:"";position:absolute;left:50%;top:100%;height:48px;border-left:2px solid #cbd3e2}
+.qtalent-flow-results{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,2vw,28px);margin-top:72px!important;position:relative;font-size:inherit!important;line-height:inherit!important}
+.qtalent-flow-results:before{content:"";position:absolute;left:10%;right:10%;top:-24px;border-top:2px solid #cbd3e2}
+.qtalent-flow-column{display:grid;gap:12px;margin:0!important;position:relative;font-size:inherit!important;line-height:inherit!important}
+.qtalent-flow-column:before{content:"";position:absolute;left:50%;bottom:100%;height:24px;border-left:2px solid #cbd3e2}
+.qtalent-flow-column h3{display:flex;align-items:center;justify-content:center;min-height:50px;margin:0!important;border-radius:999px;background:#111217;color:#fff!important;padding:11px 14px;font-size:1em!important;font-weight:650!important;line-height:1.2!important}
+.qtalent-flow-pill.is-light{border:1.5px solid #cbd1da;background:#fff;color:#20222b!important}
+.qtalent-flow-pill.is-action{background:#e8f0ff;color:#171922!important;font-weight:650}
+.qtalent-flow-pill.is-highlight{background:#ffb15f}
+@media(max-width:991px){.qtalent-flow-branch{width:100%}.qtalent-flow-pill{padding:12px 10px}.qtalent-flow-results{gap:10px}.qtalent-flow-column{gap:9px}}
+@media(max-width:767px){.qtalent-app-flow{font-size:15px}.qtalent-flow-branch{grid-template-columns:repeat(2,minmax(0,1fr));margin:50px 0 48px!important;width:100%!important}.qtalent-flow-branch:before,.qtalent-flow-branch:after,.qtalent-flow-branch .qtalent-flow-pill:before,.qtalent-flow-branch .qtalent-flow-pill:after,.qtalent-flow-stage.is-hub:after,.qtalent-flow-stage.is-role:before,.qtalent-flow-stage.is-role:after,.qtalent-flow-results:before,.qtalent-flow-column:before{display:none}.qtalent-flow-results{grid-template-columns:1fr;margin-top:28px!important;gap:18px}.qtalent-flow-column{padding:16px;border:1px solid #dfe4ed;border-radius:20px;background:#f8faff}.qtalent-flow-column h3{min-height:0}.qtalent-flow-primary{width:100%!important}}
+</style>`;
     if (branded.includes('data-superthincr-qtalent-competitor-points')) {
       branded = branded.replace(
         /<style data-superthincr-qtalent-competitor-points>[\s\S]*?<\/style>/,
@@ -1441,6 +1481,14 @@ export function applyBranding(
         '</head>',
         `${qtalentCompetitorPointsStyles}</head>`,
       );
+    }
+    if (branded.includes('data-superthincr-qtalent-app-flow')) {
+      branded = branded.replace(
+        /<style data-superthincr-qtalent-app-flow>[\s\S]*?<\/style>/,
+        qtalentAppFlowStyles,
+      );
+    } else {
+      branded = branded.replace('</head>', `${qtalentAppFlowStyles}</head>`);
     }
     branded = branded
       .replace(
@@ -1506,6 +1554,10 @@ export function applyBranding(
       .replace(
         '<div class="qtalent-competitor-visual"><img id="" alt="Competitor analysis comparing career development platforms" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b16ad1d91eab717017dcdaf_6b169c4482c53710d0a84e7b_66ff8cb7f4c4f269d4192867_Frame%2525201991424717.avif" width="auto" height="auto" loading="lazy"><div class="qtalent-competitor-points"><ul><li>Personalized career recommendations</li><li>Extensive learning resources</li><li>Interactive career path visualization</li></ul></div><div class="qtalent-competitor-points is-careerbuilder"><ul><li>AI-powered role recommendations</li><li>Skill gap assessment</li><li>Career readiness insights</li></ul></div><div class="qtalent-competitor-points is-glassdoor"><ul><li>Web app, mobile app</li><li>Search millions of jobs from across the web with one click.</li><li>Research salaries to help you negotiate your offer or pay raise.</li><li>Find out what it’s like at a company by reading employee reviews.</li></ul></div></div>',
         qtalentCompetitorTableMarkup,
+      )
+      .replace(
+        /<h2 id="">App Flow<\/h2>[\s\S]*?<figure\b[^>]*>[\s\S]*?<\/figure>/,
+        `<h2 id="">App Flow</h2><p id="">We designed Career Planner so employees can explore paths from their current role or search for a role they have in mind. Each role shows the skills they need, people they can learn from and jobs they can apply for.</p><figure id="" class="qtalent-app-flow-figure w-richtext-figure-type-image w-richtext-align-center" data-rt-type="image" data-rt-align="center"><div id="">${qtalentAppFlowMarkup}</div></figure>`,
       )
       .replace(
         /<h2 id="">Wireframing<\/h2>[\s\S]*?(?=<h2 id="">Moodboard<\/h2>)/,
