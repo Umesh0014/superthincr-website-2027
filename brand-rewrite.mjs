@@ -1412,9 +1412,14 @@ export function applyBranding(
   if (qtalentCasePage) {
     const qtalentProfessionalsCareerNavigatorMarkup = '<figure id="" class="qtalent-professionals-career-navigator w-richtext-figure-type-image w-richtext-align-center" data-rt-type="image" data-rt-align="center"><div id=""><img id="" alt="Career Navigator interface displayed on a laptop" src="/assets/qtalent-career-navigator-laptop-mockup-v1.png?v=1" width="auto" height="auto" loading="lazy"></div></figure>';
     const qtalentProfessionalsLegacyKeepMarkup = '<figure id="" class="qtalent-professionals-legacy-keep w-richtext-figure-type-image w-richtext-align-center" data-rt-type="image" data-rt-align="center"><div class="qtalent-professionals-showcase"><div class="qtalent-professionals-showcase-panel is-back"><img id="" alt="Career Planner role details with jobs, paths, skills, learning and mentors" src="/assets/qtalent-role-details-career-paths-v1.png?v=1" width="auto" height="auto" loading="lazy"></div><div class="qtalent-professionals-showcase-panel is-front"><img id="" alt="Career Navigator with Spotlight roles panel" src="/assets/qtalent-career-navigator-spotlight-roles-v1.png?v=1" width="auto" height="auto" loading="lazy"></div></div></figure>';
+    const qtalentCareerInterestsFramedMarkup = '<div class="qtalent-career-interests-framed"><img class="qtalent-career-interests-background" alt="" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b16ad1c91eab717017dcd8a_6b169c4099ee1641980e1185_66ff892e07e8ff0ad130e13e_3.avif" width="auto" height="auto" loading="lazy"><div class="qtalent-career-interests-screen"><img alt="Career Navigator with My career interests panel" src="/assets/qtalent-career-interests-v1.png?v=1" width="auto" height="auto" loading="lazy"></div></div>';
     branded = branded.replace(
       '<img id="" alt="__wf_reserved_inherit" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b16ad1c91eab717017dcd8a_6b169c4099ee1641980e1185_66ff892e07e8ff0ad130e13e_3.avif" width="auto" height="auto" loading="lazy">',
+      qtalentCareerInterestsFramedMarkup,
+    );
+    branded = branded.replace(
       '<img id="" alt="Career Navigator with My career interests panel" src="/assets/qtalent-career-interests-v1.png?v=1" width="auto" height="auto" loading="lazy">',
+      qtalentCareerInterestsFramedMarkup,
     );
     branded = branded.replace(
       '<img src="/assets/qtalent-career-navigator-laptop-mockup-v1.png?v=1" loading="eager" fetchpriority="high" alt="Career Navigator interface displayed on a laptop" class="cs_subhero-banner">',
@@ -1516,6 +1521,10 @@ export function applyBranding(
 .qtalent-professionals-showcase-panel.is-back{left:-3%;top:8%;width:57%;height:75%;border-radius:0 28px 28px 0}
 .qtalent-professionals-showcase-panel.is-front{left:22%;top:28%;width:80%;height:76%;border-radius:26px 0 0 0}
 .qtalent-professionals-showcase-panel img{display:block!important;width:100%!important;height:auto!important;max-width:none!important;border-radius:0!important}
+.qtalent-career-interests-framed{position:relative;width:100%;aspect-ratio:3244/2032;border-radius:24px;overflow:hidden}
+.qtalent-career-interests-background{display:block!important;width:100%!important;height:100%!important;object-fit:cover}
+.qtalent-career-interests-screen{position:absolute;left:11.35%;top:6.35%;width:77.25%;height:77%;border-radius:34px;overflow:hidden;background:#fff;box-shadow:0 12px 36px rgba(19,43,80,.15)}
+.qtalent-career-interests-screen img{display:block!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;object-position:center top;border-radius:0!important}
 @media(max-width:767px){.qtalent-professionals-showcase-panel.is-back{left:-8%;width:64%}.qtalent-professionals-showcase-panel.is-front{left:18%;width:86%}}
 .cs_fs-results-richtext p strong{font-weight:650}
 @media(max-width:767px){.qtalent-results-heading{padding:0 1.6rem;gap:10px}.qtalent-results-note{max-width:none}}
