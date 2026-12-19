@@ -1427,6 +1427,10 @@ export function applyBranding(
         `<h2 id="">QTalent for professionals</h2><p id="">When the most tricky and demanding part of the project was completed, we switched to QTalent for professionals. We improved the existing UX and redesigned the UI to keep the two solutions aligned.</p>${qtalentProfessionalsCareerNavigatorMarkup}`,
       );
     }
+    branded = branded.replace(
+      /(<figure\b(?=[^>]*qtalent-professionals-career-navigator)[\s\S]*?<\/figure>)(?:<figure\b[\s\S]*?<\/figure>){3}/,
+      '$1',
+    );
     const qtalentCompetitorTableMarkup = `<div class="qtalent-competitor-table" role="table" aria-label="Competitor analysis">
 <div class="qtalent-competitor-table-header" role="row"><div class="qtalent-competitor-header is-name" role="columnheader">Competitors</div><div class="qtalent-competitor-header" role="columnheader">Advantages</div><div class="qtalent-competitor-header" role="columnheader">Disadvantages</div></div>
 <div class="qtalent-competitor-row" role="row"><div class="qtalent-competitor-cell is-name" role="rowheader" data-label="Competitor">LinkedIn Learning</div><div class="qtalent-competitor-cell" role="cell" data-label="Advantages"><ul><li>Personalized career recommendations</li><li>Extensive learning resources</li><li>Interactive career path visualization</li></ul></div><div class="qtalent-competitor-cell" role="cell" data-label="Disadvantages"><ul><li>Limited recommendations for roles with insufficient data</li><li>Internal job visibility requires additional subscriptions</li></ul></div></div>
