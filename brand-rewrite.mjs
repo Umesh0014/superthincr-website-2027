@@ -1410,6 +1410,10 @@ export function applyBranding(
   }
 
   if (qtalentCasePage) {
+    branded = branded.replace(
+      /<img\b(?=[^>]*\bclass="[^\"]*\bcs_subhero-banner\b[^\"]*")[^>]*>/i,
+      '<img src="/assets/qtalent-career-navigator-laptop-mockup-v1.png?v=1" loading="eager" fetchpriority="high" alt="Career Navigator interface displayed on a laptop" class="cs_subhero-banner">',
+    );
     const qtalentCompetitorTableMarkup = `<div class="qtalent-competitor-table" role="table" aria-label="Competitor analysis">
 <div class="qtalent-competitor-table-header" role="row"><div class="qtalent-competitor-header is-name" role="columnheader">Competitors</div><div class="qtalent-competitor-header" role="columnheader">Advantages</div><div class="qtalent-competitor-header" role="columnheader">Disadvantages</div></div>
 <div class="qtalent-competitor-row" role="row"><div class="qtalent-competitor-cell is-name" role="rowheader" data-label="Competitor">LinkedIn Learning</div><div class="qtalent-competitor-cell" role="cell" data-label="Advantages"><ul><li>Personalized career recommendations</li><li>Extensive learning resources</li><li>Interactive career path visualization</li></ul></div><div class="qtalent-competitor-cell" role="cell" data-label="Disadvantages"><ul><li>Limited recommendations for roles with insufficient data</li><li>Internal job visibility requires additional subscriptions</li></ul></div></div>
