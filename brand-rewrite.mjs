@@ -1411,6 +1411,7 @@ export function applyBranding(
 
   if (qtalentCasePage) {
     const qtalentProfessionalsCareerNavigatorMarkup = '<figure id="" class="qtalent-professionals-career-navigator w-richtext-figure-type-image w-richtext-align-center" data-rt-type="image" data-rt-align="center"><div id=""><img id="" alt="Career Navigator interface displayed on a laptop" src="/assets/qtalent-career-navigator-laptop-mockup-v1.png?v=1" width="auto" height="auto" loading="lazy"></div></figure>';
+    const qtalentProfessionalsLegacyKeepMarkup = '<figure id="" class="qtalent-professionals-legacy-keep w-richtext-figure-type-image w-richtext-align-center" data-rt-type="image" data-rt-align="center"><div id=""><img id="" alt="QTalent professional and employer product interfaces" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b16ad1d91eab717017dcdbe_6b169c598d40317eaddbbe0b_66ff901e6ded9927b428236e_3.avif" width="auto" height="auto" loading="lazy"></div></figure>';
     branded = branded.replace(
       '<img src="/assets/qtalent-career-navigator-laptop-mockup-v1.png?v=1" loading="eager" fetchpriority="high" alt="Career Navigator interface displayed on a laptop" class="cs_subhero-banner">',
       '<img src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/66ff888c28d6d9ed75c4f2ed_Frame%201991424797.avif" loading="eager" fetchpriority="high" alt="QTalent recruitment platform displayed on a laptop" class="cs_subhero-banner">',
@@ -1431,6 +1432,12 @@ export function applyBranding(
       /(<figure\b(?=[^>]*qtalent-professionals-career-navigator)[\s\S]*?<\/figure>)(?:<figure\b[\s\S]*?<\/figure>){3}/,
       '$1',
     );
+    if (!branded.includes('qtalent-professionals-legacy-keep')) {
+      branded = branded.replace(
+        qtalentProfessionalsCareerNavigatorMarkup,
+        `${qtalentProfessionalsCareerNavigatorMarkup}${qtalentProfessionalsLegacyKeepMarkup}`,
+      );
+    }
     const qtalentCompetitorTableMarkup = `<div class="qtalent-competitor-table" role="table" aria-label="Competitor analysis">
 <div class="qtalent-competitor-table-header" role="row"><div class="qtalent-competitor-header is-name" role="columnheader">Competitors</div><div class="qtalent-competitor-header" role="columnheader">Advantages</div><div class="qtalent-competitor-header" role="columnheader">Disadvantages</div></div>
 <div class="qtalent-competitor-row" role="row"><div class="qtalent-competitor-cell is-name" role="rowheader" data-label="Competitor">LinkedIn Learning</div><div class="qtalent-competitor-cell" role="cell" data-label="Advantages"><ul><li>Personalized career recommendations</li><li>Extensive learning resources</li><li>Interactive career path visualization</li></ul></div><div class="qtalent-competitor-cell" role="cell" data-label="Disadvantages"><ul><li>Limited recommendations for roles with insufficient data</li><li>Internal job visibility requires additional subscriptions</li></ul></div></div>
@@ -1494,8 +1501,8 @@ export function applyBranding(
 .qtalent-results-heading{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
 .qtalent-results-heading .heading-style-h2{margin:0!important}
 .qtalent-results-note{max-width:320px;margin:0!important;color:#596274!important;font-size:clamp(15px,1.15vw,18px)!important;font-style:italic;font-weight:400!important;line-height:1.45!important}
-.qtalent-professionals-career-navigator,.qtalent-professionals-career-navigator>div,.qtalent-professionals-career-navigator img{border-radius:24px!important;overflow:hidden}
-.qtalent-professionals-career-navigator img{display:block!important;width:100%!important}
+.qtalent-professionals-career-navigator,.qtalent-professionals-career-navigator>div,.qtalent-professionals-career-navigator img,.qtalent-professionals-legacy-keep,.qtalent-professionals-legacy-keep>div,.qtalent-professionals-legacy-keep img{border-radius:24px!important;overflow:hidden}
+.qtalent-professionals-career-navigator img,.qtalent-professionals-legacy-keep img{display:block!important;width:100%!important}
 .cs_fs-results-richtext p strong{font-weight:650}
 @media(max-width:767px){.qtalent-results-heading{padding:0 1.6rem;gap:10px}.qtalent-results-note{max-width:none}}
 </style>`;
