@@ -1410,15 +1410,25 @@ export function applyBranding(
   }
 
   if (qtalentCasePage) {
+    const qtalentCompetitorTableMarkup = `<div class="qtalent-competitor-table" role="table" aria-label="Competitor analysis">
+<div class="qtalent-competitor-table-header" role="row"><div class="qtalent-competitor-header is-name" role="columnheader">Competitors</div><div class="qtalent-competitor-header" role="columnheader">Advantages</div><div class="qtalent-competitor-header" role="columnheader">Disadvantages</div></div>
+<div class="qtalent-competitor-row" role="row"><div class="qtalent-competitor-cell is-name" role="rowheader" data-label="Competitor">LinkedIn Learning</div><div class="qtalent-competitor-cell" role="cell" data-label="Advantages"><ul><li>Personalized career recommendations</li><li>Extensive learning resources</li><li>Interactive career path visualization</li></ul></div><div class="qtalent-competitor-cell" role="cell" data-label="Disadvantages"><ul><li>Limited recommendations for roles with insufficient data</li><li>Internal job visibility requires additional subscriptions</li></ul></div></div>
+<div class="qtalent-competitor-row" role="row"><div class="qtalent-competitor-cell is-name" role="rowheader" data-label="Competitor">SAP SuccessFactors</div><div class="qtalent-competitor-cell" role="cell" data-label="Advantages"><ul><li>AI-powered role recommendations</li><li>Skill gap assessment</li><li>Career readiness insights</li></ul></div><div class="qtalent-competitor-cell" role="cell" data-label="Disadvantages"><ul><li>Recommendations depend on historical employee data</li><li>Unconventional career transitions may be less represented</li></ul></div></div>
+<div class="qtalent-competitor-row" role="row"><div class="qtalent-competitor-cell is-name" role="rowheader" data-label="Competitor">Oracle HCM</div><div class="qtalent-competitor-cell" role="cell" data-label="Advantages"><ul><li>Multiple career progression paths</li><li>Lateral and vertical mobility</li><li>Advanced search and filtering</li></ul></div><div class="qtalent-competitor-cell" role="cell" data-label="Disadvantages"><ul><li>Career paths require dedicated filtering</li><li>Relevance sorting prioritizes recently created paths</li></ul></div></div>
+<div class="qtalent-competitor-row" role="row"><div class="qtalent-competitor-cell is-name" role="rowheader" data-label="Competitor">Lattice</div><div class="qtalent-competitor-cell" role="cell" data-label="Advantages"><ul><li>Structured career tracks</li><li>Competency-based development</li><li>Individual growth plans</li></ul></div><div class="qtalent-competitor-cell" role="cell" data-label="Disadvantages"><ul><li>Visibility depends on assigned permissions</li><li>Career exploration relies on predefined organizational tracks</li></ul></div></div>
+</div>`;
     const qtalentCompetitorPointsStyles = `<style data-superthincr-qtalent-competitor-points>
-.qtalent-competitor-visual{position:relative;overflow:hidden;container-type:inline-size}
-.qtalent-competitor-visual>img{display:block;width:100%;height:auto}
-.qtalent-competitor-points{position:absolute!important;left:20.8%!important;top:15%!important;width:38.7%!important;height:20.5%!important;box-sizing:border-box!important;background:#e8ebf5!important;color:#111!important;display:flex!important;align-items:center!important;text-align:left!important;padding:.45% .6%!important}
-.qtalent-competitor-points.is-careerbuilder{top:36.7%!important;height:19.7%!important}
-.qtalent-competitor-points.is-glassdoor{top:58.4%!important;height:19.7%!important}
-.qtalent-competitor-points ul{box-sizing:border-box!important;margin:0!important;padding-left:8.5%!important;width:100%!important}
-.qtalent-competitor-points li{color:#111!important;margin:0 0 .3%!important;font-size:clamp(4px,1.1cqw,13px)!important;font-weight:500!important;line-height:1.35!important}
-.qtalent-competitor-points.is-careerbuilder li{font-weight:500!important}
+.qtalent-competitor-table{width:100%;color:#111!important;font-size:clamp(14px,1.25vw,18px)!important;line-height:1.45!important}
+.qtalent-competitor-table-header,.qtalent-competitor-row{display:grid;grid-template-columns:20% 38% 42%;gap:4px;margin-bottom:4px}
+.qtalent-competitor-header,.qtalent-competitor-cell{box-sizing:border-box;border-radius:12px;background:#e8ebf5;color:#111!important;font-size:clamp(14px,1.25vw,18px)!important;line-height:1.45!important;padding:clamp(16px,2vw,28px);text-align:left}
+.qtalent-competitor-header{background:#e9ad67;font-weight:600;display:flex;align-items:center}
+.qtalent-competitor-header.is-name{background:#20296b;color:#fff!important}
+.qtalent-competitor-cell{display:flex;align-items:center;min-height:150px}
+.qtalent-competitor-cell.is-name{font-weight:600;font-size:1.05em}
+.qtalent-competitor-cell ul{margin:0!important;padding-left:1.2em!important;width:100%}
+.qtalent-competitor-cell li{color:inherit!important;margin:0 0 .45em!important;font-size:inherit!important;font-weight:500!important;line-height:1.45!important}
+.qtalent-competitor-cell li:last-child{margin-bottom:0!important}
+@media(max-width:767px){.qtalent-competitor-table-header{display:none}.qtalent-competitor-row{grid-template-columns:1fr;gap:4px;margin-bottom:16px}.qtalent-competitor-cell{min-height:0;padding:18px 20px;display:block}.qtalent-competitor-cell:before{content:attr(data-label);display:block;margin-bottom:8px;color:#5b6272;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.qtalent-competitor-cell.is-name{background:#20296b;color:#fff!important;font-size:18px}.qtalent-competitor-cell.is-name:before{color:#bce5ff}}
 </style>`;
     if (branded.includes('data-superthincr-qtalent-competitor-points')) {
       branded = branded.replace(
@@ -1491,6 +1501,10 @@ export function applyBranding(
       .replace(
         '<div class="qtalent-competitor-visual"><img id="" alt="Competitor analysis comparing career development platforms" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b16ad1d91eab717017dcdaf_6b169c4482c53710d0a84e7b_66ff8cb7f4c4f269d4192867_Frame%2525201991424717.avif" width="auto" height="auto" loading="lazy"><div class="qtalent-competitor-points"><ul><li>Personalized career recommendations</li><li>Extensive learning resources</li><li>Interactive career path visualization</li></ul></div><div class="qtalent-competitor-points is-careerbuilder"><ul><li>AI-powered role recommendations</li><li>Skill gap assessment</li><li>Career readiness insights</li></ul></div></div>',
         '<div class="qtalent-competitor-visual"><img id="" alt="Competitor analysis comparing career development platforms" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b16ad1d91eab717017dcdaf_6b169c4482c53710d0a84e7b_66ff8cb7f4c4f269d4192867_Frame%2525201991424717.avif" width="auto" height="auto" loading="lazy"><div class="qtalent-competitor-points"><ul><li>Personalized career recommendations</li><li>Extensive learning resources</li><li>Interactive career path visualization</li></ul></div><div class="qtalent-competitor-points is-careerbuilder"><ul><li>AI-powered role recommendations</li><li>Skill gap assessment</li><li>Career readiness insights</li></ul></div><div class="qtalent-competitor-points is-glassdoor"><ul><li>Web app, mobile app</li><li>Search millions of jobs from across the web with one click.</li><li>Research salaries to help you negotiate your offer or pay raise.</li><li>Find out what it’s like at a company by reading employee reviews.</li></ul></div></div>',
+      )
+      .replace(
+        '<div class="qtalent-competitor-visual"><img id="" alt="Competitor analysis comparing career development platforms" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b16ad1d91eab717017dcdaf_6b169c4482c53710d0a84e7b_66ff8cb7f4c4f269d4192867_Frame%2525201991424717.avif" width="auto" height="auto" loading="lazy"><div class="qtalent-competitor-points"><ul><li>Personalized career recommendations</li><li>Extensive learning resources</li><li>Interactive career path visualization</li></ul></div><div class="qtalent-competitor-points is-careerbuilder"><ul><li>AI-powered role recommendations</li><li>Skill gap assessment</li><li>Career readiness insights</li></ul></div><div class="qtalent-competitor-points is-glassdoor"><ul><li>Web app, mobile app</li><li>Search millions of jobs from across the web with one click.</li><li>Research salaries to help you negotiate your offer or pay raise.</li><li>Find out what it’s like at a company by reading employee reviews.</li></ul></div></div>',
+        qtalentCompetitorTableMarkup,
       )
       .replace(
         /<h2 id="">Wireframing<\/h2>[\s\S]*?(?=<h2 id="">Moodboard<\/h2>)/,
