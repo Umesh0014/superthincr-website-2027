@@ -50,7 +50,7 @@ Point pose(int k,vec2 xy,vec4 rgba,int id,vec4 layoutMap){
     float pulse=.85+.31*cos(angle*21.+2.4*sec)+.17*sin(sec*4.+X*9.+Y*6.);
     float glow=(.032+1.68*rim)*(.32+a.x)*(.2+cos(lat))*pulse*(1.82-1.36*halo)+halo*(.24+.27*a.x);
     float dust=(.32+1.95*pow(a.w,5.))*(.72+.28*sin(4.*sec+b.w*TAU));
-    float mask=smoothstep(1.,1.46,length((p-vec2(720,466))/(mobile?vec2(465,175):vec2(355,151))));
+    float mask=smoothstep(1.,1.46,length((p-vec2(720,466))/(mobile?vec2(512,298):vec2(430,205))));
     color=ramp(.49+.34*X-.46*Y+.13*sin(sec*1.57))*.72*mix(dust,glow,arrive)*mask*(1.+.52*sin(3.14159*arrive))*smoothstep(78.,174.,p.y);
     radius=.50+.27*a.y+.42*free*b.w;
   }else if(k==2 && id%11<3){

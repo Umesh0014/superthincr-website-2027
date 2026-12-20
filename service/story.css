@@ -24,7 +24,7 @@ p {
   margin: 0;
   font-weight: 400;
 }
-h1 {
+.headline {
   font-size: 72px;
   line-height: 1.045;
   letter-spacing: -0.057em;
@@ -69,7 +69,7 @@ button:focus-visible {
 .plan {
   padding: 174px 84px 0;
 }
-.plan h1 {
+.plan .headline {
   text-align: center;
   font-size: 68px;
 }
@@ -141,7 +141,7 @@ button:focus-visible {
   content: '·';
   padding-right: 11px;
 }
-.week h2 {
+.week h3 {
   font-size: 33px;
   letter-spacing: -0.045em;
   margin: 13px 0 8px;
@@ -156,7 +156,7 @@ button:focus-visible {
   text-align: center;
   padding-top: 315px;
 }
-.end h1 {
+.end .headline {
   font-size: 72px;
 }
 .end p {
@@ -167,7 +167,7 @@ button:focus-visible {
   text-align: center;
   padding: 164px 64px 0;
 }
-.intro h1 {
+.intro .headline {
   font-size: 62px;
 }
 .intro p {
@@ -194,7 +194,7 @@ button:focus-visible {
   align-items: center;
   justify-content: space-between;
 }
-.labels h2 {
+.labels h3 {
   font-size: 32px;
   line-height: 1.25;
   letter-spacing: -0.045em;
@@ -250,7 +250,7 @@ button:focus-visible {
   border: 1px solid #e0e1e8;
   color: #181927;
 }
-.bill h2 {
+.bill h3 {
   margin: 0;
   font-size: 29px;
   letter-spacing: -0.04em;
@@ -418,7 +418,7 @@ td .paid {
   text-align: center;
   padding-top: 296px;
 }
-.hero h1 {
+.hero .headline {
   font-size: 78px;
 }
 .hero p {
@@ -456,7 +456,7 @@ td .paid {
 .chaos p {
   color: #cfd0de;
 }
-.problem h1 {
+.problem .headline {
   font-size: 61px;
 }
 .problem .left {
@@ -477,10 +477,10 @@ td .paid {
   width: 151px;
   text-align: center;
 }
-.chaos h1 {
+.chaos .headline {
   font-size: 68px;
 }
-.pivot h1 {
+.pivot .headline {
   font-size: 77px;
 }
 .pivot p {
@@ -490,7 +490,7 @@ td .paid {
   top: 427px;
   width: 440px;
 }
-.demo h1 {
+.demo .headline {
   font-size: 60px;
 }
 .demo .left p {
@@ -560,7 +560,7 @@ td .paid {
   width: 631px;
   top: 471px;
 }
-.dev h1 {
+.dev .headline {
   font-size: 59px;
 }
 .dev .left p {
@@ -619,7 +619,7 @@ td .paid {
   text-align: center;
   padding: 180px 0 0;
 }
-.payoff h1 {
+.payoff .headline {
   font-size: 75px;
 }
 .payoff p {
@@ -629,7 +629,7 @@ td .paid {
 .demo .left {
   top: 332px;
 }
-.demo .left h1 {
+.demo .left .headline {
   font-size: 58px;
 }
 .studio {
@@ -647,30 +647,30 @@ td .paid {
 .chaos p {
   max-width: 575px;
 }
-.pivot h1 {
+.pivot .headline {
   font-size: 73px;
 }
 .problem .left p {
   font-size: 23px;
 }
-.hero h1 {
+.hero .headline {
   font-size: 92px;
   margin-bottom: 38px;
 }
 .hero {
   padding-top: 365px;
 }
-.problem h1 {
+.problem .headline {
   font-size: 66px;
 }
-.chaos h1 {
+.chaos .headline {
   font-size: 62px;
 }
 .build .left {
   top: 446px;
   width: 510px;
 }
-.build h1 {
+.build .headline {
   font-size: 61px;
 }
 .build .left p {
@@ -768,7 +768,7 @@ td .paid {
   top: 124px;
 }
 
-.demo .left h1 {
+.demo .left .headline {
   font-size: 54px;
 }
 .demo .left {
@@ -797,7 +797,7 @@ td .paid {
   color: #fafaff;
   isolation: isolate;
 }
-.queue h1 {
+.queue .headline {
   font-size: 70px;
 }
 .queue p {
@@ -897,7 +897,7 @@ td .paid {
   width: 505px;
   top: 444px;
 }
-.discussion h1 {
+.discussion .headline {
   font-size: 66px;
 }
 .discussion p {
@@ -1039,7 +1039,7 @@ body {
   padding-top: 229px;
   color: #fafafa;
 }
-.end h1 {
+.end .headline {
   letter-spacing: -0.059em;
   font-size: 86px;
   line-height: 1.025;
@@ -1067,70 +1067,4 @@ body {
   width: 46px;
   height: 46px;
   padding: 15px;
-}
-.closing {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  position: absolute;
-  inset: auto 0 0;
-  height: 191px;
-  padding: 0 64px;
-  background: #09090d;
-  border-top: 1px solid #29292f;
-  font-size: 18px;
-  letter-spacing: -0.02em;
-  text-align: left;
-}
-.closing button {
-  padding: 10px 0;
-  color: #ceced6;
-}
-.identity {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 13px;
-}
-.identity .brand {
-  color: #fff;
-  font:
-    400 39px/1.1 Brand,
-    sans-serif;
-  letter-spacing: -0.06em;
-  padding: 0;
-}
-.identity span {
-  font-size: 17px;
-  letter-spacing: -0.018em;
-  color: #a4a5b1;
-}
-.closing nav {
-  display: flex;
-  align-items: center;
-  gap: 38px;
-}
-.closing nav button:hover {
-  color: #fff;
-  text-decoration: underline;
-  text-underline-offset: 6px;
-}
-.closing .toTop {
-  justify-self: end;
-  display: flex;
-  gap: 15px;
-  align-items: center;
-}
-.toTop svg {
-  stroke: currentColor;
-  stroke-width: 1.65;
-  border: 1px solid #494950;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  padding: 11px;
-}
-.toTop:hover svg {
-  background: #fff;
-  color: #09090b;
 }

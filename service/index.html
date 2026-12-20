@@ -8,7 +8,8 @@
       name="description"
       content="Build your first feature with Superthincr in 30 days. Give anyone on your team a way to turn customer requests into working front-end code."
     />
-    <title>Anyone can build. — Superthincr</title>
+    <title>Design System as a Service — Superthincr</title>
+    <link rel="canonical" href="https://service.superthincr.com/" />
     <link rel="preload" href="./assets/brand.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="story.css" />
     <link rel="stylesheet" href="site.css" />
@@ -18,9 +19,9 @@
     <div id="viewport">
       <canvas id="field" aria-hidden="true"></canvas>
       <header>
-        <button class="brand" data-go="top" aria-label="Superthincr home">superthincr</button>
+        <a class="brand" href="https://superthincr.com/" aria-label="Superthincr home">superthincr</a>
         <nav id="navigation" aria-label="Main">
-          <button data-go="demo">Works</button>
+          <a href="https://superthincr.com/work">Works</a>
           <details>
             <summary>Industries</summary>
             <div id="industries">
@@ -28,7 +29,7 @@
             </div>
           </details>
           <button data-go="price">Pricing</button>
-          <button data-go="plan">About</button>
+          <button data-go="faq">About</button>
         </nav>
         <button class="contact call" data-go="call">
           Contact Us <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2H3M14 2V13" /></svg>
@@ -37,17 +38,54 @@
           <span></span><span></span>
         </button>
       </header>
-      <main>
+      <main class="page-main">
         <section id="hero" aria-labelledby="title-hero" class="screen hero">
-          <h1 id="title-hero">Anyone can build.</h1>
-          <button class="call" data-go="faster">
-            See how <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2H3M14 2V13" /></svg>
-          </button>
+          <div class="de-hero_wrapper">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="https://superthincr.com/">Home</a><span aria-hidden="true">/</span>
+              <span aria-current="page">Design System as a Service</span>
+            </nav>
+            <div class="de-hero_box">
+              <h1 id="title-hero" class="headline de-hero_h1">
+                Anyone<br />
+                can build.
+              </h1>
+              <div class="de-hero_aside">
+                <div class="de-hero_tags">
+                  <span
+                    ><svg aria-hidden="true" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="m8 12 3 3 5-6" /></svg
+                    >Free audit</span
+                  >
+                  <span
+                    ><svg aria-hidden="true" viewBox="0 0 24 24">
+                      <rect x="3" y="5" width="18" height="16" rx="3" />
+                      <path d="M8 3v5m8-5v5M3 11h18" /></svg
+                    >30-day guarantee</span
+                  >
+                </div>
+                <p class="de-hero_desc">
+                  Describe a feature. Get working front-end code your engineers can ship.
+                </p>
+                <div class="de-hero_btns">
+                  <button class="call" data-go="call">
+                    Book a free audit
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2H3M14 2V13" /></svg>
+                  </button>
+                  <button class="secondary" data-go="faster">
+                    See how <span aria-hidden="true">↓</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
         </section>
 
         <section id="problem" aria-labelledby="title-problem" inert class="screen problem">
           <div class="left">
-            <h1 id="title-problem">You know<br />what to fix.</h1>
+            <div class="eyebrow">Problem</div>
+            <h2 class="headline" id="title-problem">You know<br />what to fix.</h2>
             <p>A customer asks for a small change.<br />All you can do is open a ticket.</p>
           </div>
           <div class="discussionPanel requestPanel">
@@ -76,7 +114,7 @@
 
         <section id="discussion" aria-labelledby="title-discussion" inert class="screen discussion">
           <div class="left">
-            <h1 id="title-discussion">One change.<br />Five people.</h1>
+            <h2 class="headline" id="title-discussion">One change.<br />Five people.</h2>
             <p>Each handoff starts another discussion.<br />A week goes by. Still no code.</p>
           </div>
 
@@ -110,7 +148,7 @@
 
         <section id="queue" aria-labelledby="title-queue" inert class="screen queue">
           <div class="left">
-            <h1 id="title-queue">Six months<br />in the queue.</h1>
+            <h2 class="headline" id="title-queue">Six months<br />in the queue.</h2>
             <p>Every request waits on the same team.<br />Small changes pile up.</p>
           </div>
 
@@ -126,14 +164,15 @@
 
         <section id="chaos" aria-labelledby="title-chaos" inert class="screen chaos">
           <div class="left">
-            <h1 id="title-chaos">Customers wait.<br />Teams slow down.</h1>
+            <h2 class="headline" id="title-chaos">Customers wait.<br />Teams slow down.</h2>
             <p>Customers keep doing the work by hand.<br />Your team keeps answering “Any update?”</p>
           </div>
         </section>
 
         <section id="pivot" aria-labelledby="title-pivot" inert class="screen pivot">
           <div class="left">
-            <h1 id="title-pivot">Describe it.<br />Get code.</h1>
+            <div class="eyebrow">Solution</div>
+            <h2 class="headline" id="title-pivot">Describe it.<br />Get code.</h2>
             <p>
               Anyone on your team can describe a change. <br />The system uses your components to build
               <br />a working front end your engineers can ship.
@@ -143,7 +182,7 @@
 
         <section id="team" aria-labelledby="title-team" inert class="screen build joint">
           <div class="left">
-            <h1 id="title-team">We build your <br />first feature<br />together.</h1>
+            <h2 class="headline" id="title-team">We build your <br />first feature<br />together.</h2>
             <p>
               We help your team turn a customer <br />request into working front-end code <br />using your
               own components.
@@ -161,7 +200,7 @@
             <div class="prompt"><i>✦</i>Show only unpaid invoices past their due date.</div>
             <div class="bill">
               <div class="topline">
-                <h2>Invoices</h2>
+                <h3>Invoices</h3>
                 <span class="stamp">Today · Dec 21, 2026</span>
               </div>
               <div class="opts">
@@ -188,7 +227,7 @@
 
         <section id="demo" aria-labelledby="title-demo" inert class="screen demo">
           <div class="left">
-            <h1 id="title-demo">Let your customer<br />try it first.</h1>
+            <h2 class="headline" id="title-demo">Let your customer<br />try it first.</h2>
             <p>Let customers compare both versions <br />before engineering starts integration.</p>
           </div>
           <div class="studio">
@@ -205,7 +244,7 @@
             <div class="prompt"><i>✦</i><span id="promptText"></span></div>
             <div class="bill">
               <div class="topline">
-                <h2>Invoices</h2>
+                <h3>Invoices</h3>
                 <span class="stamp">Today · Dec 21, 2026</span>
               </div>
               <div class="opts">
@@ -232,7 +271,7 @@
 
         <section id="solo" aria-labelledby="title-solo" inert class="screen build solo">
           <div class="left">
-            <h1 id="title-solo">Your team builds<br />the next one.</h1>
+            <h2 class="headline" id="title-solo">Your team builds<br />the next one.</h2>
             <p>
               Anyone on your team can describe <br />the next change and get working code <br />without our
               help.
@@ -253,7 +292,7 @@
             </div>
             <div class="bill">
               <div class="topline">
-                <h2>Invoices</h2>
+                <h3>Invoices</h3>
                 <span class="stamp">Today · Dec 21, 2026</span>
               </div>
               <div class="summary" id="summary">
@@ -284,7 +323,7 @@
 
         <section id="dev" aria-labelledby="title-dev" inert class="screen dev">
           <div class="left">
-            <h1 id="title-dev">Give your engineers <br />a working front end.</h1>
+            <h2 class="headline" id="title-dev">Give your engineers <br />a working front end.</h2>
             <p>
               They review the code, connect live data and test. <br />They can ship without rebuilding the
               screen.
@@ -305,39 +344,41 @@
         </section>
 
         <section id="payoff" aria-labelledby="title-payoff" inert class="screen payoff">
-          <h1 id="title-payoff">The next feature starts <br />with working code.</h1>
+          <div class="eyebrow">The outcome</div>
+          <h2 class="headline" id="title-payoff">The next feature starts <br />with working code.</h2>
           <p>Ship sooner. Or use the time to improve it.</p>
         </section>
 
         <section id="plan" aria-labelledby="title-plan" inert class="screen plan">
-          <h1 id="title-plan">Four weeks. One working system.</h1>
+          <div class="eyebrow">How it works</div>
+          <h2 class="headline" id="title-plan">Four weeks. One working system.</h2>
           <p>Build the first feature with us. Leave with a system the whole team can use.</p>
           <div class="weeks">
             <article class="week">
               <div class="module" aria-hidden="true"></div>
               <div class="dates">Week 1 <span data-week="0"></span></div>
-              <h2>Free audit</h2>
+              <h3>Free audit</h3>
               <p>We find where your team loses time and pick one feature to try.</p>
             </article>
 
             <article class="week">
               <div class="module" aria-hidden="true"></div>
               <div class="dates">Week 2 <span data-week="1"></span></div>
-              <h2>Proof</h2>
+              <h3>Proof</h3>
               <p>We turn your request into a working demo you can test with a customer.</p>
             </article>
 
             <article class="week">
               <div class="module" aria-hidden="true"></div>
               <div class="dates">Week 3 <span data-week="2"></span></div>
-              <h2>Build</h2>
+              <h3>Build</h3>
               <p>We build your first feature together using components your team can reuse.</p>
             </article>
 
             <article class="week">
               <div class="module" aria-hidden="true"></div>
               <div class="dates">Week 4 <span data-week="3"></span></div>
-              <h2>Test & train</h2>
+              <h3>Test & train</h3>
               <p>We test the feature and train your team to build the next one on their own.</p>
             </article>
           </div>
@@ -345,13 +386,14 @@
 
         <section id="pricing" aria-labelledby="title-pricing" inert class="screen pricing">
           <div class="intro">
-            <h1 id="title-pricing">Start with a free audit.</h1>
+            <div class="eyebrow">Pricing</div>
+            <h2 class="headline" id="title-pricing">Start with a free audit.</h2>
             <p>In week 1, we find where your team loses time. You decide whether to continue.</p>
           </div>
           <div class="cards">
             <article class="card">
               <div class="labels">
-                <h2>Proof sprint</h2>
+                <h3>Proof sprint</h3>
                 <small>Week 2</small>
               </div>
               <div class="amount">$3,500</div>
@@ -360,7 +402,7 @@
 
             <article class="card">
               <div class="labels">
-                <h2>Build, test & train</h2>
+                <h3>Build, test & train</h3>
                 <small>Weeks 3–4</small>
               </div>
               <div class="amount">$15,500</div>
@@ -376,32 +418,80 @@
           </button>
         </section>
 
+        <section id="faq" class="screen faq" aria-labelledby="title-faq" inert>
+          <div class="de-section_head">
+            <div class="eyebrow">FAQ</div>
+            <h2 class="headline" id="title-faq">About the system</h2>
+          </div>
+          <div class="questions">
+            <details name="questions" open>
+              <summary>Who can build a feature?</summary>
+              <p>
+                Anyone on your team who can describe what a customer needs. We build the first feature
+                together and teach your team to build the next one.
+              </p>
+            </details>
+            <details name="questions">
+              <summary>What does engineering receive?</summary>
+              <p>
+                A working front end built from your components. Your engineers review the code, connect live
+                data, test and release it.
+              </p>
+            </details>
+            <details name="questions">
+              <summary>What happens after the free audit?</summary>
+              <p>
+                You choose whether to continue. The proof sprint costs $3,500. Building, testing and
+                training cost $15,500, for a total of $19,000.
+              </p>
+            </details>
+            <details name="questions">
+              <summary>What if we miss the 30-day deadline?</summary>
+              <p>We keep working for free until your first feature ships.</p>
+            </details>
+          </div>
+        </section>
+
         <section id="offer" aria-labelledby="title-offer" inert class="screen end">
-          <h1 id="title-offer">
+          <h2 class="headline" id="title-offer">
             Start <span data-start>today</span>.<br />Ship by <span data-end></span>.
-          </h1>
+          </h2>
           <p>Ship your first feature in 30 days or we work free until you do.</p>
           <button class="call" data-go="call">
             Book a free audit
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2H3M14 2V13" /></svg>
           </button>
           <footer class="closing">
-            <div class="identity">
-              <button class="brand" data-go="top" aria-label="Superthincr home">superthincr</button
-              ><span>Design System as a Service</span>
+            <div class="footer-top">
+              <div class="identity">
+                <a class="brand" href="https://superthincr.com/">superthincr</a>
+                <a href="mailto:hello@superthincr.com">hello@superthincr.com ↗</a>
+              </div>
+              <nav aria-label="Service">
+                <h3>Service</h3>
+                <button data-go="system">How it works</button>
+                <button data-go="demo">Product demo</button>
+                <button data-go="plan">Four-week plan</button>
+              </nav>
+              <nav aria-label="Get started">
+                <h3>Get started</h3>
+                <button data-go="price">Pricing</button>
+                <button data-go="faq">FAQ</button>
+                <button data-go="call">Free audit</button>
+              </nav>
+              <nav aria-label="Superthincr">
+                <h3>Superthincr</h3>
+                <a href="https://superthincr.com/work">Works</a>
+                <a href="https://superthincr.com/#services">Services</a>
+                <a href="https://superthincr.com/book">Book a call ↗</a>
+              </nav>
             </div>
-            <nav aria-label="Service">
-              <button data-go="system">How it works</button>
-              <button data-go="demo">Product demo</button>
-              <button data-go="plan">Four-week plan</button>
-              <button data-go="price">Pricing</button>
-            </nav>
-            <button class="toTop" data-go="top">
-              Back to top
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-                <path d="M12 21V3M4.5 10.5 12 3l7.5 7.5" />
-              </svg>
-            </button>
+            <div class="footer-bottom">
+              <span>© Superthincr</span>
+              <a href="https://superthincr.com/legal/privacy">Privacy</a>
+              <a href="https://superthincr.com/legal/terms">Terms</a>
+              <button class="toTop" data-go="top">Back to top ↑</button>
+            </div>
           </footer>
         </section>
       </main>
@@ -425,7 +515,9 @@
       <p class="deadline">Ship by <span data-end></span></p>
       <a class="call" id="request" href="mailto:hello@superthincr.com">Email audit request ↗</a>
       <button id="copy">Copy request</button>
-      <small id="copyStatus" role="status">Send to hello@superthincr.com. We’ll confirm availability by email.</small>
+      <small id="copyStatus" role="status"
+        >Send to hello@superthincr.com. We’ll confirm availability by email.</small
+      >
     </dialog>
     <dialog id="industry" aria-labelledby="industryTitle">
       <div class="dialogHead">

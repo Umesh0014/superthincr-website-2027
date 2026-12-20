@@ -168,12 +168,6 @@ header .contact svg {
 #menu {
   display: none;
 }
-.closing {
-  left: calc(-1 * var(--bleed));
-  right: calc(-1 * var(--bleed));
-  bottom: calc(-1 * var(--bottom));
-  padding-inline: calc(64px + var(--bleed));
-}
 dialog {
   color: #141622;
   border: 0;
@@ -316,7 +310,7 @@ dialog .call {
 .mobile .hero {
   padding-top: 364px;
 }
-.mobile .hero h1 {
+.mobile .hero .headline {
   font-size: 46px;
   margin: 0 auto 30px;
   max-width: 384px;
@@ -339,8 +333,8 @@ dialog .call {
   width: 386px;
   transform: none;
 }
-.mobile .left h1,
-.mobile .demo .left h1 {
+.mobile .left .headline,
+.mobile .demo .left .headline {
   font-size: 44px;
 }
 .mobile .left p,
@@ -452,8 +446,8 @@ dialog .call {
 .mobile .dev p br {
   display: none;
 }
-.mobile .pivot h1,
-.mobile .chaos h1 {
+.mobile .pivot .headline,
+.mobile .chaos .headline {
   font-size: 51px;
 }
 .mobile .screen.build .left,
@@ -461,12 +455,12 @@ dialog .call {
 .mobile .screen.dev .left {
   top: 87px;
 }
-.mobile .build .left h1,
-.mobile .dev .left h1,
-.mobile .demo .left h1 {
+.mobile .build .left .headline,
+.mobile .dev .left .headline,
+.mobile .demo .left .headline {
   font-size: 37px;
 }
-.mobile .joint .left h1 br:first-child {
+.mobile .joint .left .headline br:first-child {
   display: none;
 }
 .mobile .build .left p,
@@ -506,7 +500,7 @@ dialog .call {
 .mobile .demo .topline {
   padding: 10px 14px 6px;
 }
-.mobile .bill h2 {
+.mobile .bill h3 {
   font-size: 21px;
 }
 .mobile .stamp {
@@ -621,7 +615,7 @@ dialog .call {
 .mobile .payoff {
   padding: 190px 20px 0;
 }
-.mobile .payoff h1 {
+.mobile .payoff .headline {
   font-size: 46px;
 }
 .mobile .payoff p {
@@ -632,8 +626,8 @@ dialog .call {
 .mobile .pricing {
   padding: 98px 18px 0;
 }
-.mobile .plan h1,
-.mobile .pricing h1 {
+.mobile .plan .headline,
+.mobile .pricing .headline {
   font-size: 43px;
 }
 .mobile .plan > p,
@@ -663,7 +657,7 @@ dialog .call {
 .mobile .dates span:before {
   padding-right: 4px;
 }
-.mobile .week h2 {
+.mobile .week h3 {
   font-size: 25px;
   margin: 4px 0;
 }
@@ -680,7 +674,7 @@ dialog .call {
   border-radius: 20px;
   padding: 20px 22px;
 }
-.mobile .labels h2 {
+.mobile .labels h3 {
   font-size: 23px;
 }
 .mobile .labels small {
@@ -709,45 +703,12 @@ dialog .call {
 .mobile .end {
   padding: 189px 16px 0;
 }
-.mobile .end h1 {
+.mobile .end .headline {
   font-size: 44px;
 }
 .mobile .end p {
   max-width: 335px;
   margin: 22px auto 28px;
-}
-.mobile .closing {
-  height: 290px;
-  padding: 32px calc(22px + var(--bleed));
-  grid-template-columns: 1fr auto;
-  gap: 16px;
-}
-.mobile .identity {
-  gap: 9px;
-}
-.mobile .identity .brand {
-  font-size: 30px;
-}
-.mobile .identity span,
-.mobile .toTop {
-  font-size: 14px;
-}
-.mobile .toTop {
-  gap: 7px;
-}
-.mobile .toTop svg {
-  height: 33px;
-  width: 33px;
-  padding: 7px;
-}
-.mobile .closing nav {
-  grid-area: 2/1/3/3;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px;
-}
-.mobile .closing nav button {
-  text-align: left;
 }
 .mobile .build .left p,
 .mobile .demo .left p,
@@ -771,11 +732,11 @@ dialog .call {
 .mobile .solo .bill:has(tr:nth-child(4)) .summary strong {
   font-size: 19px;
 }
-.mobile .payoff h1 {
+.mobile .payoff .headline {
   font-size: 42px;
   text-wrap: balance;
 }
-.mobile .payoff h1 br {
+.mobile .payoff .headline br {
   display: none;
 }
 .mobile .screen.demo .studio {
@@ -809,4 +770,480 @@ dialog .call {
 }
 #copy:hover {
   text-decoration: underline;
+}
+
+/* Superthincr 2027 service template */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+header nav a:hover,
+.breadcrumbs a:hover,
+.closing a:hover,
+.closing button:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.screen .headline,
+.breadcrumbs,
+.eyebrow,
+.de-hero_aside,
+.closing,
+.dates,
+.week h3,
+.card h3,
+.questions summary {
+  font-family: Brand, Arial, sans-serif;
+  font-weight: 400;
+}
+.screen .headline {
+  letter-spacing: -0.056em;
+  line-height: 1.13;
+}
+.screen .left .headline {
+  font-size: 57px;
+}
+.screen .left {
+  left: 92px;
+}
+.screen .left p {
+  margin-left: 0;
+}
+.screen.demo .left .headline {
+  font-size: 48px;
+}
+.screen.dev .left .headline {
+  font-size: 53px;
+}
+.screen.build .left .headline {
+  font-size: 54px;
+}
+.screen.pivot .left .headline {
+  font-size: 72px;
+}
+.screen.hero {
+  padding: 0;
+  display: grid;
+  place-items: center;
+  text-align: left;
+}
+.de-hero_wrapper {
+  width: 1010px;
+  transform: translateY(15px);
+}
+.breadcrumbs {
+  display: flex;
+  gap: 13px;
+  color: #b6b6c4;
+  font-size: 16px;
+  letter-spacing: -0.025em;
+  align-items: center;
+  margin-bottom: 44px;
+}
+.breadcrumbs a {
+  color: white;
+}
+.de-hero_box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+.hero .de-hero_h1 {
+  font-size: 92px;
+  line-height: 1.085;
+  margin: 0;
+}
+.de-hero_aside {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  letter-spacing: -0.03em;
+}
+.de-hero_tags {
+  display: flex;
+  gap: 25px;
+  font-size: 16px;
+}
+.de-hero_tags span,
+.de-hero_btns,
+.secondary {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.de-hero_tags svg {
+  width: 21px;
+  fill: none;
+  stroke: #a6b1ff;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.de-hero_tags span + span svg {
+  stroke: #ffa585;
+}
+.hero .de-hero_desc {
+  color: #f2f2f6;
+  border-top: 1px solid #ffffff45;
+  margin: 0;
+  padding-top: 16px;
+  font-size: 23px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.de-hero_btns {
+  margin-top: 8px;
+  gap: 18px;
+}
+.de-hero_btns .call,
+.secondary {
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+.secondary {
+  justify-content: center;
+  border: 1px solid #767687;
+  border-radius: 40px;
+  height: 62px;
+  padding: 0 24px;
+}
+.secondary:hover {
+  background: #ffffff20;
+}
+.secondary span {
+  font-size: 22px;
+  line-height: 1;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+.eyebrow:before {
+  content: '';
+  width: 22px;
+  height: 22px;
+  background: linear-gradient(135deg, #d9d3ff, #705fff 60%, #6ab4ff);
+  clip-path: polygon(
+    50% 0,
+    58% 28%,
+    70% 40%,
+    100% 50%,
+    70% 60%,
+    58% 72%,
+    50% 100%,
+    42% 72%,
+    30% 60%,
+    0 50%,
+    30% 40%,
+    42% 28%
+  );
+}
+.left .eyebrow {
+  justify-content: flex-start;
+}
+.plan {
+  padding-top: 140px;
+}
+.plan .headline,
+.pricing .headline,
+.faq .headline {
+  font-size: 57px;
+}
+.pricing {
+  padding-top: 133px;
+}
+.payoff .headline {
+  font-size: 65px;
+}
+.week h3,
+.card .labels h3 {
+  font-size: 29px;
+}
+.dates {
+  font-size: 16px;
+}
+.faq {
+  padding: 156px 185px 0;
+}
+.de-section_head {
+  text-align: center;
+  margin-bottom: 54px;
+}
+.questions {
+  display: grid;
+  gap: 14px;
+  max-width: 945px;
+  margin: auto;
+}
+.questions details {
+  border: 1px solid #e1e2ea;
+  border-radius: 20px;
+  background: white;
+  padding: 0 32px;
+}
+.questions summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 23px;
+  padding: 24px 0;
+  letter-spacing: -0.035em;
+}
+.questions summary:after {
+  content: '+';
+  display: grid;
+  place-items: center;
+  transform: none;
+  border: none;
+  background: #f2f3fa;
+  border-radius: 50%;
+  height: 38px;
+  width: 38px;
+  flex-shrink: 0;
+  font: 26px/1 Arial;
+  color: #3b4260;
+}
+.questions details[open] summary:after {
+  content: '−';
+  background: #101116;
+  color: white;
+}
+.questions p {
+  padding: 0 60px 28px 0;
+  font-size: 21px;
+  line-height: 1.45;
+}
+.screen.end {
+  padding-top: 158px;
+}
+.end .headline {
+  font-size: 74px;
+}
+.end p {
+  margin: 23px 0 32px;
+}
+.closing {
+  position: absolute;
+  bottom: calc(-1 * var(--bottom));
+  left: calc(-1 * var(--bleed));
+  right: calc(-1 * var(--bleed));
+  text-align: left;
+  border-top: 1px solid #2c2c36;
+  background: #09090d;
+  padding: 44px calc(95px + var(--bleed)) 24px;
+  color: #d5d5dc;
+  font-size: 16px;
+  letter-spacing: -0.026em;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 2.35fr 1fr 1fr 1fr;
+  gap: 44px;
+  padding-bottom: 32px;
+}
+.closing nav,
+.identity {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+.closing h3 {
+  font-size: 15px;
+  color: #a4a4af;
+  margin-bottom: 11px;
+}
+.closing button,
+.closing a {
+  padding: 5px 0;
+}
+.identity .brand {
+  font-size: 43px;
+  color: white;
+  letter-spacing: -0.065em;
+  line-height: 1.05;
+  margin-bottom: 14px;
+}
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  border-top: 1px solid #2c2c36;
+  padding-top: 17px;
+  color: #afafbb;
+  font-size: 14px;
+}
+.toTop {
+  margin-left: auto;
+  color: #fff;
+}
+
+.mobile .de-hero_wrapper {
+  width: 352px;
+  transform: translateY(0);
+}
+.mobile .de-hero_box {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.mobile .breadcrumbs {
+  font-size: 14px;
+  gap: 10px;
+  margin-bottom: 31px;
+}
+.mobile .hero .de-hero_h1 {
+  font-size: 64px;
+  margin: 0;
+}
+.mobile .de-hero_tags {
+  gap: 20px;
+  font-size: 14px;
+}
+.mobile .de-hero_tags span {
+  gap: 7px;
+}
+.mobile .de-hero_tags svg {
+  width: 18px;
+}
+.mobile .hero .de-hero_desc {
+  font-size: 19px;
+}
+.mobile .de-hero_aside {
+  gap: 12px;
+}
+.mobile .de-hero_btns {
+  gap: 12px;
+}
+.mobile .de-hero_btns .call,
+.mobile .secondary {
+  font-size: 15px;
+  height: 52px;
+  gap: 10px;
+  padding-inline: 17px;
+}
+.mobile .de-hero_btns .call {
+  padding-right: 7px;
+}
+.mobile .screen .left {
+  left: 22px;
+}
+.mobile .screen .left .headline {
+  font-size: 40px;
+}
+.mobile .screen.build .left .headline,
+.mobile .screen.dev .left .headline,
+.mobile .screen.demo .left .headline {
+  font-size: 32px;
+}
+.mobile .screen .eyebrow {
+  font-size: 15px;
+  margin-bottom: 10px;
+  gap: 7px;
+}
+.mobile .eyebrow:before {
+  width: 17px;
+  height: 17px;
+}
+.mobile .problem .left {
+  top: 85px;
+}
+.mobile .problem .left .headline {
+  font-size: 37px;
+}
+.mobile .problem .discussionPanel {
+  top: 297px;
+}
+.mobile .plan,
+.mobile .pricing {
+  padding-top: 87px;
+}
+.mobile .screen.plan .headline,
+.mobile .screen.pricing .headline {
+  font-size: 34px;
+}
+.mobile .screen.plan > p,
+.mobile .screen.pricing .intro p {
+  font-size: 17px;
+  margin-top: 10px;
+}
+.mobile .dates {
+  font-size: 12px;
+}
+.mobile .week h3,
+.mobile .card .labels h3 {
+  font-size: 21px;
+}
+.mobile .payoff .headline {
+  font-size: 37px;
+}
+.mobile .faq {
+  padding: 112px 17px 0;
+}
+.mobile .faq .headline {
+  font-size: 36px;
+}
+.mobile .de-section_head {
+  margin-bottom: 42px;
+}
+.mobile .questions details {
+  padding: 0 18px;
+  border-radius: 16px;
+}
+.mobile .questions summary {
+  padding: 19px 0;
+  font-size: 18px;
+  gap: 7px;
+}
+.mobile .questions summary:after {
+  width: 32px;
+  height: 32px;
+  font-size: 22px;
+}
+.mobile .questions p {
+  font-size: 17px;
+  padding: 0 8px 18px 0;
+}
+.mobile .screen.end {
+  padding: 137px 12px 0;
+}
+.mobile .end .headline {
+  font-size: 38px;
+}
+.mobile .end p {
+  margin: 20px auto 24px;
+}
+.mobile .closing {
+  padding: 28px calc(21px + var(--bleed)) 18px;
+  font-size: 14px;
+}
+.mobile .footer-top {
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 25px 10px;
+  padding-bottom: 24px;
+}
+.mobile .identity {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+.mobile .identity .brand {
+  font-size: 27px;
+  margin: 0;
+}
+.mobile .closing h3 {
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+.mobile .footer-bottom {
+  font-size: 13px;
+  gap: 14px;
 }

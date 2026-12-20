@@ -9,6 +9,7 @@ const header = document.querySelector('header');
 const root = document.documentElement;
 const main = document.querySelector('main');
 const last = screens.length - 1;
+const faq = screens.indexOf($('faq'));
 const clamp = (v, max = 1) => Math.max(0, Math.min(max, v));
 const ease = (x) => clamp(x) ** 2 * (3 - 2 * clamp(x));
 let layout,
@@ -47,7 +48,7 @@ function resize() {
     maps[k] = [left + scale * (cx - sx * x), top + scale * (cy - sy * y), scale * sx, scale * sy];
   }
   if (mobile) {
-    place(0, 720, 495, 215, 440, 0.384, 0.79);
+    place(0, 720, 495, 215, 440, 0.446, 0.85);
     place(1, 991, 687, 215, 680, 0.84);
     place(2, 991, 696, 215, 696, 0.525);
     place(3, 990, 330, 215, 417, 0.6);
@@ -60,7 +61,7 @@ function resize() {
     place(10, 720, 579, 215, 480, w / scale / 1440, 0.97);
     place(11, 0, 0, 0, 0, 0.61);
   } else {
-    place(0, 720, 495, 720, 495, Math.min(1.22, w / scale / 1440), 1);
+    place(0, 720, 495, 720, 495, Math.min(1.36, (1.23 * w) / scale / 1440), 1);
     place(10, 720, 579, 720, 579, w / scale / 1440, 1 + top / (321 * scale));
   }
   layout = { w, h, mobile, scale, maps };
@@ -97,8 +98,8 @@ function render(now) {
       });
       main.setAttribute('data-current', screens[index].id);
     }
-    const wave = k === 4 || k === 12;
-    const light = k === 4 ? f > 0.56 : k === 12 ? f < 0.56 : k >= 5 && k < 13;
+    const wave = k === 4 || k === faq;
+    const light = k === 4 ? f > 0.56 : k === faq ? f < 0.56 : k >= 5 && k <= faq;
     header.classList.toggle('light', light);
     $('viewport').style.backgroundColor = light ? '#f9f9fb' : '#020205';
     for (let i = 0; i <= last; i++) {
@@ -117,7 +118,16 @@ function render(now) {
     }
   }
   const elapsed = (now - start) / 1000;
-  if (draw) draw({ k, f, layout, still, time: still ? 0 : elapsed, entry: elapsed + part * 3 });
+  // Pricing and FAQ share a paper background. Start the last wave at the offer.
+  if (draw)
+    draw({
+      k: k >= faq ? k - 1 : k,
+      f: k === faq - 1 ? 0 : f,
+      layout,
+      still,
+      time: still ? 0 : elapsed,
+      entry: elapsed + part * 3,
+    });
   dirty = false;
   if ((!still && k < 12) || (Math.abs(position - target) > 0.0001 && !still)) wake();
 }
@@ -172,7 +182,7 @@ for (const name of ['touchend', 'touchcancel'])
 addEventListener('resize', resize);
 reduce.addEventListener('change', wake);
 document.addEventListener('visibilitychange', wake);
-const details = document.querySelector('details');
+const details = document.querySelector('header details');
 const menu = $('menu');
 function closeMenu() {
   details.open = false;
@@ -188,6 +198,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeMenu();
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === ' ' && e.target.closest('button,summary,a')) return;
+  if (e.key === 'End' || e.key === 'Home') e.target.blur();
   const n = Math.round(target);
   const keys = {
     ArrowDown: n + 1,
