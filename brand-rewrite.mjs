@@ -314,6 +314,40 @@ document.addEventListener('DOMContentLoaded',function(){
 </script>
 <script src="/assets/sinta-hero-shader.js?v=1" defer data-superthincr-sinta-shader></script>`;
 
+const qtalentLiquidMetalRuntimeMarkup = `
+<style data-superthincr-qtalent-liquid-metal-runtime>
+.superthincr-qtalent-case .cs_section-hero {
+  background: #1a1a1a;
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+}
+.superthincr-qtalent-case .cs_section-hero::after,
+.superthincr-qtalent-case .cs_section-hero-bg {
+  display: none !important;
+}
+.superthincr-qtalent-case .qtalent-liquid-metal-canvas {
+  display: block;
+  height: 100%;
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+  z-index: 0;
+}
+.superthincr-qtalent-case .cs_section-hero > .cs-container-l,
+.superthincr-qtalent-case .cs_hero-content {
+  position: relative;
+  z-index: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .superthincr-qtalent-case .qtalent-liquid-metal-canvas {
+    pointer-events: none;
+  }
+}
+</style>
+<script src="/assets/qtalent-liquid-metal-hero.js?v=1" defer data-superthincr-qtalent-liquid-metal-runtime></script>`;
+
 const gradworkCaseGradientStyles = `
 <style data-superthincr-gradwork-gradient>
 .superthincr-gradwork-case .cs_section-hero {
@@ -1410,6 +1444,14 @@ export function applyBranding(
   }
 
   if (qtalentCasePage) {
+    branded = branded.replace(
+      /<body class="([^"]*)">/,
+      function addQTalentCaseClass(match, classes) {
+        return classes.includes('superthincr-qtalent-case')
+          ? match
+          : `<body class="${classes} superthincr-qtalent-case">`;
+      },
+    );
     const qtalentProfessionalsCareerNavigatorMarkup = '<figure id="" class="qtalent-professionals-career-navigator w-richtext-figure-type-image w-richtext-align-center" data-rt-type="image" data-rt-align="center"><div id=""><img id="" alt="Career Navigator interface displayed on a laptop" src="/assets/qtalent-career-navigator-laptop-mockup-v1.png?v=1" width="auto" height="auto" loading="lazy"></div></figure>';
     const qtalentProfessionalsLegacyKeepMarkup = '<figure id="" class="qtalent-professionals-legacy-keep w-richtext-figure-type-image w-richtext-align-center" data-rt-type="image" data-rt-align="center"><div class="qtalent-professionals-showcase"><div class="qtalent-professionals-showcase-panel is-back"><img id="" alt="Career Planner role details with jobs, paths, skills, learning and mentors" src="/assets/qtalent-role-details-career-paths-v1.png?v=1" width="auto" height="auto" loading="lazy"></div><div class="qtalent-professionals-showcase-panel is-front"><img id="" alt="Career Navigator with Spotlight roles panel" src="/assets/qtalent-career-navigator-spotlight-roles-v1.png?v=1" width="auto" height="auto" loading="lazy"></div></div></figure>';
     const qtalentCareerInterestsFramedMarkup = '<div class="qtalent-career-interests-framed"><img class="qtalent-career-interests-background" alt="" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/6b16ad1c91eab717017dcd8a_6b169c4099ee1641980e1185_66ff892e07e8ff0ad130e13e_3.avif" width="auto" height="auto" loading="lazy"><div class="qtalent-career-interests-screen"><img alt="Career Navigator with My career interests panel" src="/assets/qtalent-career-interests-v1.png?v=1" width="auto" height="auto" loading="lazy"></div></div>';
@@ -1802,6 +1844,17 @@ export function applyBranding(
       );
     } else {
       branded = branded.replace('</body>', `${sintaCaseRuntimeMarkup}</body>`);
+    }
+  }
+
+  if (qtalentCasePage) {
+    if (branded.includes('data-superthincr-qtalent-liquid-metal-runtime')) {
+      branded = branded.replace(
+        /<style data-superthincr-qtalent-liquid-metal-runtime>[\s\S]*?<\/style>\s*<script[^>]*data-superthincr-qtalent-liquid-metal-runtime[^>]*><\/script>/,
+        qtalentLiquidMetalRuntimeMarkup.trim(),
+      );
+    } else {
+      branded = branded.replace('</body>', `${qtalentLiquidMetalRuntimeMarkup}</body>`);
     }
   }
 
