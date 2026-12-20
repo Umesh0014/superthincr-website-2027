@@ -1504,7 +1504,8 @@ export function applyBranding(
     const qtalentLegacyHeroDesktopMarkup = '<div class="cs_subhero-banner qtalent-hero-desktop-mockup"><img class="qtalent-hero-desktop-background" src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/66ff888c28d6d9ed75c4f2ed_Frame%201991424797.avif" alt="" loading="eager" fetchpriority="high"><div class="qtalent-hero-desktop-screen"><img src="/assets/qtalent-career-navigator-hero-screen-v1.png?v=1" alt="Career Navigator interface displayed on a desktop monitor" loading="eager" fetchpriority="high"></div></div>';
     const qtalentPreviousHeroDesktopMarkup = '<div class="cs_subhero-banner qtalent-hero-dark-laptop"><img src="/assets/qtalent-career-navigator-dark-laptop-v1.webp?v=1" alt="Career Navigator interface displayed on a dark laptop mockup" loading="eager" fetchpriority="high"></div>';
     const qtalentCurrentHeroDesktopMarkup = '<div class="cs_subhero-banner qtalent-hero-dark-laptop"><img src="/assets/qtalent-career-navigator-dark-laptop-v1.webp?v=2" alt="Career Navigator interface displayed on a black MacBook mockup" loading="eager" fetchpriority="high"></div>';
-    const qtalentHeroDesktopMarkup = '<div class="cs_subhero-banner qtalent-hero-dark-laptop"><img src="/assets/qtalent-career-navigator-macbook-4k.png?v=1" alt="Career Navigator interface displayed on a black MacBook mockup" loading="eager" fetchpriority="high"></div>';
+    const qtalentMacBookHeroDesktopMarkup = '<div class="cs_subhero-banner qtalent-hero-dark-laptop"><img src="/assets/qtalent-career-navigator-macbook-4k.png?v=1" alt="Career Navigator interface displayed on a black MacBook mockup" loading="eager" fetchpriority="high"></div>';
+    const qtalentHeroDesktopMarkup = '<div class="cs_subhero-banner qtalent-hero-dark-laptop"><img src="/assets/qtalent-career-planner-purple-4k.png?v=1" alt="Career Planner role details displayed on a laptop against a purple background" loading="eager" fetchpriority="high"></div>';
     branded = branded
       .replace(
         /<figure\b(?:(?!<\/figure>)[\s\S])*66ff891c37bd41daa99b131e(?:(?!<\/figure>)[\s\S])*<\/figure>/,
@@ -1532,6 +1533,10 @@ export function applyBranding(
     );
     branded = branded.replace(
       qtalentCurrentHeroDesktopMarkup,
+      qtalentHeroDesktopMarkup,
+    );
+    branded = branded.replace(
+      qtalentMacBookHeroDesktopMarkup,
       qtalentHeroDesktopMarkup,
     );
     branded = branded.replace(
