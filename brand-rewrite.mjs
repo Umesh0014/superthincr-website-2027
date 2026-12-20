@@ -1495,6 +1495,10 @@ export function applyBranding(
       /<img\b(?=[^>]*\bclass="[^"]*\bcs_subhero-banner\b[^"]*")[^>]*>/i,
       qtalentHeroDesktopMarkup,
     );
+    branded = branded.replace(
+      '<h2 id="">QTalent for professionals</h2><p id="">When the most tricky and demanding part of the project was completed, we switched to QTalent for professionals. We improved the existing UX and redesigned the UI to keep the two solutions aligned.</p>',
+      '<h2 id="">Career Navigator</h2><p id="">We designed an interactive experience that helps employees visualize their career progression, explore personalized recommendations and discover new opportunities through a clear and intuitive interface.</p>',
+    );
     while (branded.includes(`${qtalentProfessionalsCareerNavigatorMarkup}${qtalentProfessionalsCareerNavigatorMarkup}`)) {
       branded = branded.replace(
         `${qtalentProfessionalsCareerNavigatorMarkup}${qtalentProfessionalsCareerNavigatorMarkup}`,
@@ -1503,8 +1507,8 @@ export function applyBranding(
     }
     if (!branded.includes('qtalent-professionals-career-navigator')) {
       branded = branded.replace(
-        '<h2 id="">QTalent for professionals</h2><p id="">When the most tricky and demanding part of the project was completed, we switched to QTalent for professionals. We improved the existing UX and redesigned the UI to keep the two solutions aligned.</p>',
-        `<h2 id="">QTalent for professionals</h2><p id="">When the most tricky and demanding part of the project was completed, we switched to QTalent for professionals. We improved the existing UX and redesigned the UI to keep the two solutions aligned.</p>${qtalentProfessionalsCareerNavigatorMarkup}`,
+        '<h2 id="">Career Navigator</h2><p id="">We designed an interactive experience that helps employees visualize their career progression, explore personalized recommendations and discover new opportunities through a clear and intuitive interface.</p>',
+        `<h2 id="">Career Navigator</h2><p id="">We designed an interactive experience that helps employees visualize their career progression, explore personalized recommendations and discover new opportunities through a clear and intuitive interface.</p>${qtalentProfessionalsCareerNavigatorMarkup}`,
       );
     }
     branded = branded.replace(
