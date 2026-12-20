@@ -48,7 +48,7 @@ function resize() {
     maps[k] = [left + scale * (cx - sx * x), top + scale * (cy - sy * y), scale * sx, scale * sy];
   }
   if (mobile) {
-    place(0, 720, 495, 215, 440, 0.446, 0.85);
+    place(0, 720, 495, 215, 440, 0.405, 0.84);
     place(1, 991, 687, 215, 680, 0.84);
     place(2, 991, 696, 215, 696, 0.525);
     place(3, 990, 330, 215, 417, 0.6);
@@ -61,7 +61,7 @@ function resize() {
     place(10, 720, 579, 215, 480, w / scale / 1440, 0.97);
     place(11, 0, 0, 0, 0, 0.61);
   } else {
-    place(0, 720, 495, 720, 495, Math.min(1.36, (1.23 * w) / scale / 1440), 1);
+    place(0, 720, 495, 720, 495, Math.min(1.24, w / scale / 1440), 1);
     place(10, 720, 579, 720, 579, w / scale / 1440, 1 + top / (321 * scale));
   }
   layout = { w, h, mobile, scale, maps };

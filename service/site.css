@@ -825,29 +825,29 @@ header nav a:hover,
   padding: 0;
   display: grid;
   place-items: center;
-  text-align: left;
+  text-align: center;
 }
 .de-hero_wrapper {
-  width: 1010px;
-  transform: translateY(15px);
+  width: min(100% - 350px, 960px);
+  transform: translateY(24px);
 }
 .breadcrumbs {
   display: flex;
+  justify-content: center;
   gap: 13px;
   color: #b6b6c4;
   font-size: 16px;
   letter-spacing: -0.025em;
   align-items: center;
-  margin-bottom: 44px;
+  margin-bottom: 32px;
 }
 .breadcrumbs a {
   color: white;
 }
 .de-hero_box {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 64px;
-  align-items: start;
+  justify-items: center;
+  gap: 26px;
 }
 .hero .de-hero_h1 {
   font-size: 92px;
@@ -857,11 +857,13 @@ header nav a:hover,
 .de-hero_aside {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  align-items: center;
+  gap: 26px;
   letter-spacing: -0.03em;
 }
 .de-hero_tags {
   display: flex;
+  color: #c6c6d4;
   gap: 25px;
   font-size: 16px;
 }
@@ -884,13 +886,12 @@ header nav a:hover,
   stroke: #ffa585;
 }
 .hero .de-hero_desc {
-  color: #f2f2f6;
-  border-top: 1px solid #ffffff45;
+  color: #d0d2e1;
+  max-width: 570px;
   margin: 0;
-  padding-top: 16px;
   font-size: 23px;
   line-height: 1.45;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 .de-hero_btns {
   margin-top: 8px;
@@ -1086,13 +1087,11 @@ header nav a:hover,
 }
 
 .mobile .de-hero_wrapper {
-  width: 352px;
+  width: 374px;
   transform: translateY(0);
 }
 .mobile .de-hero_box {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
+  gap: 20px;
 }
 .mobile .breadcrumbs {
   font-size: 14px;
@@ -1100,7 +1099,7 @@ header nav a:hover,
   margin-bottom: 31px;
 }
 .mobile .hero .de-hero_h1 {
-  font-size: 64px;
+  font-size: 43px;
   margin: 0;
 }
 .mobile .de-hero_tags {
@@ -1114,10 +1113,11 @@ header nav a:hover,
   width: 18px;
 }
 .mobile .hero .de-hero_desc {
+  max-width: 330px;
   font-size: 19px;
 }
 .mobile .de-hero_aside {
-  gap: 12px;
+  gap: 20px;
 }
 .mobile .de-hero_btns {
   gap: 12px;
