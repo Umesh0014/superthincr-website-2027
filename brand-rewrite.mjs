@@ -1453,6 +1453,10 @@ export function applyBranding(
       },
     );
     branded = branded.replace(
+      'The QTalent platform is a two-in-one SaaS product. It includes the QTalent for professionals app and the QTalent for companies app with unified functionality, logic, and design.',
+      'Eightfold Career Planner combines two interconnected experiences, Career Navigator and Role Showcaser. Together, they enable employees to explore career paths, evaluate potential roles and plan their professional growth through a unified interface.',
+    );
+    branded = branded.replace(
       /<div class="cs_subhero-cards">[\s\S]*?<div class="cs_subhero-about">/,
       '<div class="cs_subhero-cards"><div class="cs_subhero-card"><div class="cs_subhero-label">Industry</div><div class="cs_subhero-card-value">HR tech · AI agent</div></div><div class="cs_subhero-card"><div class="cs_subhero-label">Role</div><div class="cs_subhero-card-value">Principal product designer</div></div><div class="cs_subhero-card"><div class="cs_subhero-label">Time</div><div class="cs_subhero-card-value">60 weeks</div></div><div class="cs_subhero-card"><div class="cs_subhero-label">Status</div><div class="cs_subhero-card-value">Customer UAT</div></div></div><div class="cs_subhero-about">',
     );
