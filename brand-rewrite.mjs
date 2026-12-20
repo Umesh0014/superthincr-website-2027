@@ -1413,8 +1413,8 @@ export function applyBranding(
         '"name": "Talent acquisition dashboards for four hiring roles"',
       )
       .replace(
-        /<h1 class="heading-style-h1">(?:MVP Design for an HR platform|<em>Talent acquisition dashboards<\/em> for four hiring roles|Talent acquisition dashboards(?: |<br class="sinta-title-break">)for four hiring roles)<\/h1>/,
-        '<h1 class="heading-style-h1">Talent acquisition dashboards<br class="sinta-title-break">for four hiring roles</h1>',
+        /<h1 class="heading-style-h1">(?:MVP Design for an HR platform|<em>Talent acquisition dashboards<\/em> for four hiring roles|Talent acquisition dashboards(?: |<br class="sinta-title-break">)for four hiring roles|Eightfold Career Hub)<\/h1>/,
+        '<h1 class="heading-style-h1">Eightfold Career Hub</h1>',
       )
       .replace(
         '<div role="listitem" class="cs_hero-tag w-dyn-item"><a aria-label="case services link" href="/services/web-design" class="cs_case-tag">Website Design</a></div>',
