@@ -15,8 +15,9 @@ void main(){
 }`;
 const composite = `#version 300 es
 precision highp float;
-uniform int scene;
-uniform float progress;
+uniform bool hasArt;
+uniform vec2 boundaries;
+uniform float height;
 uniform sampler2D field;
 in vec2 uv;
 out vec4 pixel;
@@ -32,20 +33,18 @@ vec3 palette(float f){
   return mix(a,vec3(249,249,251),clamp(f-5.,0.,1.));
 }
 void main(){
-  float lum=scene>=5 && scene<13?1.:0.;
-  if(scene==4 || scene==12){
-    float edge=1.40*pow(ease(progress),1.35)+.6*(1.-sq(1.-ease(progress*2.)))*exp(-sq((uv.x-.50)/.29));
-    float f=ease((edge-uv.y)/.38);
-    lum=scene==4?f:1.-f;
-  }
+  float y=(1.-uv.y)*height;
+  float arch=64.*(exp(-sq((uv.x-.50)/.29))-.5);
+  float lum=smoothstep(-88.,88.,y-boundaries.x+arch)
+           *(1.-smoothstep(-88.,88.,y-boundaries.y+arch));
   vec3 bg=palette(lum*6.);
-  if(scene<12){
+  if(hasArt){
     vec3 s=(textureLod(field,uv,0.).rgb*2.48+textureLod(field,uv,3.).rgb*.54+textureLod(field,uv,5.).rgb*.36)/.36;
     float e=max(s.r,max(s.g,s.b));
     float u=smoothstep(.13,.89,s.r/(s.r+s.b+.00001));
     vec3 tint=mix(mix(vec3(31,78,229),vec3(126,63,220),min(1.,2.*u)),vec3(234,71,35),max(0.,2.*u-1.));
     bg+=285.*s/(1.+.96*s)*(1.-ease(lum*2.));
-    float density=mix(1.1,1.54,max(0.,1.-abs(float(scene)+progress-10.)));
+    float density=1.2;
     bg=mix(bg,tint,(1.-exp(-e*density))*ease(2.*lum-1.));
   }
   pixel=vec4(bg/255.,1.);
@@ -113,8 +112,8 @@ function gpu(canvas, gl, clouds, seeds, source) {
   gl.blendFunc(gl.ONE, gl.ONE);
   let width = 0,
     height = 0;
-  return function draw({ k, f, time, entry, still, layout }) {
-    const { w, h, mobile, maps, scale } = layout;
+  return function draw({ time, entry, still, layout }) {
+    const { w, h, mobile, maps, layers, cubes, boundaries } = layout;
     const ratio = Math.min(devicePixelRatio, 2, Math.sqrt(2900000 / (w * h)));
     if (width !== Math.round(w * ratio) || height !== Math.round(h * ratio)) {
       width = canvas.width = Math.round(w * ratio);
@@ -123,35 +122,40 @@ function gpu(canvas, gl, clouds, seeds, source) {
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
       gl.generateMipmap(gl.TEXTURE_2D);
     }
-    if (k < 12) {
+    if (layers.length) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, target);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.useProgram(points.result);
-      gl.bindVertexArray(frames[k]);
-      gl.uniform1i(points.scene, k);
-      gl.uniform1i(points.mobile, mobile);
-      gl.uniform1i(points.still, still);
-      gl.uniform2f(points.viewport, w, h);
-      gl.uniform1f(points.progress, f);
-      gl.uniform1f(points.time, time);
-      gl.uniform1f(points.assemble, entry);
-      gl.uniform4fv(points.mapA, maps[k]);
-      gl.uniform4fv(points.mapB, maps[Math.min(k + 1, 11)]);
-      const size = (m) => Math.sqrt(m[2] * m[3]);
-      gl.uniform1f(
-        points.sizeFactor,
-        ratio * (mobile ? 1.07 : 1) * ((1 - f) * size(maps[k]) + f * size(maps[Math.min(k + 1, 11)])),
-      );
       gl.enable(gl.BLEND);
-      gl.drawArrays(gl.POINTS, 0, count);
+      gl.uniform4fv(points['cubes[0]'], cubes.flat());
+      for (const { k, f, alpha } of layers) {
+        gl.uniform1f(points.opacity, alpha);
+        gl.bindVertexArray(frames[k]);
+        gl.uniform1i(points.scene, k);
+        gl.uniform1i(points.mobile, mobile);
+        gl.uniform1i(points.still, still);
+        gl.uniform2f(points.viewport, w, h);
+        gl.uniform1f(points.progress, f);
+        gl.uniform1f(points.time, time);
+        gl.uniform1f(points.assemble, entry);
+        gl.uniform4fv(points.mapA, maps[k]);
+        gl.uniform4fv(points.mapB, maps[Math.min(k + 1, 11)]);
+        const size = (m) => Math.sqrt(m[2] * m[3]);
+        gl.uniform1f(
+          points.sizeFactor,
+          ratio * (mobile ? 1.07 : 1) * ((1 - f) * size(maps[k]) + f * size(maps[Math.min(k + 1, 11)])),
+        );
+        gl.drawArrays(gl.POINTS, 0, count);
+      }
       gl.bindVertexArray(null);
       gl.disable(gl.BLEND);
     }
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    if (k < 12) gl.generateMipmap(gl.TEXTURE_2D);
+    if (layers.length) gl.generateMipmap(gl.TEXTURE_2D);
     gl.useProgram(screen.result);
-    gl.uniform1i(screen.scene, k);
-    gl.uniform1f(screen.progress, f);
+    gl.uniform1i(screen.hasArt, layers.length > 0);
+    gl.uniform2fv(screen.boundaries, boundaries);
+    gl.uniform1f(screen.height, h);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 }
@@ -163,66 +167,70 @@ function fallback(canvas, clouds) {
     bytes = new Uint8Array(clouds),
     words = new Uint16Array(clouds);
   const palette = ['#020205', '#102054', '#5786f7', '#b1a3fb', '#ff9978', '#ffd6c6', '#f9f9fb'];
-  return ({ k, f, layout, time, entry, still }) => {
-    const { w, h, maps, mobile } = layout;
+  return ({ layout, time, entry, still }) => {
+    const { w, h, maps, layers, boundaries, cubes } = layout;
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w;
       canvas.height = h;
     }
-    const bright = k >= 5 && k < 13;
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';
-    ctx.fillStyle = palette[bright ? 6 : 0];
+    const [light, dark] = boundaries;
+    const from = Math.min(0, light - 88),
+      to = Math.max(h, dark + 88);
+    const background = ctx.createLinearGradient(0, from, 0, to);
+    boundaries.forEach((top, n) =>
+      palette.forEach((c, i) => {
+        const offset = (top + 176 * (i / 6 - 0.5) - from) / (to - from);
+        if (offset >= 0 && offset <= 1) background.addColorStop(offset, palette[n ? 6 - i : i]);
+      }),
+    );
+    ctx.fillStyle = background;
     ctx.fillRect(0, 0, w, h);
-    if ((k === 4 || k === 12) && f > 0) {
-      const edge = h * (1.4 * Math.pow(smooth(f), 1.35) + 0.43 * smooth(f * 2));
-      const grad = ctx.createRadialGradient(w * 0.5, h * 2, 0, w * 0.5, h * 2, h + edge);
-      palette.forEach((c, i) =>
-        grad.addColorStop(1 - (i * 0.38 * h) / 6 / (h + edge), palette[bright ? 6 - i : i]),
-      );
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
-    }
-    if (k >= 12) return;
-    const paper = k + f >= 4.5,
-      a = maps[k],
-      b = maps[Math.min(k + 1, 11)];
-    ctx.globalCompositeOperation = paper ? 'source-over' : 'lighter';
-    function point(scene, i, map) {
-      const j = (scene * count + i) * 10;
-      let x = words[j / 2] / 12 - 2048,
-        y = words[j / 2 + 1] / 12 - 2048;
-      if (scene === 11 && mobile) {
-        const stage = words[j / 2 + 4] % 4;
-        x += -243 - 318 * stage + (106 + 218 * (stage % 2)) / map[2];
-        y += -461 + (306 + 265 * Math.floor(stage / 2)) / map[3];
+    for (const { k, f, alpha } of layers) {
+      const paper = k + f >= 4.5,
+        a = maps[k],
+        b = maps[Math.min(k + 1, 11)];
+      ctx.globalCompositeOperation = paper ? 'source-over' : 'lighter';
+      function point(scene, i, map) {
+        const j = (scene * count + i) * 10;
+        let x = words[j / 2] / 12 - 2048,
+          y = words[j / 2 + 1] / 12 - 2048;
+        if (scene === 11) map = cubes[words[j / 2 + 4] % 4];
+        if (scene === 0 && !still) {
+          const d = 1 - smooth(entry * 0.55);
+          x += d * 460 * Math.sin(i * 2.4) + 9 * Math.sin(time * 2 + y * 0.021);
+          y += d * 380 * Math.cos(i * 8.1) + 9 * Math.cos(time * 2 + x * 0.016);
+        }
+        const fade =
+          scene === 0
+            ? smooth((Math.hypot((x - 720) / 415, (y - 471) / 301) - 1) * 4)
+            : scene === 10
+              ? 1 - smooth((y - 800) / 160)
+              : 1;
+        return [map[0] + x * map[2], map[1] + y * map[3], bytes[j + 4], bytes[j + 6], map[2], fade];
       }
-      if (scene === 0 && !still) {
-        const d = 1 - smooth(entry * 0.55);
-        x += d * 460 * Math.sin(i * 2.4) + 9 * Math.sin(time * 2 + y * 0.021);
-        y += d * 380 * Math.cos(i * 8.1) + 9 * Math.cos(time * 2 + x * 0.016);
+      for (let i = 0; i < count; i += 3) {
+        const t = smooth((f - 0.465 * ((i * 0.618034) % 1)) / 0.535);
+        const p = point(k, i, a),
+          q = k === 11 ? p : point(k + 1, i, b);
+        const mix = (n) => p[n] + t * (q[n] - p[n]);
+        const r = mix(2),
+          blue = mix(3),
+          size = Math.max(0.65, mix(4) * 1.65);
+        ctx.fillStyle = paper
+          ? r > blue
+            ? '#e94b24'
+            : '#334fee'
+          : r > blue
+            ? '#ff8866'
+            : r > 0.65 * blue
+              ? '#c5b2ff'
+              : '#7396ff';
+        ctx.globalAlpha =
+          alpha * mix(5) * Math.min(0.94, (r * r + blue * blue) / 17000) * (k === 11 ? 1 - t : 1);
+        ctx.fillRect(mix(0), mix(1) + 2 * Math.sin(time + i), size, size);
       }
-      return [map[0] + x * map[2], map[1] + y * map[3], bytes[j + 4], bytes[j + 6], map[2]];
-    }
-    for (let i = 0; i < count; i += 3) {
-      const t = smooth((f - 0.465 * ((i * 0.618034) % 1)) / 0.535);
-      const p = point(k, i, a),
-        q = k === 11 ? p : point(k + 1, i, b);
-      const mix = (n) => p[n] + t * (q[n] - p[n]);
-      const r = mix(2),
-        blue = mix(3),
-        size = Math.max(0.65, mix(4) * 1.65);
-      ctx.fillStyle = paper
-        ? r > blue
-          ? '#e94b24'
-          : '#334fee'
-        : r > blue
-          ? '#ff8866'
-          : r > 0.65 * blue
-            ? '#c5b2ff'
-            : '#7396ff';
-      ctx.globalAlpha = Math.min(0.94, (r * r + blue * blue) / 17000) * (k === 11 ? 1 - t : 1);
-      ctx.fillRect(mix(0), mix(1) + 2 * Math.sin(time + i), size, size);
     }
   };
 }

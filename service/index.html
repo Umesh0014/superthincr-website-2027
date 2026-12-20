@@ -10,7 +10,8 @@
     />
     <title>Design System as a Service — Superthincr</title>
     <link rel="canonical" href="https://service.superthincr.com/" />
-    <link rel="preload" href="./assets/brand.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./assets/unbounded600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./assets/figtree400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="story.css" />
     <link rel="stylesheet" href="site.css" />
     <script type="module" src="main.js"></script>
@@ -19,24 +20,32 @@
     <div id="viewport">
       <canvas id="field" aria-hidden="true"></canvas>
       <header>
-        <a class="brand" href="https://superthincr.com/" aria-label="Superthincr home">superthincr</a>
-        <nav id="navigation" aria-label="Main">
-          <a href="https://superthincr.com/work">Works</a>
-          <details>
-            <summary>Industries</summary>
-            <div id="industries">
-              <button>AI</button><button>SaaS</button><button>Web3</button><button>HR Tech</button>
-            </div>
-          </details>
-          <button data-go="price">Pricing</button>
-          <button data-go="faq">About</button>
-        </nav>
-        <button class="contact call" data-go="call">
-          Contact Us <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2H3M14 2V13" /></svg>
-        </button>
-        <button id="menu" aria-label="Menu" aria-controls="navigation" aria-expanded="false">
-          <span></span><span></span>
-        </button>
+        <div class="nav-inner">
+          <a class="brand" href="https://superthincr.com/" aria-label="Superthincr home">superthincr</a>
+          <nav id="navigation" aria-label="Main">
+            <a href="https://superthincr.com/work">Works</a>
+            <details name="navigation">
+              <summary>Services</summary>
+              <div>
+                <button data-go="system">Design System as a Service</button>
+                <button data-go="demo">Product demo</button>
+                <button data-go="plan">Four-week plan</button>
+                <a href="https://superthincr.com/#services">All services ↗</a>
+              </div>
+            </details>
+            <details name="navigation">
+              <summary>Industries</summary>
+              <div id="industries">
+                <button>AI</button><button>SaaS</button><button>Web3</button><button>HR Tech</button>
+              </div>
+            </details>
+            <button data-go="price">Pricing</button>
+            <a class="contact call" href="https://superthincr.com/book">Book a free call</a>
+          </nav>
+          <button id="menu" aria-label="Menu" aria-controls="navigation" aria-expanded="false">
+            <span></span><span></span>
+          </button>
+        </div>
       </header>
       <main class="page-main">
         <section id="hero" aria-labelledby="title-hero" class="screen hero">
@@ -77,379 +86,400 @@
               </div>
             </div>
           </div>
+          <div class="art" aria-hidden="true"></div>
         </section>
 
-        <section id="problem" aria-labelledby="title-problem" inert class="screen problem">
+        <section id="problem" aria-labelledby="title-problem" class="screen problem">
           <div class="left">
             <div class="eyebrow">Problem</div>
-            <h2 class="headline" id="title-problem">You know<br />what to fix.</h2>
-            <p>A customer asks for a small change.<br />All you can do is open a ticket.</p>
+            <h2 class="headline" id="title-problem">You know <br />what to fix.</h2>
+            <p>A customer asks for a small change. All you can do is open a ticket.</p>
           </div>
-          <div class="discussionPanel requestPanel">
-            <div class="threadHead">
-              <svg
-                viewBox="0 0 24 24"
-                width="24"
-                height="24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.65"
-              >
-                <path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-6 4V5a1 1 0 0 1 1-1Z" />
-                <path d="M7 9h10M7 13h6" /></svg
-              >Customer support<span>Ticket #184</span>
-            </div>
-            <div class="conversation">
-              <div class="outgoing">
-                We do this by hand every morning.<br />Could you save us a few steps?
+          <div class="visual">
+            <div class="discussionPanel requestPanel">
+              <div class="threadHead">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.65"
+                >
+                  <path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-6 4V5a1 1 0 0 1 1-1Z" />
+                  <path d="M7 9h10M7 13h6" /></svg
+                >Customer support<span>Ticket #184</span>
               </div>
-              <div class="incoming">I see what you mean.<br />I’ve opened a ticket for you.</div>
+              <div class="conversation">
+                <div class="outgoing">
+                  We do this by hand every morning.<br />Could you save us a few steps?
+                </div>
+                <div class="incoming">I see what you mean.<br />I’ve opened a ticket for you.</div>
+              </div>
             </div>
-          </div>
-          <div class="roles"><span>Customer</span></div>
-        </section>
-
-        <section id="discussion" aria-labelledby="title-discussion" inert class="screen discussion">
-          <div class="left">
-            <h2 class="headline" id="title-discussion">One change.<br />Five people.</h2>
-            <p>Each handoff starts another discussion.<br />A week goes by. Still no code.</p>
-          </div>
-
-          <div class="discussionPanel">
-            <div class="threadHead">
-              <svg
-                viewBox="0 0 24 24"
-                width="24"
-                height="24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.65"
-              >
-                <path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-6 4V5a1 1 0 0 1 1-1Z" />
-                <path d="M7 9h10M7 13h6" /></svg
-              >Ticket #184 <span>In discussion</span>
-            </div>
-            <div class="comment"><b>Product</b>Can we simplify this for the customer?<time>Mon</time></div>
-            <div class="comment"><b>Design</b>I’ve shared two versions. Which one?<time>Tue</time></div>
-            <div class="comment">
-              <b>Front end</b>The brief says one thing. The design says another.<time>Wed</time>
-            </div>
-            <div class="comment"><b>Back end</b>Can we agree on the behavior first?<time>Thu</time></div>
-            <div class="comment"><b>QA</b>Which version should I test?<time>Fri</time></div>
-          </div>
-          <div class="roles">
-            <span>Product</span><span>Design</span><span>Front end</span><span>Back end</span
-            ><span>QA</span>
+            <div class="art" aria-hidden="true"></div>
+            <div class="roles"><span>Customer</span></div>
           </div>
         </section>
 
-        <section id="queue" aria-labelledby="title-queue" inert class="screen queue">
+        <section id="discussion" aria-labelledby="title-discussion" class="screen discussion">
           <div class="left">
-            <h2 class="headline" id="title-queue">Six months<br />in the queue.</h2>
-            <p>Every request waits on the same team.<br />Small changes pile up.</p>
+            <h2 class="headline" id="title-discussion">One change. <br />Five people.</h2>
+            <p>Each handoff starts another discussion. A week goes by. Still no code.</p>
           </div>
-
-          <div class="backlog">
-            <div class="qhead">Development queue<span>Dec 21, 2026</span></div>
-            <div class="qtitles"><span>Request</span><span>Planned start</span></div>
-            <div class="qrow"><span>Ticket #132</span><time>Dec 21, 2026</time></div>
-            <div class="qrow"><span>Ticket #149</span><time>Feb 8, 2027</time></div>
-            <div class="qrow"><span>Ticket #163</span><time>Apr 14, 2027</time></div>
-            <div class="qrow last"><span>Ticket #184 · Your request</span><time>Jun 21, 2027</time></div>
+          <div class="visual">
+            <div class="discussionPanel">
+              <div class="threadHead">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.65"
+                >
+                  <path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-6 4V5a1 1 0 0 1 1-1Z" />
+                  <path d="M7 9h10M7 13h6" /></svg
+                >Ticket #184 <span>In discussion</span>
+              </div>
+              <div class="comment">
+                <b>Product</b>Can we simplify this for the customer?<time>Mon</time>
+              </div>
+              <div class="comment"><b>Design</b>I’ve shared two versions. Which one?<time>Tue</time></div>
+              <div class="comment">
+                <b>Front end</b>The brief says one thing. The design says another.<time>Wed</time>
+              </div>
+              <div class="comment"><b>Back end</b>Can we agree on the behavior first?<time>Thu</time></div>
+              <div class="comment"><b>QA</b>Which version should I test?<time>Fri</time></div>
+            </div>
+            <div class="art" aria-hidden="true"></div>
+            <div class="roles">
+              <span>Product</span><span>Design</span><span>Front end</span><span>Back end</span
+              ><span>QA</span>
+            </div>
           </div>
         </section>
 
-        <section id="chaos" aria-labelledby="title-chaos" inert class="screen chaos">
+        <section id="queue" aria-labelledby="title-queue" class="screen queue">
           <div class="left">
-            <h2 class="headline" id="title-chaos">Customers wait.<br />Teams slow down.</h2>
-            <p>Customers keep doing the work by hand.<br />Your team keeps answering “Any update?”</p>
+            <h2 class="headline" id="title-queue">Six months <br />in the queue.</h2>
+            <p>Every request waits on the same team. Small changes pile up.</p>
+          </div>
+          <div class="visual">
+            <div class="art" aria-hidden="true"></div>
+            <div class="backlog">
+              <div class="qhead">Development queue<span>Dec 21, 2026</span></div>
+              <div class="qtitles"><span>Request</span><span>Planned start</span></div>
+              <div class="qrow"><span>Ticket #132</span><time>Dec 21, 2026</time></div>
+              <div class="qrow"><span>Ticket #149</span><time>Feb 8, 2027</time></div>
+              <div class="qrow"><span>Ticket #163</span><time>Apr 14, 2027</time></div>
+              <div class="qrow last"><span>Ticket #184 · Your request</span><time>Jun 21, 2027</time></div>
+            </div>
           </div>
         </section>
 
-        <section id="pivot" aria-labelledby="title-pivot" inert class="screen pivot">
+        <section id="chaos" aria-labelledby="title-chaos" class="screen chaos">
           <div class="left">
-            <div class="eyebrow">Solution</div>
-            <h2 class="headline" id="title-pivot">Describe it.<br />Get code.</h2>
-            <p>
-              Anyone on your team can describe a change. <br />The system uses your components to build
-              <br />a working front end your engineers can ship.
-            </p>
+            <h2 class="headline" id="title-chaos">Customers wait. Teams slow down.</h2>
+            <p>Customers keep doing the work by hand. Your team keeps answering “Any update?”</p>
           </div>
+          <div class="visual"><div class="art" aria-hidden="true"></div></div>
         </section>
 
-        <section id="team" aria-labelledby="title-team" inert class="screen build joint">
-          <div class="left">
-            <h2 class="headline" id="title-team">We build your <br />first feature<br />together.</h2>
-            <p>
-              We help your team turn a customer <br />request into working front-end code <br />using your
-              own components.
-            </p>
-          </div>
-          <div class="studio">
-            <div class="appbar">
-              <svg viewBox="0 0 28 28" aria-hidden="true">
-                <path d="M14 1 27 8 14 15 1 8Z" fill="#9fb2ff" />
-                <path d="M14 16 27 9 27 20 14 27Z" fill="#4056db" />
-                <path d="M13 16 1 9 1 20 13 27Z" fill="#6575f2" /></svg
-              >Studio <span class="sep">/</span> Ticket #184
-              <button class="action" data-ref="toggle">Undo change</button>
+        <div class="paper">
+          <section id="pivot" aria-labelledby="title-pivot" class="screen pivot">
+            <div class="left">
+              <div class="eyebrow">Solution</div>
+              <h2 class="headline" id="title-pivot">Describe it. <br />Get code.</h2>
+              <p>
+                Anyone on your team can describe a change. The system uses your components to build a
+                working front end your engineers can ship.
+              </p>
             </div>
-            <div class="prompt"><i>✦</i>Show only unpaid invoices past their due date.</div>
-            <div class="bill">
-              <div class="topline">
-                <h3>Invoices</h3>
-                <span class="stamp">Today · Dec 21, 2026</span>
-              </div>
-              <div class="opts">
-                <button data-ref="all">All invoices</button><button data-ref="late">Overdue</button>
-              </div>
-              <table aria-label="Sample invoices">
-                <thead>
-                  <tr>
-                    <th>Customer</th>
-                    <th>Invoice</th>
-                    <th>Due date</th>
-                    <th>Status</th>
-                    <th>Amount</th>
-                  </tr>
-                </thead>
-                <tbody data-ref="tbody"></tbody>
-              </table>
+            <div class="visual"><div class="art" aria-hidden="true"></div></div>
+          </section>
 
-              <div class="result" aria-live="polite"><span data-ref="count"></span></div>
+          <section id="team" aria-labelledby="title-team" class="screen build joint">
+            <div class="left">
+              <h2 class="headline" id="title-team">We build your first feature together.</h2>
+              <p>
+                We help your team turn a customer request into working front-end code using your own
+                components.
+              </p>
             </div>
-          </div>
-          <div class="actors"><span>Superthincr</span><span>Your team</span></div>
-        </section>
+            <div class="visual">
+              <div class="studio">
+                <div class="appbar">
+                  <svg viewBox="0 0 28 28" aria-hidden="true">
+                    <path d="M14 1 27 8 14 15 1 8Z" fill="#9fb2ff" />
+                    <path d="M14 16 27 9 27 20 14 27Z" fill="#4056db" />
+                    <path d="M13 16 1 9 1 20 13 27Z" fill="#6575f2" /></svg
+                  >Studio <span class="sep">/</span> Ticket #184
+                  <button class="action" data-ref="toggle">Undo change</button>
+                </div>
+                <div class="prompt"><i>✦</i>Show only unpaid invoices past their due date.</div>
+                <div class="bill">
+                  <div class="topline">
+                    <h3>Invoices</h3>
+                    <span class="stamp">Today · Dec 21, 2026</span>
+                  </div>
+                  <div class="opts">
+                    <button data-ref="all">All invoices</button><button data-ref="late">Overdue</button>
+                  </div>
+                  <table aria-label="Sample invoices">
+                    <thead>
+                      <tr>
+                        <th>Customer</th>
+                        <th>Invoice</th>
+                        <th>Due date</th>
+                        <th>Status</th>
+                        <th>Amount</th>
+                      </tr>
+                    </thead>
+                    <tbody data-ref="tbody"></tbody>
+                  </table>
 
-        <section id="demo" aria-labelledby="title-demo" inert class="screen demo">
-          <div class="left">
-            <h2 class="headline" id="title-demo">Let your customer<br />try it first.</h2>
-            <p>Let customers compare both versions <br />before engineering starts integration.</p>
-          </div>
-          <div class="studio">
-            <div class="appbar">
-              <svg viewBox="0 0 28 28" aria-hidden="true">
-                <path d="M14 1 27 8 14 15 1 8Z" fill="#9fb2ff" />
-                <path d="M14 16 27 9 27 20 14 27Z" fill="#4056db" />
-                <path d="M13 16 1 9 1 20 13 27Z" fill="#6575f2" /></svg
-              >Studio <span class="sep">/</span> Ticket #184
-              <div class="strip" role="group" aria-label="Change the rule">
-                <button id="strict">Exclude today</button><button id="plus">Include today</button>
-              </div>
-            </div>
-            <div class="prompt"><i>✦</i><span id="promptText"></span></div>
-            <div class="bill">
-              <div class="topline">
-                <h3>Invoices</h3>
-                <span class="stamp">Today · Dec 21, 2026</span>
-              </div>
-              <div class="opts">
-                <button data-ref="all">All invoices</button><button data-ref="late">Overdue</button>
-              </div>
-              <table aria-label="Sample invoices">
-                <thead>
-                  <tr>
-                    <th>Customer</th>
-                    <th>Invoice</th>
-                    <th>Due date</th>
-                    <th>Status</th>
-                    <th>Amount</th>
-                  </tr>
-                </thead>
-                <tbody data-ref="tbody"></tbody>
-              </table>
-
-              <div class="result" aria-live="polite"><span data-ref="count"></span></div>
-            </div>
-            <button id="toCode" data-go="solo">See what your team builds next ↗</button>
-          </div>
-        </section>
-
-        <section id="solo" aria-labelledby="title-solo" inert class="screen build solo">
-          <div class="left">
-            <h2 class="headline" id="title-solo">Your team builds<br />the next one.</h2>
-            <p>
-              Anyone on your team can describe <br />the next change and get working code <br />without our
-              help.
-            </p>
-            <button class="codeLink" data-go="code">See the code ↗</button>
-          </div>
-          <div class="studio">
-            <div class="appbar">
-              <svg viewBox="0 0 28 28" aria-hidden="true">
-                <path d="M14 1 27 8 14 15 1 8Z" fill="#9fb2ff" />
-                <path d="M14 16 27 9 27 20 14 27Z" fill="#4056db" />
-                <path d="M13 16 1 9 1 20 13 27Z" fill="#6575f2" /></svg
-              >Studio <span class="sep">/</span> Invoices
-              <button class="action" data-ref="toggle">Undo change</button>
-            </div>
-            <div class="prompt">
-              <i>✦</i><span id="totalPrompt">Add the total overdue above the list.</span>
-            </div>
-            <div class="bill">
-              <div class="topline">
-                <h3>Invoices</h3>
-                <span class="stamp">Today · Dec 21, 2026</span>
-              </div>
-              <div class="summary" id="summary">
-                <div><span id="sumName">Total overdue</span><strong id="sum"></strong></div>
-                <span id="numLate"></span>
-              </div>
-              <div class="opts">
-                <button data-ref="all">All invoices</button><button data-ref="late">Overdue</button>
-              </div>
-              <table aria-label="Sample invoices">
-                <thead>
-                  <tr>
-                    <th>Customer</th>
-                    <th>Invoice</th>
-                    <th>Due date</th>
-                    <th>Status</th>
-                    <th>Amount</th>
-                  </tr>
-                </thead>
-                <tbody data-ref="tbody"></tbody>
-              </table>
-
-              <div class="result" aria-live="polite"><span data-ref="count"></span></div>
-            </div>
-          </div>
-          <div class="actors"><span>Your team</span></div>
-        </section>
-
-        <section id="dev" aria-labelledby="title-dev" inert class="screen dev">
-          <div class="left">
-            <h2 class="headline" id="title-dev">Give your engineers <br />a working front end.</h2>
-            <p>
-              They review the code, connect live data and test. <br />They can ship without rebuilding the
-              screen.
-            </p>
-            <div class="editor">
-              <div class="path">
-                invoices.js
-                <div class="strip" aria-label="Feature source">
-                  <button id="filterTab">First change</button><button id="totalTab">Next change</button>
+                  <div class="result" aria-live="polite"><span data-ref="count"></span></div>
                 </div>
               </div>
-              <pre class="snippet"></pre>
-              <div class="codefoot">
-                <span class="unit"></span><button id="openSrc">View full source ↗</button>
+              <div class="art" aria-hidden="true"></div>
+              <div class="actors"><span>Superthincr</span><span>Your team</span></div>
+            </div>
+          </section>
+
+          <section id="demo" aria-labelledby="title-demo" class="screen demo">
+            <div class="left">
+              <h2 class="headline" id="title-demo">Let your customer try it first.</h2>
+              <p>Let customers compare both versions before engineering starts integration.</p>
+              <div class="art" aria-hidden="true"></div>
+            </div>
+            <div class="visual">
+              <div class="studio">
+                <div class="appbar">
+                  <svg viewBox="0 0 28 28" aria-hidden="true">
+                    <path d="M14 1 27 8 14 15 1 8Z" fill="#9fb2ff" />
+                    <path d="M14 16 27 9 27 20 14 27Z" fill="#4056db" />
+                    <path d="M13 16 1 9 1 20 13 27Z" fill="#6575f2" /></svg
+                  >Studio <span class="sep">/</span> Ticket #184
+                  <div class="strip" role="group" aria-label="Change the rule">
+                    <button id="strict">Exclude today</button><button id="plus">Include today</button>
+                  </div>
+                </div>
+                <div class="prompt"><i>✦</i><span id="promptText"></span></div>
+                <div class="bill">
+                  <div class="topline">
+                    <h3>Invoices</h3>
+                    <span class="stamp">Today · Dec 21, 2026</span>
+                  </div>
+                  <div class="opts">
+                    <button data-ref="all">All invoices</button><button data-ref="late">Overdue</button>
+                  </div>
+                  <table aria-label="Sample invoices">
+                    <thead>
+                      <tr>
+                        <th>Customer</th>
+                        <th>Invoice</th>
+                        <th>Due date</th>
+                        <th>Status</th>
+                        <th>Amount</th>
+                      </tr>
+                    </thead>
+                    <tbody data-ref="tbody"></tbody>
+                  </table>
+
+                  <div class="result" aria-live="polite"><span data-ref="count"></span></div>
+                </div>
+                <button id="toCode" data-go="solo">See what your team builds next ↗</button>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <section id="payoff" aria-labelledby="title-payoff" inert class="screen payoff">
-          <div class="eyebrow">The outcome</div>
-          <h2 class="headline" id="title-payoff">The next feature starts <br />with working code.</h2>
-          <p>Ship sooner. Or use the time to improve it.</p>
-        </section>
+          <section id="solo" aria-labelledby="title-solo" class="screen build solo">
+            <div class="left">
+              <h2 class="headline" id="title-solo">Your team builds the next one.</h2>
+              <p>Anyone on your team can describe the next change and get working code without our help.</p>
+              <button class="codeLink" data-go="code">See the code ↗</button>
+            </div>
+            <div class="visual">
+              <div class="studio">
+                <div class="appbar">
+                  <svg viewBox="0 0 28 28" aria-hidden="true">
+                    <path d="M14 1 27 8 14 15 1 8Z" fill="#9fb2ff" />
+                    <path d="M14 16 27 9 27 20 14 27Z" fill="#4056db" />
+                    <path d="M13 16 1 9 1 20 13 27Z" fill="#6575f2" /></svg
+                  >Studio <span class="sep">/</span> Invoices
+                  <button class="action" data-ref="toggle">Undo change</button>
+                </div>
+                <div class="prompt">
+                  <i>✦</i><span id="totalPrompt">Add the total overdue above the list.</span>
+                </div>
+                <div class="bill">
+                  <div class="topline">
+                    <h3>Invoices</h3>
+                    <span class="stamp">Today · Dec 21, 2026</span>
+                  </div>
+                  <div class="summary" id="summary">
+                    <div><span id="sumName">Total overdue</span><strong id="sum"></strong></div>
+                    <span id="numLate"></span>
+                  </div>
+                  <div class="opts">
+                    <button data-ref="all">All invoices</button><button data-ref="late">Overdue</button>
+                  </div>
+                  <table aria-label="Sample invoices">
+                    <thead>
+                      <tr>
+                        <th>Customer</th>
+                        <th>Invoice</th>
+                        <th>Due date</th>
+                        <th>Status</th>
+                        <th>Amount</th>
+                      </tr>
+                    </thead>
+                    <tbody data-ref="tbody"></tbody>
+                  </table>
 
-        <section id="plan" aria-labelledby="title-plan" inert class="screen plan">
-          <div class="eyebrow">How it works</div>
-          <h2 class="headline" id="title-plan">Four weeks. One working system.</h2>
-          <p>Build the first feature with us. Leave with a system the whole team can use.</p>
-          <div class="weeks">
-            <article class="week">
-              <div class="module" aria-hidden="true"></div>
-              <div class="dates">Week 1 <span data-week="0"></span></div>
-              <h3>Free audit</h3>
-              <p>We find where your team loses time and pick one feature to try.</p>
-            </article>
-
-            <article class="week">
-              <div class="module" aria-hidden="true"></div>
-              <div class="dates">Week 2 <span data-week="1"></span></div>
-              <h3>Proof</h3>
-              <p>We turn your request into a working demo you can test with a customer.</p>
-            </article>
-
-            <article class="week">
-              <div class="module" aria-hidden="true"></div>
-              <div class="dates">Week 3 <span data-week="2"></span></div>
-              <h3>Build</h3>
-              <p>We build your first feature together using components your team can reuse.</p>
-            </article>
-
-            <article class="week">
-              <div class="module" aria-hidden="true"></div>
-              <div class="dates">Week 4 <span data-week="3"></span></div>
-              <h3>Test & train</h3>
-              <p>We test the feature and train your team to build the next one on their own.</p>
-            </article>
-          </div>
-        </section>
-
-        <section id="pricing" aria-labelledby="title-pricing" inert class="screen pricing">
-          <div class="intro">
-            <div class="eyebrow">Pricing</div>
-            <h2 class="headline" id="title-pricing">Start with a free audit.</h2>
-            <p>In week 1, we find where your team loses time. You decide whether to continue.</p>
-          </div>
-          <div class="cards">
-            <article class="card">
-              <div class="labels">
-                <h3>Proof sprint</h3>
-                <small>Week 2</small>
+                  <div class="result" aria-live="polite"><span data-ref="count"></span></div>
+                </div>
               </div>
-              <div class="amount">$3,500</div>
-              <p>Try a working demo of one feature with a customer before you commit to the build.</p>
-            </article>
+              <div class="art" aria-hidden="true"></div>
+              <div class="actors"><span>Your team</span></div>
+            </div>
+          </section>
 
-            <article class="card">
-              <div class="labels">
-                <h3>Build, test & train</h3>
-                <small>Weeks 3–4</small>
+          <section id="dev" aria-labelledby="title-dev" class="screen dev">
+            <div class="left">
+              <h2 class="headline" id="title-dev">Give your engineers a working front end.</h2>
+              <p>
+                They review the code, connect live data and test. They can ship without rebuilding the
+                screen.
+              </p>
+              <div class="editor">
+                <div class="path">
+                  invoices.js
+                  <div class="strip" aria-label="Feature source">
+                    <button id="filterTab">First change</button><button id="totalTab">Next change</button>
+                  </div>
+                </div>
+                <pre class="snippet"></pre>
+                <div class="codefoot">
+                  <span class="unit"></span><button id="openSrc">View full source ↗</button>
+                </div>
               </div>
-              <div class="amount">$15,500</div>
-              <p>
-                We build and test your first feature together, then train your team to build the next one.
-              </p>
-            </article>
-          </div>
-          <div class="total">All four weeks · <span>$19,000</span></div>
-          <button class="call" data-go="call">
-            Book a free audit
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2H3M14 2V13" /></svg>
-          </button>
-        </section>
+            </div>
+            <div class="visual"><div class="art" aria-hidden="true"></div></div>
+          </section>
 
-        <section id="faq" class="screen faq" aria-labelledby="title-faq" inert>
-          <div class="de-section_head">
-            <div class="eyebrow">FAQ</div>
-            <h2 class="headline" id="title-faq">About the system</h2>
-          </div>
-          <div class="questions">
-            <details name="questions" open>
-              <summary>Who can build a feature?</summary>
-              <p>
-                Anyone on your team who can describe what a customer needs. We build the first feature
-                together and teach your team to build the next one.
-              </p>
-            </details>
-            <details name="questions">
-              <summary>What does engineering receive?</summary>
-              <p>
-                A working front end built from your components. Your engineers review the code, connect live
-                data, test and release it.
-              </p>
-            </details>
-            <details name="questions">
-              <summary>What happens after the free audit?</summary>
-              <p>
-                You choose whether to continue. The proof sprint costs $3,500. Building, testing and
-                training cost $15,500, for a total of $19,000.
-              </p>
-            </details>
-            <details name="questions">
-              <summary>What if we miss the 30-day deadline?</summary>
-              <p>We keep working for free until your first feature ships.</p>
-            </details>
-          </div>
-        </section>
+          <section id="payoff" aria-labelledby="title-payoff" class="screen payoff">
+            <div class="eyebrow">The outcome</div>
+            <h2 class="headline" id="title-payoff">The next feature starts <br />with working code.</h2>
+            <p>Ship sooner. Or use the time to improve it.</p>
+            <div class="art" aria-hidden="true"></div>
+          </section>
 
-        <section id="offer" aria-labelledby="title-offer" inert class="screen end">
+          <section id="plan" aria-labelledby="title-plan" class="screen plan">
+            <div class="eyebrow">How it works</div>
+            <h2 class="headline" id="title-plan">Four weeks. One working system.</h2>
+            <p>Build the first feature with us. Leave with a system the whole team can use.</p>
+            <div class="weeks">
+              <article class="week">
+                <div class="module" aria-hidden="true"></div>
+                <div class="dates">Week 1 <span data-week="0"></span></div>
+                <h3>Free audit</h3>
+                <p>We find where your team loses time and pick one feature to try.</p>
+              </article>
+
+              <article class="week">
+                <div class="module" aria-hidden="true"></div>
+                <div class="dates">Week 2 <span data-week="1"></span></div>
+                <h3>Proof</h3>
+                <p>We turn your request into a working demo you can test with a customer.</p>
+              </article>
+
+              <article class="week">
+                <div class="module" aria-hidden="true"></div>
+                <div class="dates">Week 3 <span data-week="2"></span></div>
+                <h3>Build</h3>
+                <p>We build your first feature together using components your team can reuse.</p>
+              </article>
+
+              <article class="week">
+                <div class="module" aria-hidden="true"></div>
+                <div class="dates">Week 4 <span data-week="3"></span></div>
+                <h3>Test & train</h3>
+                <p>We test the feature and train your team to build the next one on their own.</p>
+              </article>
+            </div>
+          </section>
+
+          <section id="pricing" aria-labelledby="title-pricing" class="screen pricing">
+            <div class="intro">
+              <div class="eyebrow">Pricing</div>
+              <h2 class="headline" id="title-pricing">Start with a free audit.</h2>
+              <p>In week 1, we find where your team loses time. You decide whether to continue.</p>
+            </div>
+            <div class="cards">
+              <article class="card">
+                <div class="labels">
+                  <h3>Proof sprint</h3>
+                  <small>Week 2</small>
+                </div>
+                <div class="amount">$3,500</div>
+                <p>Try a working demo of one feature with a customer before you commit to the build.</p>
+              </article>
+
+              <article class="card">
+                <div class="labels">
+                  <h3>Build, test & train</h3>
+                  <small>Weeks 3–4</small>
+                </div>
+                <div class="amount">$15,500</div>
+                <p>
+                  We build and test your first feature together, then train your team to build the next one.
+                </p>
+              </article>
+            </div>
+            <div class="total">All four weeks · <span>$19,000</span></div>
+            <button class="call" data-go="call">
+              Book a free audit
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2H3M14 2V13" /></svg>
+            </button>
+          </section>
+
+          <section id="faq" class="screen faq" aria-labelledby="title-faq">
+            <div class="de-section_head">
+              <div class="eyebrow">FAQ</div>
+              <h2 class="headline" id="title-faq">About the system</h2>
+            </div>
+            <div class="questions">
+              <details name="questions" open>
+                <summary>Who can build a feature?</summary>
+                <p>
+                  Anyone on your team who can describe what a customer needs. We build the first feature
+                  together and teach your team to build the next one.
+                </p>
+              </details>
+              <details name="questions">
+                <summary>What does engineering receive?</summary>
+                <p>
+                  A working front end built from your components. Your engineers review the code, connect
+                  live data, test and release it.
+                </p>
+              </details>
+              <details name="questions">
+                <summary>What happens after the free audit?</summary>
+                <p>
+                  You choose whether to continue. The proof sprint costs $3,500. Building, testing and
+                  training cost $15,500, for a total of $19,000.
+                </p>
+              </details>
+              <details name="questions">
+                <summary>What if we miss the 30-day deadline?</summary>
+                <p>We keep working for free until your first feature ships.</p>
+              </details>
+            </div>
+          </section>
+        </div>
+        <section id="offer" aria-labelledby="title-offer" class="screen end">
           <h2 class="headline" id="title-offer">
             Start <span data-start>today</span>.<br />Ship by <span data-end></span>.
           </h2>

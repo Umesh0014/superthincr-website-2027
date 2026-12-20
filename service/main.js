@@ -3,189 +3,117 @@ import './demo.js';
 import { renderer } from './particles.js';
 
 const $ = (id) => document.getElementById(id);
-const screens = [...document.querySelectorAll('.screen')];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const header = document.querySelector('header');
 const root = document.documentElement;
-const main = document.querySelector('main');
-const last = screens.length - 1;
-const faq = screens.indexOf($('faq'));
-const clamp = (v, max = 1) => Math.max(0, Math.min(max, v));
+const screens = [...document.querySelectorAll('.screen')];
+const art = [...document.querySelectorAll('.art')];
+const modules = [...document.querySelectorAll('.module')];
+const clamp = (v) => Math.max(0, Math.min(1, v));
 const ease = (x) => clamp(x) ** 2 * (3 - 2 * clamp(x));
-let layout,
-  draw,
-  position = 0,
-  target = 0,
-  active = -1,
-  touched = false,
-  settle;
-let start = 0,
-  previous = 0,
-  request = 0,
+
+// Each pose has a center and bounds in the original particle coordinate space.
+// Fit the art independently of the text, even when a demo or FAQ changes height.
+const bounds = [
+  [720, 495, 1440, 900],
+  [991, 687, 290, 292],
+  [991, 625, 755, 350],
+  [990, 330, 480, 430],
+  [1020, 477, 710, 680],
+  [1046, 478, 650, 650],
+  [991, 717, 557, 220],
+  [290, 599, 570, 240],
+  [991, 717, 557, 220],
+  [1062, 450, 570, 900],
+  [720, 730, 1440, 440],
+];
+function fit(rect, [x, y, width, height], stretch = false) {
+  const sx = rect.width / width,
+    sy = rect.height / height;
+  const a = stretch ? sx : Math.min(sx, sy),
+    b = stretch ? sy : a;
+  return [rect.left + rect.width / 2 - x * a, rect.top + rect.height / 2 - y * b, a, b];
+}
+let draw,
+  frame,
+  start,
+  layout,
   dirty = true;
-let lastPaint = -1,
-  anchor = 0;
-const step = () => (root.scrollHeight - innerHeight) / last;
-const read = () => clamp(scrollY / step(), last);
-function resize() {
-  const w = root.clientWidth,
-    h = innerHeight;
-  const mobile = w / h < 1.09;
-  const width = mobile ? 430 : 1440,
-    height = mobile ? 860 : 900;
-  const scale = Math.min(w / width, h / height),
-    left = (w - scale * width) / 2,
-    top = (h - scale * height) / 2;
-  root.classList.toggle('mobile', mobile);
-  root.style.setProperty('--height', h + 'px');
-  root.style.setProperty('--width', w + 'px');
-  document.body.style.height = h * screens.length + 'px';
-  main.style.transform = 'translate(' + left + 'px,' + top + 'px) scale(' + scale + ')';
-  main.style.setProperty('--bleed', left / scale + 'px');
-  main.style.setProperty('--bottom', top / scale + 'px');
-  const maps = Array.from({ length: 12 }, () => [left, top, scale, scale]);
-  function place(k, x, y, cx, cy, sx, sy = sx) {
-    maps[k] = [left + scale * (cx - sx * x), top + scale * (cy - sy * y), scale * sx, scale * sy];
-  }
-  if (mobile) {
-    place(0, 720, 495, 215, 440, 0.405, 0.84);
-    place(1, 991, 687, 215, 680, 0.84);
-    place(2, 991, 696, 215, 696, 0.525);
-    place(3, 990, 330, 215, 417, 0.6);
-    place(4, 1020, 477, 215, 555, 0.56);
-    place(5, 1046, 478, 215, 565, 0.61);
-    place(6, 991, 717, 215, 735, 0.61);
-    place(7, 290, 599, 215, 760, 0.74);
-    place(8, 991, 717, 215, 751, 0.53);
-    place(9, 1062, 450, 215, 677, 0.43, 0.37);
-    place(10, 720, 579, 215, 480, w / scale / 1440, 0.97);
-    place(11, 0, 0, 0, 0, 0.61);
-  } else {
-    place(0, 720, 495, 720, 495, Math.min(1.24, w / scale / 1440), 1);
-    place(10, 720, 579, 720, 579, w / scale / 1440, 1 + top / (321 * scale));
-  }
-  layout = { w, h, mobile, scale, maps };
-  if (active >= 0) scrollTo(0, target * step());
-  position = target = read();
-  anchor = Math.round(target);
+function wake() {
+  if (!frame && !document.hidden) frame = requestAnimationFrame(render);
+}
+function refresh() {
   dirty = true;
   wake();
 }
-function wake() {
-  if (!request && !document.hidden) request = requestAnimationFrame(render);
+function measure() {
+  const w = root.clientWidth,
+    h = innerHeight,
+    mobile = w < 810;
+  const rects = art.map((el) => el.getBoundingClientRect());
+  const steps = modules.map((el) => el.getBoundingClientRect());
+  const maps = rects.map((r, i) => fit(r, bounds[i], i === 0 || i === 10));
+  const cubes = steps.map((r, i) => fit(r, [243 + 318 * i, 461, 210, 210]));
+  maps.push(cubes[0]);
+  const bar = header.offsetHeight;
+  const tops = screens.map((s) => s.getBoundingClientRect().top - bar);
+  const boundaries = [tops[5] + bar, tops.at(-1) + bar];
+  header.classList.toggle('light', tops[5] < -bar / 2 && tops.at(-1) > -bar / 2);
+  root.classList.toggle('at-start', scrollY <= 0);
+  // The active pair shares one particle order. Extra visible folds retain
+  // their settled illustrations while the active particles move between them.
+  const layers = [];
+  const visible = (i) =>
+    i === 11
+      ? steps.some((r) => r.bottom >= 0 && r.top <= h)
+      : rects[i].bottom >= -80 && rects[i].top <= h + 80;
+  // On shorter screens, wait until the artwork beneath the demo is in view.
+  const stops = tops.map((top, i) => {
+    if (!i || i > 11) return top;
+    const r = i === 11 ? steps[0] : rects[i];
+    return Math.max(top, r.top + r.height / 2 - h * 0.65);
+  });
+  let k = 0;
+  while (k < 12 && stops[k + 1] <= 0) k++;
+  const distance = stops[k + 1] - stops[k];
+  const f = reduce.matches || k >= 11 ? 0 : clamp((-stops[k] / distance - 0.08) / 0.78);
+  for (let i = 0; i < 12; i++) {
+    if (i === k && f > 0) {
+      layers.push({ k: i, f, alpha: 1 });
+      continue;
+    }
+    if (i < k || !visible(i)) continue;
+    let alpha = 1;
+    if (!reduce.matches && i === k + 1) {
+      alpha = 1 - ease(f);
+      if (k === 0 && h < 1200) alpha = 0;
+    }
+    if (alpha > 0) layers.push({ k: i, f: 0, alpha });
+  }
+  return { w, h, mobile, maps, cubes, layers, boundaries };
 }
 function render(now) {
-  request = 0;
-  if (!start) start = now;
-  const dt = Math.min(55, now - previous);
-  previous = now;
-  const still = reduce.matches;
-  position = still
-    ? Math.round(target)
-    : Math.abs(target - position) < 0.00025
-      ? target
-      : position + (target - position) * (1 - Math.exp(-dt / 78));
-  const k = Math.floor(position),
-    part = position - k;
-  const f = clamp((part - 0.12) / 0.76);
-  const index = Math.round(position);
-  if (lastPaint !== position || dirty) {
-    lastPaint = position;
-    if (active !== index || dirty) {
-      active = index;
-      screens.forEach((screen, i) => {
-        screen.inert = i !== index;
-      });
-      main.setAttribute('data-current', screens[index].id);
-    }
-    const wave = k === 4 || k === faq;
-    const light = k === 4 ? f > 0.56 : k === faq ? f < 0.56 : k >= 5 && k <= faq;
-    header.classList.toggle('light', light);
-    $('viewport').style.backgroundColor = light ? '#f9f9fb' : '#020205';
-    for (let i = 0; i <= last; i++) {
-      const screen = screens[i];
-      if (i !== k && i !== k + 1) {
-        if (screen.style.visibility !== 'hidden') screen.style.visibility = 'hidden';
-        continue;
-      }
-      const next = i !== k;
-      const opacity = next
-        ? ease((f - (wave ? 0.57 : 0.43)) / (wave ? 0.33 : 0.39))
-        : 1 - ease((f - 0.12) / (wave ? 0.28 : 0.37));
-      screen.style.visibility = opacity === 0 ? 'hidden' : 'visible';
-      screen.style.opacity = opacity;
-      screen.style.transform = 'translateY(' + (next ? 1 : -1) * (1 - opacity) * 30 + 'px)';
-    }
-  }
-  const elapsed = (now - start) / 1000;
-  // Pricing and FAQ share a paper background. Start the last wave at the offer.
-  if (draw)
-    draw({
-      k: k >= faq ? k - 1 : k,
-      f: k === faq - 1 ? 0 : f,
-      layout,
-      still,
-      time: still ? 0 : elapsed,
-      entry: elapsed + part * 3,
-    });
+  frame = 0;
+  if (dirty) layout = measure();
   dirty = false;
-  if ((!still && k < 12) || (Math.abs(position - target) > 0.0001 && !still)) wake();
+  if (!draw) return;
+  if (!start) start = now;
+  const elapsed = (now - start) / 1000,
+    still = reduce.matches;
+  draw({ layout, still, time: still ? 0 : elapsed, entry: elapsed + scrollY / 140 });
+  if (!still && layout.layers.length) wake();
 }
-
-function go(index) {
-  const n = clamp(index, last);
-  const far = Math.abs(position - n) > 1.5;
-  anchor = n;
-  scrollTo({ top: n * step(), behavior: reduce.matches || far ? 'instant' : 'smooth' });
-  if (far || reduce.matches) {
-    position = target = n;
-    wake();
-  }
-}
-function snapGap() {
-  clearTimeout(settle);
-  settle = setTimeout(() => {
-    const gap = Math.abs(target - Math.round(target));
-    if (touched || gap < 0.18 || document.querySelector('dialog[open]')) return;
-    // Finish a deliberate gesture without snapping a slow scroll back mid-read.
-    let stop = Math.round(target);
-    if (gap > 0.28 && stop === anchor && !reduce.matches) stop += Math.sign(target - anchor);
-    go(stop);
-  }, 480);
-}
-addEventListener(
-  'scroll',
-  () => {
-    target = read();
-    if (Math.abs(target - Math.round(target)) < 0.12) anchor = Math.round(target);
-    wake();
-    snapGap();
-  },
-  { passive: true },
-);
-addEventListener(
-  'touchstart',
-  () => {
-    touched = true;
-  },
-  { passive: true },
-);
-for (const name of ['touchend', 'touchcancel'])
-  addEventListener(
-    name,
-    () => {
-      touched = false;
-      snapGap();
-    },
-    { passive: true },
-  );
-addEventListener('resize', resize);
-reduce.addEventListener('change', wake);
-document.addEventListener('visibilitychange', wake);
-const details = document.querySelector('header details');
+const observer = new ResizeObserver(refresh);
+for (const el of [...screens, ...art, ...modules, header]) observer.observe(el);
+addEventListener('scroll', refresh, { passive: true });
+addEventListener('resize', refresh);
+reduce.addEventListener('change', refresh);
+document.addEventListener('visibilitychange', refresh);
+const menus = document.querySelectorAll('header details');
+const closeDetails = () => menus.forEach((el) => (el.open = false));
 const menu = $('menu');
 function closeMenu() {
-  details.open = false;
+  closeDetails();
   menu.setAttribute('aria-expanded', 'false');
   header.classList.remove('open');
 }
@@ -194,31 +122,17 @@ menu.onclick = () => {
   else closeMenu();
 };
 document.addEventListener('keydown', (e) => {
-  if (document.querySelector('dialog[open]')) return;
-  if (e.key === 'Escape') closeMenu();
-  if (e.metaKey || e.ctrlKey || e.altKey) return;
-  if (e.key === ' ' && e.target.closest('button,summary,a')) return;
-  if (e.key === 'End' || e.key === 'Home') e.target.blur();
-  const n = Math.round(target);
-  const keys = {
-    ArrowDown: n + 1,
-    ArrowUp: n - 1,
-    PageDown: n + 1,
-    PageUp: n - 1,
-    Home: 0,
-    End: last,
-    ' ': n + (e.shiftKey ? -1 : 1),
-  };
-  if (Object.hasOwn(keys, e.key)) {
-    e.preventDefault();
-    closeMenu();
-    go(keys[e.key]);
-  }
+  if (e.key === 'Escape' && !document.querySelector('dialog[open]')) closeMenu();
 });
+matchMedia('(min-width:1200px)').addEventListener('change', closeMenu);
+function go(el) {
+  const far = Math.abs(el.getBoundingClientRect().top) > innerHeight * 1.6;
+  el.scrollIntoView({ block: 'start', behavior: reduce.matches || far ? 'instant' : 'smooth' });
+}
 const routes = { top: 'hero', faster: 'problem', system: 'pivot', code: 'dev', price: 'pricing' };
 document.addEventListener('click', (event) => {
   const el = event.target;
-  if (!el.closest('details')) details.open = false;
+  if (!el.closest('details')) closeDetails();
   const button = el.closest('[data-go]');
   if (!el.closest('header') || button) closeMenu();
   if (el.matches('[data-close]')) el.closest('dialog').close();
@@ -234,7 +148,7 @@ document.addEventListener('click', (event) => {
   const dest = button.dataset.go;
   button.closest('dialog')?.close();
   if (dest === 'call') $('audit').showModal();
-  else go(screens.indexOf($(routes[dest] || dest)));
+  else go($(routes[dest] || dest));
 });
 const cases = [
   'Turn feedback on an AI answer into a review screen. Test the interaction before connecting the model.',
@@ -252,19 +166,9 @@ document.querySelectorAll('#industries button').forEach(
     }),
 );
 
-resize();
-function followLink() {
-  const index = screens.findIndex((screen) => '#' + screen.id === location.hash);
-  if (index < 0) return;
-  scrollTo(0, index * step());
-  anchor = position = target = index;
-  wake();
-}
-followLink();
-addEventListener('hashchange', followLink);
+refresh();
 renderer($('field')).then((renderParticles) => {
   draw = renderParticles;
-  start = 0;
-  dirty = true;
-  wake();
+  document.body.classList.add('ready');
+  refresh();
 });

@@ -13,6 +13,8 @@ uniform sampler2D seeds;
 uniform int scene;
 uniform vec2 viewport;
 uniform vec4 mapA, mapB;
+uniform vec4 cubes[4];
+uniform float opacity;
 uniform float time, progress, sizeFactor, assemble;
 uniform bool mobile, still;
 out vec3 light;
@@ -50,8 +52,11 @@ Point pose(int k,vec2 xy,vec4 rgba,int id,vec4 layoutMap){
     float pulse=.85+.31*cos(angle*21.+2.4*sec)+.17*sin(sec*4.+X*9.+Y*6.);
     float glow=(.032+1.68*rim)*(.32+a.x)*(.2+cos(lat))*pulse*(1.82-1.36*halo)+halo*(.24+.27*a.x);
     float dust=(.32+1.95*pow(a.w,5.))*(.72+.28*sin(4.*sec+b.w*TAU));
-    float mask=smoothstep(1.,1.46,length((p-vec2(720,466))/(mobile?vec2(468,220):vec2(402,218))));
+    // Leave a clear center for wrapped phone titles and the guarantee.
+    vec2 edge=abs(p-vec2(720,471))/(mobile?vec2(451,316):vec2(384,262));
+    float mask=smoothstep(.96,1.27,pow(dot(edge*edge,edge*edge),.25));
     color=ramp(.49+.34*X-.46*Y+.13*sin(sec*1.57))*.72*mix(dust,glow,arrive)*mask*(1.+.52*sin(3.14159*arrive))*smoothstep(78.,174.,p.y);
+    color*=1.-smoothstep(855.,945.,p.y);
     radius=.50+.27*a.y+.42*free*b.w;
   }else if(k==2 && id%11<3){
     float i=float(id%5),j=float((id/5)%3+1),f=fract(a.y+.41*t),g=1.-f;
@@ -101,11 +106,7 @@ Point pose(int k,vec2 xy,vec4 rgba,int id,vec4 layoutMap){
     p.y+=5.*sin(time*1.3+float(stage));
     p+=vec2(sin(time+a.x*TAU),cos(time+a.z*TAU))*1.5;
     color*=.96+.21*sin(2.*t+a.x*TAU);
-    if(k==11 && mobile){
-      float column=float(stage%2),row=float(stage/2);
-      p-=vec2(243.+318.*float(stage),461.);
-      p+=vec2(106.+218.*column,306.+265.*row)/layoutMap.zw;
-    }
+    if(k==11)layoutMap=cubes[stage];
   }else if(k==7){
     float f=fract(a.x+.22*t),l=float(id%5),w=pow(1.-f,.86);
     float y=599.+15.*sin(8.*f-1.3*t)+w*((l-2.)*36.*cos(7.*f+l*.46-t)+26.*sin(12.*f+l-t)+sin(21.*f+l+t)*11.);
@@ -130,6 +131,7 @@ Point pose(int k,vec2 xy,vec4 rgba,int id,vec4 layoutMap){
     float d=v*v*1.75+.03,x=(u-.5)*2.36,xp=x*(.93+d*.69),s=(17.+t)*.73;
     p.y=584.+265.*pow(d,1.6)+129.*xp*xp-60.*d+28.*sin(5.*x+d*8.-s)+15.*sin(10.*x-d*13.+s)
       +7.*cos(21.*x+d*22.-s*1.3)+4.*sin(37.*x-d*26.+s)+3.*sin(57.*x+35.*d-s)+5.*d*sin(15.*x+2.*s);
+    color*=1.-smoothstep(800.,960.,p.y);
   }
   return Point(layoutMap.xy+p*layoutMap.zw,color,radius);
 }
@@ -143,5 +145,5 @@ void main(){
   gl_Position=vec4(p/viewport*vec2(2,-2)+vec2(-1,1),0,1);
   float diameter=mix(a.radius,b.radius,f)*sizeFactor*5.6;
   gl_PointSize=max(2.1,diameter);
-  light=mix(a.tint,b.tint,f)*sq(diameter/gl_PointSize)*.36;
+  light=opacity*mix(a.tint,b.tint,f)*sq(diameter/gl_PointSize)*.36;
 }
