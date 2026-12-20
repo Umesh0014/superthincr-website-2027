@@ -532,19 +532,8 @@ h1.headline {
   font-size: 16px;
   margin-bottom: 16px;
 }
-.hero + .screen {
+#problem {
   padding-top: var(--space);
-}
-#problem .left {
-  transition:
-    opacity 0.45s,
-    translate 0.55s;
-}
-@media (prefers-reduced-motion: no-preference) and (max-height: 1199px) and (min-width: 810px) {
-  html.at-start #problem .left {
-    opacity: 0;
-    translate: 0 24px;
-  }
 }
 .roles,
 .actors {
@@ -990,5 +979,211 @@ h1.headline {
   .hero .headline,
   .de-hero_desc {
     text-shadow: 0 0 18px #020205;
+  }
+}
+
+/* Keep the original type scale. Each desktop fold owns one snap point,
+   with room to scroll through an expanded example on a short screen. */
+@media (min-width: 810px) {
+  html {
+    scroll-snap-type: y mandatory;
+  }
+  .page-main > .hero {
+    display: grid;
+    align-items: center;
+    min-height: calc(100dvh - var(--bar));
+    padding-block: 0;
+  }
+  .fold {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: calc(100dvh - var(--bar));
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .fold .screen,
+  .fold #problem {
+    padding-block: clamp(20px, calc((100dvh - var(--bar) - 660px) / 2), 60px);
+    translate: 0 var(--pin, 0px);
+  }
+  .fold .hero .art {
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+    width: max(114%, min(100vw, 1610px));
+    height: min(930px, calc(100dvh - var(--bar)));
+  }
+  html.changing-fold {
+    scroll-snap-type: none;
+  }
+  .fold .solo,
+  .fold .dev {
+    padding-block: 18px;
+  }
+
+  .fold .end {
+    padding-bottom: 20px;
+  }
+  .fold .closing {
+    margin-top: clamp(40px, 10vh, 120px);
+  }
+  .fold .dev .art {
+    height: clamp(360px, calc(100dvh - 160px), 700px);
+  }
+  .fold .problem .art {
+    height: clamp(156px, calc(100dvh - 512px), 270px);
+  }
+
+  .fold .queue .art {
+    height: clamp(176px, calc(100dvh - 454px), 380px);
+  }
+  .fold .build .art {
+    max-height: clamp(135px, calc(100dvh - 600px), 218px);
+  }
+  .fold .payoff .art {
+    height: clamp(180px, calc(100dvh - 432px), 435px);
+  }
+  .fold .module {
+    height: clamp(110px, calc(100dvh - 625px), 200px);
+  }
+  .fold .plan .weeks,
+  .fold .pricing .cards,
+  .fold .questions {
+    margin-top: clamp(24px, 4vh, 48px);
+  }
+  .fold .discussion .art,
+  .fold .discussion .roles {
+    width: min(100%, clamp(388px, calc((100dvh - 512px) * 2.157), 733px));
+    margin-inline: auto;
+  }
+  .fold .actors {
+    max-width: min(550px, max(342px, calc((100dvh - 600px) * 2.532)));
+  }
+  .fold .pricing .total {
+    margin: 28px auto 20px;
+  }
+  .fold .screen[inert] {
+    visibility: hidden;
+  }
+  @media (max-width: 1199px) {
+    .fold .hero .art {
+      width: 144%;
+    }
+    .fold .module {
+      height: clamp(80px, calc((100dvh - 688px) / 2), 150px);
+      margin-bottom: 10px;
+    }
+    .fold .weeks {
+      gap: 20px 30px;
+    }
+    .fold .week h3 {
+      margin: 6px 0;
+    }
+    .fold .week p {
+      font-size: 16px;
+      line-height: 22px;
+    }
+  }
+  @media (max-height: 840px) {
+    .fold .solo .summary {
+      padding-block: 6px;
+      margin-bottom: 8px;
+    }
+    .fold .solo .prompt {
+      padding-block: 9px;
+      margin-block: 8px;
+    }
+  }
+  @media (max-height: 700px) {
+    .fold .screen,
+    .fold #problem {
+      padding-block: 10px;
+    }
+    .fold .discussion .comment {
+      min-height: 40px;
+      padding-block: 6px;
+    }
+    .fold .discussion .threadHead {
+      height: 54px;
+    }
+    .fold .demo td {
+      height: 38px;
+    }
+    .fold .demo .prompt {
+      padding-block: 12px;
+    }
+    .fold .solo .opts {
+      padding-bottom: 6px;
+    }
+    .fold .build .appbar {
+      height: 32px;
+    }
+    .fold .build .prompt {
+      padding-block: 7px;
+      margin-block: 8px;
+    }
+    .fold .build .topline {
+      padding-block: 8px;
+    }
+    .fold .build td {
+      height: 34px;
+    }
+    .fold .build .summary strong {
+      font-size: 20px;
+    }
+    .fold .build .art {
+      max-height: 112px;
+    }
+    .fold .actors {
+      max-width: 284px;
+    }
+    .fold .dev .editor {
+      margin-top: 16px;
+    }
+    .fold .dev .snippet {
+      padding-block: 8px;
+      line-height: 1.42;
+    }
+    .fold .end .closing {
+      margin-top: 24px;
+      padding-top: 16px;
+    }
+    .fold .pricing .total {
+      margin-block: 16px;
+    }
+  }
+  @media (max-height: 800px) {
+    .fold .pricing .card {
+      padding: 24px;
+    }
+    .fold .amount {
+      margin-block: 20px 16px;
+    }
+    .fold .card p {
+      padding-top: 14px;
+    }
+    .fold .headline + p {
+      margin-top: 16px;
+    }
+    .fold .questions summary {
+      padding-block: 14px;
+    }
+    .fold .questions p {
+      padding-bottom: 16px;
+    }
+    .fold .week p {
+      font-size: 16px;
+      line-height: 23px;
+    }
+    .fold .build .art {
+      margin-top: 26px;
+    }
+    .fold .closing {
+      margin-top: 42px;
+      padding-block: 30px 10px;
+    }
+    .fold .footer-top {
+      padding-bottom: 20px;
+    }
   }
 }

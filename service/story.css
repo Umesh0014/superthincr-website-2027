@@ -433,16 +433,16 @@ td .paid {
 .build .bill:has(tr:nth-child(4)) .opts {
   padding-bottom: 7px;
 }
-.solo .bill:has(tr:nth-child(4)) td {
+.solo .bill:has(tr:nth-child(3)) td {
   height: 31px;
 }
-.solo .bill:has(tr:nth-child(4)) .opts button {
+.solo .bill:has(tr:nth-child(3)) .opts button {
   padding-block: 5px;
 }
-.solo .bill:has(tr:nth-child(4)) .topline {
+.solo .bill:has(tr:nth-child(3)) .topline {
   padding-block: 8px;
 }
-.solo .bill:has(tr:nth-child(4)) .summary strong {
+.solo .bill:has(tr:nth-child(3)) .summary strong {
   font-size: 22px;
 }
 .backlog {
@@ -787,7 +787,7 @@ td .paid {
     font-size: 14px;
   }
   .bill .summary,
-  .solo .bill:has(tr:nth-child(4)) .summary {
+  .solo .bill:has(tr:nth-child(3)) .summary {
     margin: 0 12px 6px;
     font-size: 14px;
     padding: 5px 8px;

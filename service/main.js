@@ -7,6 +7,16 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const header = document.querySelector('header');
 const root = document.documentElement;
 const screens = [...document.querySelectorAll('.screen')];
+const desktop = matchMedia('(min-width: 810px)');
+// The snap targets stay in document flow while their contents are pinned.
+const folds = screens.map((screen) => {
+  const fold = document.createElement('div');
+  fold.className = 'fold';
+  screen.before(fold);
+  fold.append(screen);
+  return fold;
+});
+const pins = screens.map(() => 0);
 const art = [...document.querySelectorAll('.art')];
 const modules = [...document.querySelectorAll('.module')];
 const clamp = (v) => Math.max(0, Math.min(1, v));
@@ -46,20 +56,83 @@ function refresh() {
   dirty = true;
   wake();
 }
+function desktopLayout(w, h, maps, cubes, bar) {
+  const boxes = folds.map((fold) => fold.getBoundingClientRect());
+  const available = Math.max(1, h - bar);
+  const last = boxes.length - 1;
+  let k = 0;
+  while (k < last && boxes[k + 1].top <= bar + 0.5) k++;
+  // A tall fold can scroll to its end before any transition begins.
+  const part = k === last ? 0 : clamp((h - boxes[k].bottom) / available);
+  const f = reduce.matches ? Math.round(part) : clamp((part - 0.1) / 0.8);
+  const wave = k === 4 || k === last - 1;
+  const light = k === 4 ? f > 0.56 : k === last - 1 ? f < 0.56 : k >= 5 && k < last;
+  header.classList.toggle('light', light);
+  $('viewport').style.backgroundColor = light ? '#f9f9fb' : '#020205';
+  screens.forEach((screen, i) => {
+    const next = i === k + 1;
+    const opacity = next
+      ? ease((f - (wave ? 0.57 : 0.49)) / (wave ? 0.33 : 0.39))
+      : i === k
+        ? 1 - ease((f - 0.12) / (wave ? 0.28 : 0.37))
+        : 0;
+    const box = boxes[i];
+    const anchor = next ? bar - box.top : i === k ? Math.max(0, h - box.bottom) : 0;
+    const lift = (next ? 1 : -1) * (1 - opacity) * 30;
+    const pin = anchor + (i === k || next ? lift : 0);
+    // getBoundingClientRect includes the translation from the last paint.
+    const delta = pin - pins[i];
+    if (i < 11) maps[i][1] += delta;
+    if (i === 11) for (const cube of cubes) cube[1] += delta;
+    if (delta) {
+      pins[i] = pin;
+      screen.style.setProperty('--pin', pin + 'px');
+    }
+    if (screen.inert !== (opacity === 0)) screen.inert = opacity === 0;
+    screen.style.opacity = opacity;
+  });
+  const layers = k < 12 ? [{ k, f, alpha: 1 }] : [];
+  const boundaries = [
+    k < 4 ? h * 2 : k === 4 ? h * (1.4 - 1.8 * f) : -h,
+    k < last - 1 ? h * 2 : k === last - 1 ? h * (1.4 - 1.8 * f) : -h,
+  ];
+  return {
+    w,
+    h,
+    mobile: false,
+    maps,
+    cubes,
+    layers,
+    boundaries,
+    wave: wave ? f : -1,
+    reverse: k === last - 1,
+  };
+}
+function resetFolds() {
+  screens.forEach((screen, i) => {
+    screen.inert = false;
+    screen.style.removeProperty('opacity');
+    screen.style.removeProperty('--pin');
+    pins[i] = 0;
+  });
+  $('viewport').style.removeProperty('background-color');
+  refresh();
+}
+desktop.addEventListener('change', resetFolds);
 function measure() {
   const w = root.clientWidth,
     h = innerHeight,
-    mobile = w < 810;
+    mobile = !desktop.matches;
   const rects = art.map((el) => el.getBoundingClientRect());
   const steps = modules.map((el) => el.getBoundingClientRect());
   const maps = rects.map((r, i) => fit(r, bounds[i], i === 0 || i === 10));
   const cubes = steps.map((r, i) => fit(r, [243 + 318 * i, 461, 210, 210]));
   maps.push(cubes[0]);
   const bar = header.offsetHeight;
+  if (!mobile) return desktopLayout(w, h, maps, cubes, bar);
   const tops = screens.map((s) => s.getBoundingClientRect().top - bar);
   const boundaries = [tops[5] + bar, tops.at(-1) + bar];
   header.classList.toggle('light', tops[5] < -bar / 2 && tops.at(-1) > -bar / 2);
-  root.classList.toggle('at-start', scrollY <= 0);
   // The active pair shares one particle order. Extra visible folds retain
   // their settled illustrations while the active particles move between them.
   const layers = [];
@@ -94,6 +167,13 @@ function measure() {
 }
 function render(now) {
   frame = 0;
+  if (travel) {
+    const progress = clamp((now - travel.start) / travel.duration);
+    scrollTo(0, travel.from + (travel.to - travel.from) * ease(progress));
+    dirty = true;
+    if (progress === 1) finishTravel();
+    else wake();
+  }
   if (dirty) layout = measure();
   dirty = false;
   if (!draw) return;
@@ -104,7 +184,7 @@ function render(now) {
   if (!still && layout.layers.length) wake();
 }
 const observer = new ResizeObserver(refresh);
-for (const el of [...screens, ...art, ...modules, header]) observer.observe(el);
+for (const el of [...folds, ...screens, ...art, ...modules, header]) observer.observe(el);
 addEventListener('scroll', refresh, { passive: true });
 addEventListener('resize', refresh);
 reduce.addEventListener('change', refresh);
@@ -125,10 +205,100 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !document.querySelector('dialog[open]')) closeMenu();
 });
 matchMedia('(min-width:1200px)').addEventListener('change', closeMenu);
-function go(el) {
-  const far = Math.abs(el.getBoundingClientRect().top) > innerHeight * 1.6;
-  el.scrollIntoView({ block: 'start', behavior: reduce.matches || far ? 'instant' : 'smooth' });
+// A wheel notch and a long trackpad fling should each advance one fold.
+// Native snapping remains available for touch and scrollbar navigation.
+let travel = null;
+function finishTravel() {
+  travel = null;
+  root.classList.remove('changing-fold');
 }
+function moveTo(top) {
+  finishTravel();
+  const distance = Math.abs(top - scrollY);
+  if (reduce.matches || distance > innerHeight * 1.5 || distance < 2) {
+    scrollTo({ top, behavior: 'instant' });
+  } else {
+    root.classList.add('changing-fold');
+    travel = {
+      from: scrollY,
+      to: top,
+      start: performance.now(),
+      duration: distance < innerHeight * 0.5 ? 340 : 920,
+    };
+  }
+  refresh();
+}
+addEventListener('resize', finishTravel);
+function go(el) {
+  if (!desktop.matches) {
+    const far = Math.abs(el.getBoundingClientRect().top) > innerHeight * 1.6;
+    el.scrollIntoView({ block: 'start', behavior: reduce.matches || far ? 'instant' : 'smooth' });
+    return;
+  }
+  moveTo(scrollY + el.closest('.fold').getBoundingClientRect().top - header.offsetHeight);
+}
+function advance(direction) {
+  const bar = header.offsetHeight;
+  const current = folds.find((fold) => fold.getBoundingClientRect().bottom > (innerHeight + bar) / 2);
+  if (!current) return;
+  const box = current.getBoundingClientRect();
+  const remaining = direction > 0 ? box.bottom - innerHeight : bar - box.top;
+  if (remaining > 1) {
+    moveTo(scrollY + direction * Math.min(remaining, (innerHeight - bar) * 0.85));
+    return;
+  }
+  const next = folds[folds.indexOf(current) + direction];
+  if (!next) return;
+  const target = next.getBoundingClientRect();
+  moveTo(scrollY + (direction > 0 ? target.top - bar : target.bottom - innerHeight));
+}
+function canNavigate(event) {
+  return (
+    desktop.matches &&
+    !event.ctrlKey &&
+    !event.metaKey &&
+    !event.altKey &&
+    !document.querySelector('dialog[open],header.open') &&
+    !event.target.closest?.('input,textarea,select,[contenteditable]')
+  );
+}
+let lastWheel = 0,
+  delta = 0,
+  consumed = false;
+addEventListener(
+  'wheel',
+  (event) => {
+    if (!canNavigate(event) || !event.cancelable || Math.abs(event.deltaX) >= Math.abs(event.deltaY))
+      return;
+    event.preventDefault();
+    const now = performance.now();
+    if (now - lastWheel > 160 || event.deltaY * delta < 0) {
+      consumed = false;
+      delta = 0;
+    }
+    lastWheel = now;
+    delta += event.deltaY * (event.deltaMode === 0 ? 1 : 16);
+    if (consumed || Math.abs(delta) < 18) return;
+    consumed = true;
+    if (!travel) {
+      closeMenu();
+      advance(Math.sign(delta));
+    }
+  },
+  { passive: false },
+);
+document.addEventListener('keydown', (event) => {
+  if (!canNavigate(event) || event.defaultPrevented) return;
+  if (event.key === ' ' && event.target.closest('summary,button,a')) return;
+  const direction = { ArrowDown: 1, ArrowUp: -1, PageDown: 1, PageUp: -1, ' ': event.shiftKey ? -1 : 1 }[
+    event.key
+  ];
+  if (!direction && !['Home', 'End'].includes(event.key)) return;
+  event.preventDefault();
+  closeMenu();
+  if (!direction) go(event.key === 'Home' ? screens[0] : screens.at(-1));
+  else if (!travel) advance(direction);
+});
 const routes = { top: 'hero', faster: 'problem', system: 'pivot', code: 'dev', price: 'pricing' };
 document.addEventListener('click', (event) => {
   const el = event.target;
@@ -166,6 +336,13 @@ document.querySelectorAll('#industries button').forEach(
     }),
 );
 
+function followHash() {
+  finishTravel();
+  const index = screens.findIndex((el) => '#' + el.id === location.hash);
+  if (index >= 0 && desktop.matches) folds[index].scrollIntoView({ block: 'start', behavior: 'instant' });
+}
+addEventListener('hashchange', followHash);
+followHash();
 refresh();
 renderer($('field')).then((renderParticles) => {
   draw = renderParticles;

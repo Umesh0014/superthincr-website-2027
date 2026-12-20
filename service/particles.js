@@ -18,6 +18,8 @@ precision highp float;
 uniform bool hasArt;
 uniform vec2 boundaries;
 uniform float height;
+uniform float wave;
+uniform bool reverseWave;
 uniform sampler2D field;
 in vec2 uv;
 out vec4 pixel;
@@ -37,6 +39,11 @@ void main(){
   float arch=64.*(exp(-sq((uv.x-.50)/.29))-.5);
   float lum=smoothstep(-88.,88.,y-boundaries.x+arch)
            *(1.-smoothstep(-88.,88.,y-boundaries.y+arch));
+  if(wave>=0.){
+    float edge=1.40*pow(ease(wave),1.35)+.6*(1.-sq(1.-ease(wave*2.)))*exp(-sq((uv.x-.50)/.29));
+    float amount=ease((edge-uv.y)/.38);
+    lum=reverseWave?1.-amount:amount;
+  }
   vec3 bg=palette(lum*6.);
   if(hasArt){
     vec3 s=(textureLod(field,uv,0.).rgb*2.48+textureLod(field,uv,3.).rgb*.54+textureLod(field,uv,5.).rgb*.36)/.36;
@@ -156,6 +163,8 @@ function gpu(canvas, gl, clouds, seeds, source) {
     gl.uniform1i(screen.hasArt, layers.length > 0);
     gl.uniform2fv(screen.boundaries, boundaries);
     gl.uniform1f(screen.height, h);
+    gl.uniform1f(screen.wave, layout.wave ?? -1);
+    gl.uniform1i(screen.reverseWave, Boolean(layout.reverse));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 }
