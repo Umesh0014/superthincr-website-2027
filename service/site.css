@@ -1,0 +1,812 @@
+html {
+  background: #020205;
+  scrollbar-width: none;
+  overscroll-behavior: none;
+}
+html::-webkit-scrollbar {
+  display: none;
+}
+body {
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+#viewport,
+#field,
+main,
+.screen {
+  position: absolute;
+  inset: 0;
+}
+#viewport {
+  position: fixed;
+  overflow: hidden;
+  background: #020205;
+}
+#field {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+main {
+  width: 1440px;
+  height: 900px;
+  transform-origin: 0 0;
+}
+.screen {
+  visibility: hidden;
+  will-change: transform, opacity;
+}
+.screen.hero {
+  visibility: visible;
+}
+button,
+a,
+summary {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+button {
+  color: inherit;
+}
+button:active,
+.call:active {
+  transform: scale(0.98);
+}
+button:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+  outline: 3px solid #7799ff;
+  outline-offset: 4px;
+}
+.call {
+  transition: filter 0.2s;
+  white-space: nowrap;
+}
+.call:hover {
+  filter: brightness(0.91);
+}
+header {
+  --ink: #fff;
+  --bg: #07070c;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 4.45vw;
+  height: min(12vh, 8vw, 116px);
+  color: var(--ink);
+  font:
+    400 clamp(12px, 1vw, 17px)/1.2 Brand,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+header.light {
+  --ink: #101116;
+  --bg: #f9f9fb;
+}
+header .brand {
+  justify-self: start;
+  letter-spacing: -0.06em;
+  font-size: clamp(20px, 2vw, 35px);
+  padding: 0;
+}
+header nav {
+  display: flex;
+  gap: clamp(16px, 2.5vw, 45px);
+  align-items: center;
+}
+header nav button,
+summary {
+  padding: 12px 0;
+}
+header nav button:hover,
+summary:hover {
+  opacity: 0.65;
+}
+details {
+  position: relative;
+}
+summary {
+  list-style: none;
+  cursor: pointer;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary:after {
+  content: '';
+  display: inline-block;
+  border: solid currentColor;
+  border-width: 0 1.3px 1.3px 0;
+  width: 6px;
+  height: 6px;
+  transform: translateY(-3px) rotate(45deg);
+  margin-left: 10px;
+}
+details[open] summary:after {
+  transform: rotate(225deg);
+}
+#industries {
+  position: absolute;
+  left: -20px;
+  display: grid;
+  min-width: 165px;
+  padding: 10px 24px;
+  background: var(--bg);
+  border: 1px solid #87879759;
+  box-shadow: 0 18px 45px #09092822;
+  border-radius: 18px;
+}
+#industries button {
+  text-align: left;
+}
+header .contact {
+  justify-self: end;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: inherit;
+  height: clamp(38px, 4.3vw, 68px);
+  padding: 0 clamp(6px, 0.6vw, 10px) 0 clamp(14px, 2.1vw, 34px);
+  gap: clamp(10px, 1.5vw, 24px);
+}
+header .contact svg {
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink);
+  padding: clamp(8px, 1vw, 16px);
+  width: clamp(28px, 3.14vw, 50px);
+  height: auto;
+}
+#menu {
+  display: none;
+}
+.closing {
+  left: calc(-1 * var(--bleed));
+  right: calc(-1 * var(--bleed));
+  bottom: calc(-1 * var(--bottom));
+  padding-inline: calc(64px + var(--bleed));
+}
+dialog {
+  color: #141622;
+  border: 0;
+  padding: 32px;
+  border-radius: 26px;
+  width: min(92vw, 460px);
+  max-height: 90dvh;
+  box-shadow: 0 24px 120px #05052255;
+  font-size: 18px;
+}
+dialog::backdrop {
+  background: #070716a8;
+  backdrop-filter: blur(9px);
+}
+.dialogHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.dialogHead h2 {
+  font-size: 32px;
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+}
+.dialogHead button {
+  color: #262837;
+  font-size: 25px;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  background: #f3f3f7;
+}
+dialog p {
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+dialog small,
+dialog label {
+  display: block;
+  color: #535568;
+  font-size: 15px;
+}
+dialog input {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid #d7d8e1;
+  font: inherit;
+  color: inherit;
+  background: #f9f9fb;
+  padding: 14px;
+  margin: 7px 0 14px;
+}
+dialog .call {
+  text-decoration: none;
+  font-size: 17px;
+  height: 50px;
+  padding-inline: 24px;
+}
+#copyStatus {
+  margin-top: 18px;
+}
+#source {
+  width: min(92vw, 960px);
+}
+#src {
+  overflow: auto;
+  background: #f4f5f9;
+  color: #334274;
+  max-height: 54dvh;
+  padding: 22px;
+  font:
+    14px/1.65 Menlo,
+    monospace;
+  border-radius: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* Portrait stage. Each figure stays below the screen it is facing. */
+.mobile main,
+.mobile .screen {
+  width: 430px;
+  height: 860px;
+}
+.mobile header {
+  height: clamp(60px, 9vh, 92px);
+  grid-template-columns: 1fr auto auto;
+  gap: 16px;
+}
+.mobile .contact {
+  gap: 9px;
+  font-size: 12px;
+}
+.mobile #menu {
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  width: 34px;
+  height: 44px;
+}
+#menu span {
+  display: block;
+  height: 1.5px;
+  width: 22px;
+  background: currentColor;
+}
+.mobile header nav {
+  display: none;
+}
+.mobile header.open nav {
+  display: flex;
+  position: absolute;
+  top: 95%;
+  right: 4vw;
+  flex-direction: column;
+  background: var(--bg);
+  border: 1px solid #80809355;
+  border-radius: 20px;
+  padding: 18px 32px;
+  gap: 6px;
+  font-size: 16px;
+  align-items: start;
+  box-shadow: 0 12px 32px #18182c25;
+}
+.mobile #industries {
+  position: static;
+  border: none;
+  box-shadow: none;
+  padding: 0 0 0 14px;
+}
+.mobile .hero {
+  padding-top: 364px;
+}
+.mobile .hero h1 {
+  font-size: 46px;
+  margin: 0 auto 30px;
+  max-width: 384px;
+}
+.mobile .hero .call,
+.mobile .end .call {
+  height: 54px;
+  font-size: 18px;
+  padding-left: 23px;
+  gap: 16px;
+}
+.mobile .call svg {
+  width: 38px;
+  height: 38px;
+  padding: 12px;
+}
+.mobile .screen .left {
+  left: 22px;
+  top: 98px;
+  width: 386px;
+  transform: none;
+}
+.mobile .left h1,
+.mobile .demo .left h1 {
+  font-size: 44px;
+}
+.mobile .left p,
+.mobile .payoff p,
+.mobile .plan > p,
+.mobile .intro p,
+.mobile .end p {
+  font-size: 19px;
+  line-height: 1.36;
+  margin: 14px 0 0;
+}
+.mobile .discussionPanel,
+.mobile .backlog,
+.mobile .screen .studio {
+  width: 398px;
+  left: 16px;
+  top: 291px;
+  min-height: 0;
+}
+.mobile .discussionPanel {
+  border-radius: 17px;
+}
+.mobile .threadHead {
+  height: 50px;
+  font-size: 20px;
+  gap: 8px;
+  padding-inline: 14px;
+}
+.mobile .threadHead svg {
+  width: 18px;
+}
+.mobile .threadHead span {
+  font-size: 14px;
+  padding: 5px 9px;
+}
+.mobile .conversation {
+  gap: 14px;
+  padding: 18px;
+}
+.mobile .conversation div {
+  font-size: 17px;
+  padding: 12px 16px;
+}
+.mobile .problem .roles,
+.mobile .discussion .roles,
+.mobile .build .actors {
+  inset: 807px 15px auto;
+  width: 400px;
+  font-size: 15px;
+}
+.mobile .discussion .roles {
+  top: 760px;
+  font-size: 14px;
+}
+.mobile .discussionPanel:not(.requestPanel) {
+  top: 278px;
+}
+.mobile .comment {
+  height: 48px;
+  font-size: 14px;
+  display: grid;
+  grid-template-columns: 85px 1fr 34px;
+  gap: 6px;
+  padding-inline: 12px;
+  line-height: 1.2;
+}
+.mobile .comment b {
+  font-size: 14px;
+  gap: 6px;
+  width: auto;
+}
+.mobile .comment time {
+  font-size: 12px;
+}
+.mobile .comment b:before {
+  width: 6px;
+  height: 6px;
+}
+.mobile .backlog {
+  top: 551px;
+  font-size: 16px;
+}
+.mobile .backlog > div {
+  padding-inline: 16px;
+}
+.mobile .qhead {
+  font-size: 20px;
+  height: 52px;
+}
+.mobile .qhead span,
+.mobile .qrow time,
+.mobile .qtitles {
+  font-size: 14px;
+}
+.mobile .qrow span {
+  gap: 6px;
+}
+.mobile .qrow span:before {
+  width: 8px;
+  height: 8px;
+}
+.mobile .chaos .left,
+.mobile .pivot .left {
+  top: 127px;
+}
+.mobile .pivot p br,
+.mobile .build p br,
+.mobile .demo p br,
+.mobile .dev p br {
+  display: none;
+}
+.mobile .pivot h1,
+.mobile .chaos h1 {
+  font-size: 51px;
+}
+.mobile .screen.build .left,
+.mobile .screen.demo .left,
+.mobile .screen.dev .left {
+  top: 87px;
+}
+.mobile .build .left h1,
+.mobile .dev .left h1,
+.mobile .demo .left h1 {
+  font-size: 37px;
+}
+.mobile .joint .left h1 br:first-child {
+  display: none;
+}
+.mobile .build .left p,
+.mobile .demo .left p,
+.mobile .dev .left p {
+  font-size: 17px;
+  margin-top: 10px;
+  line-height: 1.33;
+}
+.mobile .screen.build .studio {
+  top: 250px;
+}
+.mobile .screen.solo .studio {
+  top: 266px;
+}
+.mobile .screen .appbar {
+  height: 38px;
+  gap: 7px;
+  font-size: 15px;
+}
+.mobile .screen .appbar svg {
+  width: 21px;
+  height: 21px;
+}
+.mobile .build .action {
+  font-size: 15px;
+  padding: 7px 11px;
+}
+.mobile .screen .prompt {
+  font-size: 16px;
+  padding: 10px 11px;
+  gap: 7px;
+  border-radius: 11px;
+  margin: 7px 0 10px;
+}
+.mobile .bill .topline,
+.mobile .demo .topline {
+  padding: 10px 14px 6px;
+}
+.mobile .bill h2 {
+  font-size: 21px;
+}
+.mobile .stamp {
+  font-size: 13px;
+}
+.mobile .bill .opts {
+  padding: 0 14px 8px;
+  gap: 5px;
+}
+.mobile .bill .opts button {
+  padding: 7px 10px;
+  font-size: 14px;
+}
+.mobile .bill th,
+.mobile .bill td {
+  height: 34px;
+  font-size: 14px;
+  padding: 0 4px;
+}
+.mobile .bill th {
+  height: 28px;
+  font-size: 13px;
+}
+.mobile .bill :is(td, th):nth-child(2) {
+  display: none;
+}
+.mobile .bill :is(td, th):first-child {
+  width: 37%;
+  padding-left: 13px;
+}
+.mobile .bill :is(td, th):nth-child(3) {
+  width: 20%;
+}
+.mobile .bill :is(td, th):last-child {
+  width: 21%;
+  padding-right: 13px;
+}
+.mobile .mark {
+  height: 19px;
+  width: 19px;
+  margin-right: 6px;
+  font-size: 12px;
+  border-radius: 6px;
+}
+.mobile td :is(.open, .paid) {
+  font-size: 13px;
+  padding: 3px 8px;
+}
+.mobile .bill .result {
+  height: 36px;
+  padding-inline: 14px;
+  font-size: 14px;
+}
+.mobile .bill .summary,
+.mobile .solo .bill:has(tr:nth-child(4)) .summary {
+  margin: 0 12px 6px;
+  font-size: 14px;
+  padding: 5px 8px;
+}
+.mobile .summary strong {
+  font-size: 21px;
+}
+.mobile .summary > div {
+  gap: 8px;
+}
+.mobile .build .actors {
+  top: 804px;
+}
+.mobile .joint .actors {
+  width: 340px;
+  left: 45px;
+}
+.mobile .build .codeLink {
+  font-size: 16px;
+  margin: 2px 0 0 0;
+  padding: 6px 0;
+}
+.mobile .strip button {
+  font-size: 14px;
+  padding: 8px;
+}
+.mobile .strip {
+  gap: 0;
+}
+.mobile .demo .studio {
+  top: 258px;
+}
+.mobile .demo #toCode {
+  font-size: 17px;
+  margin-top: 14px;
+}
+.mobile .editor {
+  margin-top: 21px;
+  border-radius: 14px;
+}
+.mobile .path,
+.mobile .codefoot {
+  padding: 9px 12px;
+  font-size: 14px;
+}
+.mobile .snippet {
+  font-size: 12.25px;
+  line-height: 1.65;
+  padding: 12px 0;
+}
+.mobile .snippet div:before {
+  margin-inline: 8px;
+}
+.mobile .codefoot button {
+  font-size: 14px;
+}
+.mobile .payoff {
+  padding: 190px 20px 0;
+}
+.mobile .payoff h1 {
+  font-size: 46px;
+}
+.mobile .payoff p {
+  max-width: 280px;
+  margin: 25px auto;
+}
+.mobile .plan,
+.mobile .pricing {
+  padding: 98px 18px 0;
+}
+.mobile .plan h1,
+.mobile .pricing h1 {
+  font-size: 43px;
+}
+.mobile .plan > p,
+.mobile .intro p {
+  font-size: 18px;
+}
+.mobile .weeks {
+  position: absolute;
+  inset: 250px 16px auto;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 36px;
+}
+.mobile .week {
+  height: 265px;
+  padding-top: 118px;
+}
+.mobile .module,
+.mobile .week:after,
+.mobile .week:before {
+  display: none;
+}
+.mobile .dates {
+  font-size: 13px;
+  gap: 4px;
+  color: var(--accent);
+}
+.mobile .dates span:before {
+  padding-right: 4px;
+}
+.mobile .week h2 {
+  font-size: 25px;
+  margin: 4px 0;
+}
+.mobile .week p {
+  font-size: 16px;
+  line-height: 1.3;
+}
+.mobile .cards {
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 24px;
+}
+.mobile .card {
+  border-radius: 20px;
+  padding: 20px 22px;
+}
+.mobile .labels h2 {
+  font-size: 23px;
+}
+.mobile .labels small {
+  font-size: 15px;
+}
+.mobile .amount {
+  font-size: 40px;
+  margin: 12px 0;
+}
+.mobile .card p {
+  font-size: 16px;
+  line-height: 1.32;
+  padding-top: 12px;
+}
+.mobile .total {
+  font-size: 22px;
+  margin: 22px auto 14px;
+}
+.mobile .pricing .call {
+  height: 54px;
+  gap: 10px;
+}
+.mobile .pricing .call svg {
+  padding: 10px;
+}
+.mobile .end {
+  padding: 189px 16px 0;
+}
+.mobile .end h1 {
+  font-size: 44px;
+}
+.mobile .end p {
+  max-width: 335px;
+  margin: 22px auto 28px;
+}
+.mobile .closing {
+  height: 290px;
+  padding: 32px calc(22px + var(--bleed));
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+}
+.mobile .identity {
+  gap: 9px;
+}
+.mobile .identity .brand {
+  font-size: 30px;
+}
+.mobile .identity span,
+.mobile .toTop {
+  font-size: 14px;
+}
+.mobile .toTop {
+  gap: 7px;
+}
+.mobile .toTop svg {
+  height: 33px;
+  width: 33px;
+  padding: 7px;
+}
+.mobile .closing nav {
+  grid-area: 2/1/3/3;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+.mobile .closing nav button {
+  text-align: left;
+}
+.mobile .build .left p,
+.mobile .demo .left p,
+.mobile .dev .left p {
+  font-size: 16.5px;
+  letter-spacing: -0.021em;
+}
+.mobile .build .codeLink {
+  font-size: 16px;
+  padding-block: 8px;
+}
+.mobile .screen.solo .studio {
+  top: 279px;
+}
+.mobile .solo .prompt {
+  font-size: 15px;
+}
+.mobile .solo .bill:has(tr:nth-child(4)) td {
+  height: 27px;
+}
+.mobile .solo .bill:has(tr:nth-child(4)) .summary strong {
+  font-size: 19px;
+}
+.mobile .payoff h1 {
+  font-size: 42px;
+  text-wrap: balance;
+}
+.mobile .payoff h1 br {
+  display: none;
+}
+.mobile .screen.demo .studio {
+  top: 260px;
+}
+.mobile .demo .appbar {
+  gap: 5px;
+  font-size: 14px;
+}
+.mobile .demo .appbar svg {
+  display: none;
+}
+.mobile .demo .strip button {
+  padding: 9px 10px;
+}
+@media (max-width: 370px) {
+  .mobile header {
+    gap: 7px;
+  }
+  .mobile header .brand {
+    font-size: 17px;
+  }
+  .mobile .contact {
+    font-size: 11px;
+  }
+}
+#copy {
+  padding: 14px;
+  color: #344acc;
+  font-size: 16px;
+}
+#copy:hover {
+  text-decoration: underline;
+}
