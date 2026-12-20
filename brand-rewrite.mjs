@@ -1339,6 +1339,36 @@ export function applyBranding(
       '<h3><em>UI/UX Design and Branding</em> for HR Platform</h3>',
       '<h3>Eightfold Application Tracking System (ATS)</h3>',
     );
+    if (!branded.includes('superthincr-duplicated-mvp-case')) {
+      const extractIndustryCase = (headingMarkup) => {
+        const headingIndex = branded.indexOf(headingMarkup);
+        const start = branded.lastIndexOf('<div class="industry_case">', headingIndex);
+        if (headingIndex === -1 || start === -1) return null;
+
+        const divTag = /<\/?div\b[^>]*>/g;
+        divTag.lastIndex = start;
+        let depth = 0;
+        let match;
+        while ((match = divTag.exec(branded))) {
+          depth += match[0].startsWith('</') ? -1 : 1;
+          if (depth === 0) {
+            return { start, end: divTag.lastIndex, markup: branded.slice(start, divTag.lastIndex) };
+          }
+        }
+        return null;
+      };
+      const mvpCase = extractIndustryCase('<h3><em>MVP Design </em>for  an HR platform</h3>');
+      const qtalentCase = extractIndustryCase('<h3><em>HR Platform Design</em></h3>');
+      if (mvpCase && qtalentCase) {
+        const duplicateMvpCase = mvpCase.markup
+          .replace(
+            '<div class="industry_case">',
+            '<div class="industry_case superthincr-duplicated-mvp-case">',
+          )
+          .replace(/\s+id="[^"]*"/g, '');
+        branded = `${branded.slice(0, qtalentCase.end)}${duplicateMvpCase}${branded.slice(qtalentCase.end)}`;
+      }
+    }
   }
 
   if (sintaCasePage) {
