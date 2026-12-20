@@ -1393,7 +1393,11 @@ export function applyBranding(
     );
     branded = branded.replace(
       '<div class="breadcrumbs_link is-current is-third">Sinta</div>',
+      '<div class="breadcrumbs_link is-current is-third">CAREER HUB</div>',
+    );
+    branded = branded.replace(
       '<div class="breadcrumbs_link is-current is-third">TA DASHBAORD</div>',
+      '<div class="breadcrumbs_link is-current is-third">CAREER HUB</div>',
     );
     branded = branded.replace(
       /<img\b(?=[^>]*\bclass="cs_subhero-banner")[^>]*>/i,
