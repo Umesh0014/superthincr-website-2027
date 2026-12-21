@@ -244,7 +244,7 @@ const sintaCaseRuntimeMarkup = `
   color: #141515 !important;
 }
 [data-sinta-onboarding-replica] figure + figure {
-  margin-top: 8px !important;
+  margin-top: 16px !important;
 }
 [data-sinta-career-hub-replica] figure + figure {
   margin-top: 16px !important;
