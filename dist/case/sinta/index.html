@@ -1834,6 +1834,10 @@ document.addEventListener('DOMContentLoaded',function(){
       onboardingReplicaParagraph.textContent='We created a centralised homepage that brings together tailored job recommendations, learning opportunities, mentorship and career updates, helping employees discover opportunities aligned with their professional goals.';
     }
     resultsSection.parentElement.insertBefore(onboardingReplica,resultsSection);
+    var careerHubReplica=onboardingReplica.cloneNode(true);
+    careerHubReplica.removeAttribute('data-sinta-onboarding-replica');
+    careerHubReplica.setAttribute('data-sinta-career-hub-replica','');
+    resultsSection.parentElement.insertBefore(careerHubReplica,resultsSection);
   }
 });
 </script>
