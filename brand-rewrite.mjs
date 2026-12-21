@@ -300,6 +300,13 @@ document.addEventListener('DOMContentLoaded',function(){
       uiCollageBackground.style.backgroundColor='#FCFEEB';
     }
   }
+  var onboardingSection=document.querySelector('.cs_section-rich-content');
+  var resultsSection=document.querySelector('.cs_fs-components');
+  if(onboardingSection&&resultsSection&&!document.querySelector('[data-sinta-onboarding-replica]')){
+    var onboardingReplica=onboardingSection.cloneNode(true);
+    onboardingReplica.setAttribute('data-sinta-onboarding-replica','');
+    resultsSection.parentElement.insertBefore(onboardingReplica,resultsSection);
+  }
 });
 </script>
 <script src="/assets/sinta-hero-shader.js?v=3" defer data-superthincr-sinta-shader></script>`;
