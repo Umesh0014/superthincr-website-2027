@@ -1848,6 +1848,11 @@ document.addEventListener('DOMContentLoaded',function(){
     if(careerHubReplicaParagraph){
       careerHubReplicaParagraph.textContent='We designed a project marketplace that enables employees to discover skill-based opportunities while helping managers create projects, identify suitable talent and build cross-functional teams.';
     }
+    var careerHubSharpVisual=careerHubReplica.querySelector('img[alt="Career Hub onboarding screens for reviewing experience and career goals"]');
+    if(careerHubSharpVisual){
+      careerHubSharpVisual.src='/assets/sinta-career-hub-sharp-4k.png?v=1';
+      careerHubSharpVisual.alt='Career Hub personalised homepage with job recommendations, tasks and team activity';
+    }
     resultsSection.parentElement.insertBefore(careerHubReplica,resultsSection);
     var homepageMistBlueVisual=onboardingReplica.querySelector('img[alt="Career Hub onboarding screens for reviewing experience and career goals"]');
     if(homepageMistBlueVisual){
