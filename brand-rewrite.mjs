@@ -246,6 +246,9 @@ const sintaCaseRuntimeMarkup = `
 [data-sinta-onboarding-replica] figure + figure {
   margin-top: 8px !important;
 }
+[data-sinta-career-hub-replica] figure + figure {
+  margin-top: 16px !important;
+}
 </style>
 <script data-superthincr-sinta-runtime>
 document.addEventListener('DOMContentLoaded',function(){
