@@ -1853,6 +1853,13 @@ document.addEventListener('DOMContentLoaded',function(){
       careerHubSharpVisual.src='/assets/sinta-career-hub-sharp-4k.png?v=1';
       careerHubSharpVisual.alt='Career Hub personalised homepage with job recommendations, tasks and team activity';
     }
+    var careerHubDevicePanels=careerHubReplica.querySelector('img[alt="Historical hiring dashboards shown on a laptop, tablet, and overlapping mobile phone"]');
+    if(careerHubDevicePanels){
+      var careerHubDevicePanelsFigure=careerHubDevicePanels.closest('figure');
+      if(careerHubDevicePanelsFigure){
+        careerHubDevicePanelsFigure.remove();
+      }
+    }
     resultsSection.parentElement.insertBefore(careerHubReplica,resultsSection);
     var homepageMistBlueVisual=onboardingReplica.querySelector('img[alt="Career Hub onboarding screens for reviewing experience and career goals"]');
     if(homepageMistBlueVisual){
