@@ -262,16 +262,6 @@ document.addEventListener('DOMContentLoaded',function(){
     }
     moodboardHeading.remove();
   }
-  var timeToFillPanel=document.querySelector('img[src*="sinta-hr-specialists-time-to-fill-full-replacement.png"]');
-  if(timeToFillPanel){
-    timeToFillPanel.src='/assets/sinta-hr-specialists-time-to-fill-transparent.png?v=fcfeeb-bg';
-    var timeToFillBackground=timeToFillPanel.parentElement;
-    if(timeToFillBackground){
-      timeToFillBackground.style.backgroundColor='#FCFEEB';
-      timeToFillBackground.style.borderRadius='20px';
-      timeToFillBackground.style.overflow='hidden';
-    }
-  }
   var specialistsPanel=document.querySelector('img[src*="sinta-hr-specialists-laptop-historical-dashboard.png"]');
   if(specialistsPanel){
     specialistsPanel.src='/assets/sinta-hr-specialists-device-panels-clean-cutout.png?v=ebfceb-clean-cutout';
@@ -1483,6 +1473,10 @@ export function applyBranding(
         `${sintaOnboardingParagraph}${sintaOnboardingMistBlueVisual}`,
       );
     }
+    branded = branded.replace(
+      /<figure id="" class="w-richtext-figure-type-image w-richtext-align-center" data-rt-type="image" data-rt-align="center"><div id=""><img id="" alt="Position time-to-fill modal over the clean-corner Eightfold talent acquisition dashboard" src="\/assets\/sinta-hr-specialists-time-to-fill-full-replacement\.png\?v=full-image" width="auto" height="auto" loading="lazy"><\/div><\/figure>/,
+      '',
+    );
     branded = branded
       .replace(
         /<h2 id="">Process<\/h2>[\s\S]*?(?=<h2 id="">Wireframing<\/h2>)/,
