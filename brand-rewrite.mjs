@@ -1468,6 +1468,15 @@ export function applyBranding(
     );
     branded = branded
       .replace(
+        '<h2 id="">UI/UX design for HR specialists</h2>',
+        '<h2 id="">Simplifying employee onboarding</h2>',
+      )
+      .replace(
+        '<p id="">As part of <a href="/services/ui-ux-design">UI/UX design</a>, we created functionalities for HR specialists. Those included custom templates for each position, a question bank for interviews, and note-taking capabilities during and after interviews.</p>',
+        '<p id="">We designed a personalised onboarding experience that adapts to existing employee information, simplifies profile creation and captures career aspirations to deliver relevant recommendations from day one.</p>',
+      );
+    branded = branded
+      .replace(
         /<h2 id="">Process<\/h2>[\s\S]*?(?=<h2 id="">Wireframing<\/h2>)/,
         '',
       )
