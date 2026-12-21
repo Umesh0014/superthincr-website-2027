@@ -251,7 +251,12 @@ const sintaCaseRuntimeMarkup = `
 }
 .superthincr-sinta-case .cs_section-rich-content figure {
   border-radius: 20px !important;
+  display: block !important;
   overflow: hidden !important;
+}
+.superthincr-sinta-case .cs_section-rich-content figure > div {
+  display: block !important;
+  line-height: 0 !important;
 }
 .superthincr-sinta-case .cs_section-rich-content figure img {
   border-radius: inherit !important;
@@ -359,7 +364,7 @@ document.addEventListener('DOMContentLoaded',function(){
     resultsSection.parentElement.insertBefore(careerHubReplica,resultsSection);
     var homepageMistBlueVisual=onboardingReplica.querySelector('img[alt="Career Hub onboarding screens for reviewing experience and career goals"]');
     if(homepageMistBlueVisual){
-      homepageMistBlueVisual.src='/assets/sinta-career-hub-screen-update-4k.png?v=1';
+      homepageMistBlueVisual.src='/assets/sinta-career-hub-screen-update-trimmed-4k.png?v=1';
       homepageMistBlueVisual.alt='Career Hub project creation interface shown on laptop and tablet';
     }
     var homepageDevicePanels=onboardingReplica.querySelector('img[alt="Historical hiring dashboards shown on a laptop, tablet, and overlapping mobile phone"]');
