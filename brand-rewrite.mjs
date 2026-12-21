@@ -340,6 +340,11 @@ document.addEventListener('DOMContentLoaded',function(){
         careerHubDevicePanelsFigure.remove();
       }
     }
+    var careerHubFeedVisual=careerHubReplica.querySelector('img[alt="Sinta talent acquisition interface collage"]');
+    if(careerHubFeedVisual){
+      careerHubFeedVisual.src='/assets/sinta-career-hub-feed-matched-4k.png?v=1';
+      careerHubFeedVisual.alt='Career Hub employee feed, learning recommendations and project activity collage';
+    }
     resultsSection.parentElement.insertBefore(careerHubReplica,resultsSection);
     var homepageMistBlueVisual=onboardingReplica.querySelector('img[alt="Career Hub onboarding screens for reviewing experience and career goals"]');
     if(homepageMistBlueVisual){
