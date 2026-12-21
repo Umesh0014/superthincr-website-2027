@@ -338,6 +338,11 @@ document.addEventListener('DOMContentLoaded',function(){
         homepageDevicePanelsFigure.remove();
       }
     }
+    var homepageCollage=onboardingReplica.querySelector('img[alt="Sinta talent acquisition interface collage"]');
+    if(homepageCollage){
+      homepageCollage.src='/assets/sinta-career-hub-lavender-4k.png?v=1';
+      homepageCollage.alt='Career Hub internal project marketplace interface collage on a lavender background';
+    }
     var onboardingCollage=onboardingSection.querySelector('img[alt="Sinta talent acquisition interface collage"]');
     if(onboardingCollage){
       var onboardingCollageFigure=onboardingCollage.closest('figure');
