@@ -1825,6 +1825,14 @@ document.addEventListener('DOMContentLoaded',function(){
   if(onboardingSection&&resultsSection&&!document.querySelector('[data-sinta-onboarding-replica]')){
     var onboardingReplica=onboardingSection.cloneNode(true);
     onboardingReplica.setAttribute('data-sinta-onboarding-replica','');
+    var onboardingReplicaHeading=onboardingReplica.querySelector('h2');
+    var onboardingReplicaParagraph=onboardingReplica.querySelector('p');
+    if(onboardingReplicaHeading){
+      onboardingReplicaHeading.textContent='A personalised Career Hub homepage';
+    }
+    if(onboardingReplicaParagraph){
+      onboardingReplicaParagraph.textContent='We created a centralised homepage that brings together tailored job recommendations, learning opportunities, mentorship and career updates, helping employees discover opportunities aligned with their professional goals.';
+    }
     resultsSection.parentElement.insertBefore(onboardingReplica,resultsSection);
   }
 });
