@@ -249,6 +249,14 @@ const sintaCaseRuntimeMarkup = `
 [data-sinta-career-hub-replica] figure + figure {
   margin-top: 16px !important;
 }
+.superthincr-sinta-case .cs_section-rich-content figure {
+  border-radius: 20px !important;
+  overflow: hidden !important;
+}
+.superthincr-sinta-case .cs_section-rich-content figure img {
+  border-radius: inherit !important;
+  display: block;
+}
 </style>
 <script data-superthincr-sinta-runtime>
 document.addEventListener('DOMContentLoaded',function(){
