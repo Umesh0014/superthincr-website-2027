@@ -1837,6 +1837,14 @@ document.addEventListener('DOMContentLoaded',function(){
     var careerHubReplica=onboardingReplica.cloneNode(true);
     careerHubReplica.removeAttribute('data-sinta-onboarding-replica');
     careerHubReplica.setAttribute('data-sinta-career-hub-replica','');
+    var careerHubReplicaHeading=careerHubReplica.querySelector('h2');
+    var careerHubReplicaParagraph=careerHubReplica.querySelector('p');
+    if(careerHubReplicaHeading){
+      careerHubReplicaHeading.textContent='Connecting talent through an internal project marketplace';
+    }
+    if(careerHubReplicaParagraph){
+      careerHubReplicaParagraph.textContent='We designed a project marketplace that enables employees to discover skill-based opportunities while helping managers create projects, identify suitable talent and build cross-functional teams.';
+    }
     resultsSection.parentElement.insertBefore(careerHubReplica,resultsSection);
   }
 });
