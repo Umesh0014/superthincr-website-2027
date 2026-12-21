@@ -326,6 +326,13 @@ document.addEventListener('DOMContentLoaded',function(){
       careerHubReplicaParagraph.textContent='We designed a project marketplace that enables employees to discover skill-based opportunities while helping managers create projects, identify suitable talent and build cross-functional teams.';
     }
     resultsSection.parentElement.insertBefore(careerHubReplica,resultsSection);
+    var homepageMistBlueVisual=onboardingReplica.querySelector('img[alt="Career Hub onboarding screens for reviewing experience and career goals"]');
+    if(homepageMistBlueVisual){
+      var homepageMistBlueFigure=homepageMistBlueVisual.closest('figure');
+      if(homepageMistBlueFigure){
+        homepageMistBlueFigure.remove();
+      }
+    }
     var onboardingCollage=onboardingSection.querySelector('img[alt="Sinta talent acquisition interface collage"]');
     if(onboardingCollage){
       var onboardingCollageFigure=onboardingCollage.closest('figure');
