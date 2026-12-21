@@ -1401,7 +1401,7 @@ export function applyBranding(
     );
     branded = branded.replace(
       /<img\b(?=[^>]*\bclass="cs_subhero-banner")[^>]*>/i,
-      '<img src="/assets/sinta-ai-recruiter-laptop-mockup.png?v=1" loading="eager" fetchpriority="high" alt="AI Recruiter persona selection interface displayed on a laptop" class="cs_subhero-banner">',
+      '<img src="/assets/sinta-career-hub-laptop-mockup-4k.png?v=1" loading="eager" fetchpriority="high" alt="Eightfold Career Hub interface displayed on a laptop" class="cs_subhero-banner">',
     );
     branded = branded
       .replace(
