@@ -262,6 +262,16 @@ document.addEventListener('DOMContentLoaded',function(){
     }
     moodboardHeading.remove();
   }
+  var timeToFillPanel=document.querySelector('img[src*="sinta-hr-specialists-time-to-fill-full-replacement.png"]');
+  if(timeToFillPanel){
+    timeToFillPanel.src='/assets/sinta-hr-specialists-time-to-fill-transparent.png?v=fcfeeb-bg';
+    var timeToFillBackground=timeToFillPanel.parentElement;
+    if(timeToFillBackground){
+      timeToFillBackground.style.backgroundColor='#FCFEEB';
+      timeToFillBackground.style.borderRadius='20px';
+      timeToFillBackground.style.overflow='hidden';
+    }
+  }
   var specialistsPanel=document.querySelector('img[src*="sinta-hr-specialists-laptop-historical-dashboard.png"]');
   if(specialistsPanel){
     specialistsPanel.src='/assets/sinta-hr-specialists-device-panels-clean-cutout.png?v=ebfceb-clean-cutout';
@@ -1465,11 +1475,6 @@ export function applyBranding(
         '<p id="">As part of <a href="/services/ui-ux-design">UI/UX design</a>, we created functionalities for HR specialists. Those included custom templates for each position, a question bank for interviews, and note-taking capabilities during and after interviews.</p>',
         '<p id="">We designed a personalised onboarding experience that adapts to existing employee information, simplifies profile creation and captures career aspirations to deliver relevant recommendations from day one.</p>',
       );
-    const sintaOnboardingVisualsMarkup = '<figure id="" class="w-richtext-figure-type-image w-richtext-align-center" data-rt-type="image" data-rt-align="center"><div id=""><img id="" alt="Employee onboarding flow for reviewing profile experience" src="/assets/sinta-onboarding-review-profile.png?v=1" width="auto" height="auto" loading="lazy"></div></figure><figure id="" class="w-richtext-figure-type-image w-richtext-align-center" data-rt-type="image" data-rt-align="center"><div id=""><img id="" alt="Employee onboarding goals and skills selection screen" src="/assets/sinta-onboarding-goals.png?v=1" width="auto" height="auto" loading="lazy"></div></figure>';
-    branded = branded.replace(
-      /<figure id="" class="w-richtext-figure-type-image w-richtext-align-center" data-rt-type="image" data-rt-align="center"><div id=""><img id="" alt="Position time-to-fill modal over the clean-corner Eightfold talent acquisition dashboard" src="\/assets\/sinta-hr-specialists-time-to-fill-full-replacement\.png\?v=full-image" width="auto" height="auto" loading="lazy"><\/div><\/figure>/,
-      sintaOnboardingVisualsMarkup,
-    );
     branded = branded
       .replace(
         /<h2 id="">Process<\/h2>[\s\S]*?(?=<h2 id="">Wireframing<\/h2>)/,
