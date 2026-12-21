@@ -333,6 +333,13 @@ document.addEventListener('DOMContentLoaded',function(){
         onboardingCollageFigure.remove();
       }
     }
+    var onboardingDevicePanels=onboardingSection.querySelector('img[alt="Historical hiring dashboards shown on a laptop, tablet, and overlapping mobile phone"]');
+    if(onboardingDevicePanels){
+      var onboardingDevicePanelsFigure=onboardingDevicePanels.closest('figure');
+      if(onboardingDevicePanelsFigure){
+        onboardingDevicePanelsFigure.remove();
+      }
+    }
   }
 });
 </script>
