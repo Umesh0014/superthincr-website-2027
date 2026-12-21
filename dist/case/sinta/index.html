@@ -1851,6 +1851,13 @@ document.addEventListener('DOMContentLoaded',function(){
       homepageMistBlueVisual.src='/assets/sinta-career-hub-screen-update-4k.png?v=1';
       homepageMistBlueVisual.alt='Career Hub project creation interface shown on laptop and tablet';
     }
+    var homepageDevicePanels=onboardingReplica.querySelector('img[alt="Historical hiring dashboards shown on a laptop, tablet, and overlapping mobile phone"]');
+    if(homepageDevicePanels){
+      var homepageDevicePanelsFigure=homepageDevicePanels.closest('figure');
+      if(homepageDevicePanelsFigure){
+        homepageDevicePanelsFigure.remove();
+      }
+    }
     var onboardingCollage=onboardingSection.querySelector('img[alt="Sinta talent acquisition interface collage"]');
     if(onboardingCollage){
       var onboardingCollageFigure=onboardingCollage.closest('figure');
