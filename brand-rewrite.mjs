@@ -243,6 +243,9 @@ const sintaCaseRuntimeMarkup = `
 .cs_ba-content > div:nth-child(2) .cs_ba-text {
   color: #141515 !important;
 }
+[data-sinta-onboarding-replica] figure + figure {
+  margin-top: 8px !important;
+}
 </style>
 <script data-superthincr-sinta-runtime>
 document.addEventListener('DOMContentLoaded',function(){
