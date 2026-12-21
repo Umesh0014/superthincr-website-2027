@@ -1475,6 +1475,14 @@ export function applyBranding(
         '<p id="">As part of <a href="/services/ui-ux-design">UI/UX design</a>, we created functionalities for HR specialists. Those included custom templates for each position, a question bank for interviews, and note-taking capabilities during and after interviews.</p>',
         '<p id="">We designed a personalised onboarding experience that adapts to existing employee information, simplifies profile creation and captures career aspirations to deliver relevant recommendations from day one.</p>',
       );
+    const sintaOnboardingParagraph = '<p id="">We designed a personalised onboarding experience that adapts to existing employee information, simplifies profile creation and captures career aspirations to deliver relevant recommendations from day one.</p>';
+    const sintaOnboardingMistBlueVisual = '<figure id="" class="w-richtext-figure-type-image w-richtext-align-center" data-rt-type="image" data-rt-align="center"><div id=""><img id="" alt="Career Hub onboarding screens for reviewing experience and career goals" src="/assets/sinta-career-hub-mist-blue-4k.png?v=1" width="auto" height="auto" loading="lazy"></div></figure>';
+    if (!branded.includes('/assets/sinta-career-hub-mist-blue-4k.png')) {
+      branded = branded.replace(
+        sintaOnboardingParagraph,
+        `${sintaOnboardingParagraph}${sintaOnboardingMistBlueVisual}`,
+      );
+    }
     branded = branded
       .replace(
         /<h2 id="">Process<\/h2>[\s\S]*?(?=<h2 id="">Wireframing<\/h2>)/,
