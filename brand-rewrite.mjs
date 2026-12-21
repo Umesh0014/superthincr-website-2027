@@ -328,10 +328,8 @@ document.addEventListener('DOMContentLoaded',function(){
     resultsSection.parentElement.insertBefore(careerHubReplica,resultsSection);
     var homepageMistBlueVisual=onboardingReplica.querySelector('img[alt="Career Hub onboarding screens for reviewing experience and career goals"]');
     if(homepageMistBlueVisual){
-      var homepageMistBlueFigure=homepageMistBlueVisual.closest('figure');
-      if(homepageMistBlueFigure){
-        homepageMistBlueFigure.remove();
-      }
+      homepageMistBlueVisual.src='/assets/sinta-career-hub-screen-update-4k.png?v=1';
+      homepageMistBlueVisual.alt='Career Hub project creation interface shown on laptop and tablet';
     }
     var onboardingCollage=onboardingSection.querySelector('img[alt="Sinta talent acquisition interface collage"]');
     if(onboardingCollage){
