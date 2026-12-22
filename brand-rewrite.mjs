@@ -1543,6 +1543,25 @@ export function applyBranding(
       branded = `${branded.slice(0, normalizedTaDashboardsCase.start)}${normalizedTaDashboardsMarkup}${branded.slice(normalizedTaDashboardsCase.end)}`;
     }
 
+    const aiRecruiterCase = extractIndustryCase('<h3>Eightfold AI Recruiter</h3>');
+    if (aiRecruiterCase) {
+      const aiRecruiterMarkup = aiRecruiterCase.markup
+        .replace(
+          '<div class="industry-case_tag"><div>Web app design</div></div>',
+          '<div class="industry-case_tag"><div>Website design</div></div>',
+        )
+        .replace(
+          /<div class="industry-case_tag is-flag"><img\b[^>]*><\/div>/,
+          '',
+        )
+        .replace('Results we helped Gradwork achieve', 'Results &amp; impact')
+        .replace('35% improved customer reach', '60% reduced manual workload')
+        .replace('5% user engagement rate', '40% faster hiring cycles')
+        .replace('4% conversion rate', '35% lower recruitment costs')
+        .replace('80% user satisfaction rate', '50% faster interview coordination');
+      branded = `${branded.slice(0, aiRecruiterCase.start)}${aiRecruiterMarkup}${branded.slice(aiRecruiterCase.end)}`;
+    }
+
     const careerHubMarkerIndex = branded.indexOf('data-superthincr-career-hub-case');
     const careerHubCase = extractIndustryCaseAt(
       branded.lastIndexOf('<div class="industry_case"', careerHubMarkerIndex),
