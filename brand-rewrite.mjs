@@ -1417,6 +1417,10 @@ export function applyBranding(
 
   if (hrTechPage) {
     branded = branded.replace(
+      /<div class="industry-hero_tags">[\s\S]*?<\/div>(?=<div class="industry-h1-rich)/,
+      '<div class="industry-hero_tags"><div class="industry-hero_tag">Applicant Tracking (ATS)</div><div class="industry-hero_tag">TA Dashboards</div><div class="industry-hero_tag">AI Recruiter</div><div class="industry-hero_tag">Career Planner &amp; Hub</div></div>',
+    );
+    branded = branded.replace(
       /<img\b(?=[^>]*\bsrc="[^"]*6a996122c78704f513271aa9_hrwc[^\"]*")[^>]*>/i,
       '<img loading="lazy" src="/assets/hrtech-hrwc-scale-mockup.png" alt="Eightfold HR platform displayed on a laptop" class="industry-case_image">',
     );
