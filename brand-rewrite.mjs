@@ -46,6 +46,45 @@ const brandMarkup = `
   margin-left: 0 !important;
   transform: none !important;
 }
+.superthincr-relevel-logo {
+  align-items: flex-start;
+  color: #fff;
+  display: inline-flex;
+  flex-direction: column;
+  font-size: 1.3rem;
+  font-weight: 700;
+  justify-content: center;
+  letter-spacing: -0.04em;
+  line-height: 0.8;
+  max-height: none !important;
+  white-space: nowrap;
+}
+.superthincr-relevel-logo small {
+  font-size: 0.48rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1;
+  margin-top: 0.32rem;
+}
+.superthincr-discovery-logo {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.08rem;
+  max-height: none !important;
+}
+.superthincr-discovery-logo img {
+  display: block;
+  height: 28px;
+  max-width: 150px;
+  object-fit: contain;
+  width: auto;
+}
+.superthincr-discovery-logo b {
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1;
+}
 @media (min-width: 992px) {
   .navbar_dropmenu.superthincr-industries-grid.is-desktop .navbar_dropmenu-section-wrapper {
     display: grid !important;
@@ -69,6 +108,18 @@ const brandMarkup = `
   }
   .navbar_logo-wrapper {
     min-width: 11.5rem;
+  }
+  .industry-hero_bottom .trusted_logos {
+    column-gap: 1.25rem !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    row-gap: 2rem !important;
+  }
+  .industry-hero_bottom .trusted_logo {
+    justify-self: center;
+    max-width: 135px !important;
+  }
+  .industry-hero_bottom .trusted_logos > :last-child {
+    grid-column: 1 / -1;
   }
 }
 </style>
@@ -584,6 +635,13 @@ const additionalTrustedLogos = `
 <img data-superthincr-trusted-logo loading="eager" src="/assets/uber-white.svg" alt="Uber logo" class="trusted_logo" style="height:28px;width:auto;max-width:190px;object-fit:contain">
 <img data-superthincr-trusted-logo loading="eager" src="/assets/amazon-white.svg" alt="Amazon logo" class="trusted_logo" style="height:28px;width:auto;max-width:190px;object-fit:contain">
 <img data-superthincr-trusted-logo loading="eager" src="/assets/discovery-white.svg" alt="Discovery logo" class="trusted_logo" style="height:28px;width:auto;max-width:190px;object-fit:contain">`;
+
+const hrTechAdditionalTrustedLogos = `
+<img data-superthincr-hrtech-trusted-logo loading="eager" src="/assets/eightfold.svg" alt="Eightfold logo" class="trusted_logo" style="height:28px;width:auto;max-width:170px;object-fit:contain">
+<span data-superthincr-hrtech-trusted-logo class="trusted_logo superthincr-relevel-logo" aria-label="Relevel by Unacademy"><strong>Relevel</strong><small>by Unacademy</small></span>
+<img data-superthincr-hrtech-trusted-logo loading="eager" src="/assets/uber-white.svg" alt="Uber logo" class="trusted_logo" style="height:28px;width:auto;max-width:150px;object-fit:contain">
+<img data-superthincr-hrtech-trusted-logo loading="eager" src="/assets/amazon-white.svg" alt="Amazon logo" class="trusted_logo" style="height:28px;width:auto;max-width:150px;object-fit:contain">
+<span data-superthincr-hrtech-trusted-logo class="trusted_logo superthincr-discovery-logo" aria-label="Discovery Plus logo"><img loading="eager" src="/assets/discovery-white.svg" alt=""><b aria-hidden="true">+</b></span>`;
 
 const hrWorkCyclesOriginalHero =
   '<img src="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/69663b102b0145648f19c923_Image%20(1).avif" loading="eager" fetchpriority="high" alt="" sizes="(max-width: 767px) 100vw, (max-width: 991px) 727px, 940px" srcset="https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/69663b102b0145648f19c923_Image%20(1)-p-500.avif 500w, https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/69663b102b0145648f19c923_Image%20(1)-p-800.avif 800w, https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/69663b102b0145648f19c923_Image%20(1).avif 1702w" class="cs-hero-image"/>';
@@ -1424,6 +1482,13 @@ export function applyBranding(
       /<p class="industry-hero_text">[\s\S]*?<\/p>/,
       '<p class="industry-hero_text">We design connected HR experiences across applicant tracking, talent acquisition dashboards, AI recruiting, career planning, and internal mobility—helping recruiters, hiring teams, and employees make faster, more informed decisions.</p>',
     );
+    branded = branded
+      .replace(/<img\b(?=[^>]*\bdata-superthincr-hrtech-trusted-logo\b)[^>]*>\s*/gi, '')
+      .replace(/<span\b(?=[^>]*\bdata-superthincr-hrtech-trusted-logo\b)[^>]*>[\s\S]*?<\/span>\s*/gi, '')
+      .replace(
+        /(<img\b(?=[^>]*\bsrc="[^"]*6a996d7ffdf827744e5aac35_taskora\.avif")[^>]*>)/i,
+        `$1${hrTechAdditionalTrustedLogos}`,
+      );
     branded = branded.replace(
       /<img\b(?=[^>]*\bsrc="[^"]*6a996122c78704f513271aa9_hrwc[^\"]*")[^>]*>/i,
       '<img loading="lazy" src="/assets/hrtech-hrwc-scale-mockup.png" alt="Eightfold HR platform displayed on a laptop" class="industry-case_image">',

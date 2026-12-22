@@ -850,7 +850,12 @@
 	    <img loading="eager" src="https://cdn.prod.website-files.com/65647bbe0d57c8abad78e939/6a91959f2ca26be4ce3ea249_gradwork.avif" alt="lyynk logo" class="trusted_logo">
     	<img loading="eager" src="https://cdn.prod.website-files.com/65647bbe0d57c8abad78e939/6a996d7faa69ccc1a7cc0c20_talenthive.avif" alt="reforge logo" class="trusted_logo">
     	<img loading="eager" src="https://cdn.prod.website-files.com/65647bbe0d57c8abad78e939/6a996d7ffdf827744e5aac35_taskora.avif" alt="piko logo" class="trusted_logo">
-  	</div>
+<img data-superthincr-hrtech-trusted-logo loading="eager" src="/assets/eightfold.svg" alt="Eightfold logo" class="trusted_logo" style="height:28px;width:auto;max-width:170px;object-fit:contain">
+<span data-superthincr-hrtech-trusted-logo class="trusted_logo superthincr-relevel-logo" aria-label="Relevel by Unacademy"><strong>Relevel</strong><small>by Unacademy</small></span>
+<img data-superthincr-hrtech-trusted-logo loading="eager" src="/assets/uber-white.svg" alt="Uber logo" class="trusted_logo" style="height:28px;width:auto;max-width:150px;object-fit:contain">
+<img data-superthincr-hrtech-trusted-logo loading="eager" src="/assets/amazon-white.svg" alt="Amazon logo" class="trusted_logo" style="height:28px;width:auto;max-width:150px;object-fit:contain">
+<span data-superthincr-hrtech-trusted-logo class="trusted_logo superthincr-discovery-logo" aria-label="Discovery Plus logo"><img loading="eager" src="/assets/discovery-white.svg" alt=""><b aria-hidden="true">+</b></span>
+</div>
 </fieldset>
 
 <style>
@@ -2407,6 +2412,45 @@ document.addEventListener('submit',function(event){
   margin-left: 0 !important;
   transform: none !important;
 }
+.superthincr-relevel-logo {
+  align-items: flex-start;
+  color: #fff;
+  display: inline-flex;
+  flex-direction: column;
+  font-size: 1.3rem;
+  font-weight: 700;
+  justify-content: center;
+  letter-spacing: -0.04em;
+  line-height: 0.8;
+  max-height: none !important;
+  white-space: nowrap;
+}
+.superthincr-relevel-logo small {
+  font-size: 0.48rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1;
+  margin-top: 0.32rem;
+}
+.superthincr-discovery-logo {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.08rem;
+  max-height: none !important;
+}
+.superthincr-discovery-logo img {
+  display: block;
+  height: 28px;
+  max-width: 150px;
+  object-fit: contain;
+  width: auto;
+}
+.superthincr-discovery-logo b {
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1;
+}
 @media (min-width: 992px) {
   .navbar_dropmenu.superthincr-industries-grid.is-desktop .navbar_dropmenu-section-wrapper {
     display: grid !important;
@@ -2430,6 +2474,18 @@ document.addEventListener('submit',function(event){
   }
   .navbar_logo-wrapper {
     min-width: 11.5rem;
+  }
+  .industry-hero_bottom .trusted_logos {
+    column-gap: 1.25rem !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    row-gap: 2rem !important;
+  }
+  .industry-hero_bottom .trusted_logo {
+    justify-self: center;
+    max-width: 135px !important;
+  }
+  .industry-hero_bottom .trusted_logos > :last-child {
+    grid-column: 1 / -1;
   }
 }
 </style>
