@@ -1532,10 +1532,10 @@ export function applyBranding(
           'Talent acquisition goals these dashboards helped achieve',
           'Results &amp; impact',
         )
-        .replace('Unified user experience', '4 dashboards tailored to distinct hiring roles')
-        .replace('Distinctive design', 'Urgent tasks and hiring bottlenecks surfaced at a glance')
-        .replace('Unique functionality', 'One-click access to underlying hiring data')
-        .replace('Focus on usability', 'Faster, more informed recruitment decisions')
+        .replace('Unified user experience', '4 role-based dashboards designed')
+        .replace('Distinctive design', '1 unified end-to-end recruitment flow')
+        .replace('Unique functionality', '1-click access to underlying hiring data')
+        .replace('Focus on usability', '24-week customer-validated redesign')
         .replace(
           /<img\b[^>]*\bclass="industry-case_image"[^>]*>/,
           '<img loading="lazy" src="/assets/sinta-eightfold-dashboard-mockup-exact.png" alt="Eightfold talent acquisition dashboard" class="industry-case_image">',
