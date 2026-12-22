@@ -1538,7 +1538,7 @@ export function applyBranding(
         .replace('Focus on usability', '24-week customer-validated redesign')
         .replace(
           /<img\b[^>]*\bclass="industry-case_image"[^>]*>/,
-          '<img loading="lazy" src="/assets/sinta-eightfold-dashboard-mockup-exact.png" alt="Eightfold talent acquisition dashboard" class="industry-case_image">',
+          '<img loading="lazy" src="/assets/ta-dashboards-dark-laptop-card.png?v=1" alt="Eightfold talent acquisition dashboard displayed on a dark laptop mockup" class="industry-case_image">',
         );
       branded = `${branded.slice(0, normalizedTaDashboardsCase.start)}${normalizedTaDashboardsMarkup}${branded.slice(normalizedTaDashboardsCase.end)}`;
     }
