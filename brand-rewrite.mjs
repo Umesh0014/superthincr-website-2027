@@ -1425,6 +1425,23 @@ export function applyBranding(
     );
     branded = branded
       .replace(
+        'Results we helped HRWorkCycles achieve',
+        'Results &amp; impact',
+      )
+      .replace(
+        '+28% conversion from demo to active usage',
+        '35% faster hiring target',
+      )
+      .replace(
+        '91% user satisfaction score',
+        '5 disconnected tools unified into 1 hiring platform',
+      )
+      .replace(
+        '+35% brand recognition across the product suite 2 Behance Awards (UI Design, Experience Desig',
+        '2+ beta customers adopted it, with 4 more requesting access',
+      );
+    branded = branded
+      .replace(
         '<h3><em>Web and Mobile App Design</em> for a recruitment platform</h3>',
         '<h3>Eightfold AI Recruiter</h3>',
       )
