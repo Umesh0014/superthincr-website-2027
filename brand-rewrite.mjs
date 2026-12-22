@@ -1372,6 +1372,7 @@ export function applyBranding(
     hrTechPage = false,
     hrWorkCyclesPage = false,
     sintaCasePage = false,
+    taDashboardsCasePage = false,
     qtalentCasePage = false,
     gradworkCasePage = false,
   } = {},
@@ -1538,7 +1539,7 @@ export function applyBranding(
         .replace('Focus on usability', '24-week customer-validated redesign')
         .replace(
           /<img\b[^>]*\bclass="industry-case_image"[^>]*>/,
-          '<img loading="lazy" src="/assets/ta-dashboards-dark-laptop-card.png?v=1" alt="Eightfold talent acquisition dashboard displayed on a dark laptop mockup" class="industry-case_image">',
+          '<img loading="lazy" src="/assets/ta-dashboards-dark-laptop-card-v2.png?v=1" alt="Eightfold talent acquisition dashboard displayed on a dark laptop mockup" class="industry-case_image">',
         );
       branded = `${branded.slice(0, normalizedTaDashboardsCase.start)}${normalizedTaDashboardsMarkup}${branded.slice(normalizedTaDashboardsCase.end)}`;
     }
@@ -1756,6 +1757,13 @@ export function applyBranding(
         /<h2 id="">Styleguide<\/h2>[\s\S]*?(?=<\/div><\/div><\/div><\/section>)/,
         '',
       );
+  }
+
+  if (taDashboardsCasePage) {
+    branded = branded.replace(
+      /<img\b(?=[^>]*\bclass="cs_subhero-banner")[^>]*>/i,
+      '<img src="/assets/ta-dashboards-dark-laptop-card-v2.png?v=1" loading="eager" fetchpriority="high" alt="Eightfold talent acquisition dashboard displayed on a dark laptop mockup" class="cs_subhero-banner">',
+    );
   }
 
   if (qtalentCasePage) {
@@ -2440,6 +2448,8 @@ function rewriteDirectory(directory, rootDirectory = directory) {
         path === join(rootDirectory, 'works', 'hrworkcycles', 'index.html'),
       sintaCasePage:
         path === join(rootDirectory, 'case', 'sinta', 'index.html'),
+      taDashboardsCasePage:
+        path === join(rootDirectory, 'case', 'ta-dashboards', 'index.html'),
       qtalentCasePage:
         path === join(rootDirectory, 'case', 'qtalent', 'index.html'),
       gradworkCasePage:
