@@ -1617,7 +1617,11 @@ export function applyBranding(
         .replace('Unified user experience', '+42% higher onboarding completion')
         .replace('Distinctive design', '+58% increased opportunity discovery')
         .replace('Unique functionality', '2.5× growth in project participation')
-        .replace('Focus on usability', '1.8× higher employee engagement');
+        .replace('Focus on usability', '1.8× higher employee engagement')
+        .replace(
+          /<img\b[^>]*\bclass="industry-case_image"[^>]*>/,
+          '<img loading="lazy" src="/assets/sinta-career-hub-laptop-mockup-4k.png?v=2" alt="Eightfold Career Hub interface displayed on a laptop" class="industry-case_image">',
+        );
       branded = `${branded.slice(0, careerHubCase.start)}${careerHubMarkup}${branded.slice(careerHubCase.end)}`;
     }
   }
