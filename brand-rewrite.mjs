@@ -1421,44 +1421,89 @@ export function applyBranding(
     );
     branded = branded.replace(
       '<h3><em>UI/UX Design and Branding</em> for HR Platform</h3>',
-      '<h3>Eightfold Application Tracking System (ATS)</h3>',
+      '<h3>Eightfold Applicant Tracking System (ATS)</h3>',
     );
-    branded = branded.replace(
-      'class="industry_case superthincr-duplicated-mvp-case"',
-      'class="industry_case" data-superthincr-duplicated-mvp-case',
-    );
-    branded = branded.replace(
-      /(<div class="industry_case" data-superthincr-duplicated-mvp-case>[\s\S]*?<a)(\s+href="\/case\/sinta"\s+class="industry-case_image-wrapper)/,
-      '$1 id="w-node-_60a16702-8756-66c3-9677-d71d8585b3ab-8585b383"$2',
-    );
-    if (!branded.includes('data-superthincr-duplicated-mvp-case')) {
-      const extractIndustryCase = (headingMarkup) => {
-        const headingIndex = branded.indexOf(headingMarkup);
-        const start = branded.lastIndexOf('<div class="industry_case">', headingIndex);
-        if (headingIndex === -1 || start === -1) return null;
+    branded = branded
+      .replace(
+        '<h3><em>Web and Mobile App Design</em> for a recruitment platform</h3>',
+        '<h3>Eightfold AI Recruiter</h3>',
+      )
+      .replace(
+        '<h3><em>HR Platform Design</em></h3>',
+        '<h3>Eightfold Career Planner</h3>',
+      )
+      .replace(
+        'data-superthincr-duplicated-mvp-case',
+        'data-superthincr-career-hub-case',
+      );
 
-        const divTag = /<\/?div\b[^>]*>/g;
-        divTag.lastIndex = start;
-        let depth = 0;
-        let match;
-        while ((match = divTag.exec(branded))) {
-          depth += match[0].startsWith('</') ? -1 : 1;
-          if (depth === 0) {
-            return { start, end: divTag.lastIndex, markup: branded.slice(start, divTag.lastIndex) };
-          }
+    const extractIndustryCaseAt = (start) => {
+      if (start === -1) return null;
+      const divTag = /<\/?div\b[^>]*>/g;
+      divTag.lastIndex = start;
+      let depth = 0;
+      let match;
+      while ((match = divTag.exec(branded))) {
+        depth += match[0].startsWith('</') ? -1 : 1;
+        if (depth === 0) {
+          return { start, end: divTag.lastIndex, markup: branded.slice(start, divTag.lastIndex) };
         }
-        return null;
-      };
-      const mvpCase = extractIndustryCase('<h3><em>MVP Design </em>for  an HR platform</h3>');
-      const qtalentCase = extractIndustryCase('<h3><em>HR Platform Design</em></h3>');
-      if (mvpCase && qtalentCase) {
-        const duplicateMvpCase = mvpCase.markup
-          .replace(
-            '<div class="industry_case">',
-            '<div class="industry_case" data-superthincr-duplicated-mvp-case>',
-          );
-        branded = `${branded.slice(0, qtalentCase.end)}${duplicateMvpCase}${branded.slice(qtalentCase.end)}`;
       }
+      return null;
+    };
+    const extractIndustryCase = (headingMarkup) => {
+      const headingIndex = branded.indexOf(headingMarkup);
+      return headingIndex === -1
+        ? null
+        : extractIndustryCaseAt(branded.lastIndexOf('<div class="industry_case"', headingIndex));
+    };
+
+    const mvpCaseHeading = '<h3><em>MVP Design </em>for  an HR platform</h3>';
+    const mvpCase = extractIndustryCase(mvpCaseHeading);
+    const careerPlannerCase = extractIndustryCase('<h3>Eightfold Career Planner</h3>');
+    if (mvpCase && careerPlannerCase && !branded.includes('data-superthincr-career-hub-case')) {
+      const careerHubCaseMarkup = mvpCase.markup
+        .replace(
+          '<div class="industry_case">',
+          '<div class="industry_case" data-superthincr-career-hub-case>',
+        )
+        .replace(mvpCaseHeading, '<h3>Eightfold Career Hub</h3>');
+      branded = `${branded.slice(0, careerPlannerCase.end)}${careerHubCaseMarkup}${branded.slice(careerPlannerCase.end)}`;
+    }
+
+    const taDashboardsCase = extractIndustryCase(mvpCaseHeading);
+    if (taDashboardsCase) {
+      const taDashboardsMarkup = taDashboardsCase.markup
+        .replace(mvpCaseHeading, '<h3>Eightfold TA Dashboards</h3>')
+        .replaceAll('href="/case/sinta"', 'href="/case/ta-dashboards"');
+      branded = `${branded.slice(0, taDashboardsCase.start)}${taDashboardsMarkup}${branded.slice(taDashboardsCase.end)}`;
+    }
+
+    const normalizedTaDashboardsCase = extractIndustryCase('<h3>Eightfold TA Dashboards</h3>');
+    if (normalizedTaDashboardsCase) {
+      const normalizedTaDashboardsMarkup = normalizedTaDashboardsCase.markup
+        .replaceAll('href="/case/sinta"', 'href="/case/ta-dashboards"')
+        .replace(
+          'Sinta&#x27;s business goals, which our solutions helped achieve',
+          'Talent acquisition goals these dashboards helped achieve',
+        )
+        .replace(
+          /<img\b[^>]*\bclass="industry-case_image"[^>]*>/,
+          '<img loading="lazy" src="/assets/sinta-eightfold-dashboard-mockup-exact.png" alt="Eightfold talent acquisition dashboard" class="industry-case_image">',
+        );
+      branded = `${branded.slice(0, normalizedTaDashboardsCase.start)}${normalizedTaDashboardsMarkup}${branded.slice(normalizedTaDashboardsCase.end)}`;
+    }
+
+    const careerHubMarkerIndex = branded.indexOf('data-superthincr-career-hub-case');
+    const careerHubCase = extractIndustryCaseAt(
+      branded.lastIndexOf('<div class="industry_case"', careerHubMarkerIndex),
+    );
+    if (careerHubCase) {
+      const careerHubMarkup = careerHubCase.markup
+        .replace(mvpCaseHeading, '<h3>Eightfold Career Hub</h3>')
+        .replace('<h3>Eightfold TA Dashboards</h3>', '<h3>Eightfold Career Hub</h3>')
+        .replaceAll('href="/case/ta-dashboards"', 'href="/case/sinta"');
+      branded = `${branded.slice(0, careerHubCase.start)}${careerHubMarkup}${branded.slice(careerHubCase.end)}`;
     }
   }
 
@@ -2073,11 +2118,11 @@ export function applyBranding(
     );
     branded = branded.replace(
       /(?:<h1><strong><em>HRWorkCycles:\s*<\/em>UI\/UX Design and Branding for\s*<em>HR Platform<\/em><\/strong><\/h1>|<h1><strong>Eightfold Applicant Tracking System \(ATS\)<\/strong><\/h1>)/i,
-      '<h1><strong>Eightfold Application Tracking System (ATS)</strong></h1>',
+      '<h1><strong>Eightfold Applicant Tracking System (ATS)</strong></h1>',
     );
     branded = branded.replace(
-      /(<div\b[^>]*\bclass="[^"]*\bbreadcrumbs_link\b[^"]*\bis-current\b[^"]*"[^>]*>)(?:HRWorkCycles|TALENT TRACKING SYSTEM|APPLICATION TRACKING SYSTEM)(<\/div>)/i,
-      '$1APPLICATION TRACKING SYSTEM$2',
+      /(<div\b[^>]*\bclass="[^"]*\bbreadcrumbs_link\b[^"]*\bis-current\b[^"]*"[^>]*>)(?:HRWorkCycles|TALENT TRACKING SYSTEM|APPLICATION TRACKING SYSTEM|APPLICANT TRACKING SYSTEM)(<\/div>)/i,
+      '$1APPLICANT TRACKING SYSTEM$2',
     );
     branded = branded
       .replace(
