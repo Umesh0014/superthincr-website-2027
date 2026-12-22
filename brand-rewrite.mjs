@@ -1421,6 +1421,10 @@ export function applyBranding(
       '<div class="industry-hero_tags"><div class="industry-hero_tag">Applicant Tracking (ATS)</div><div class="industry-hero_tag">TA Dashboards</div><div class="industry-hero_tag">AI Recruiter</div><div class="industry-hero_tag">Career Planner &amp; Hub</div></div>',
     );
     branded = branded.replace(
+      /<p class="industry-hero_text">[\s\S]*?<\/p>/,
+      '<p class="industry-hero_text">We design connected HR experiences across applicant tracking, talent acquisition dashboards, AI recruiting, career planning, and internal mobility—helping recruiters, hiring teams, and employees make faster, more informed decisions.</p>',
+    );
+    branded = branded.replace(
       /<img\b(?=[^>]*\bsrc="[^"]*6a996122c78704f513271aa9_hrwc[^\"]*")[^>]*>/i,
       '<img loading="lazy" src="/assets/hrtech-hrwc-scale-mockup.png" alt="Eightfold HR platform displayed on a laptop" class="industry-case_image">',
     );
