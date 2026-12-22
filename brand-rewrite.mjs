@@ -1562,6 +1562,29 @@ export function applyBranding(
       branded = `${branded.slice(0, aiRecruiterCase.start)}${aiRecruiterMarkup}${branded.slice(aiRecruiterCase.end)}`;
     }
 
+    const careerPlannerCaseCard = extractIndustryCase('<h3>Eightfold Career Planner</h3>');
+    if (careerPlannerCaseCard) {
+      const careerPlannerMarkup = careerPlannerCaseCard.markup
+        .replace(
+          '<div class="industry-case_tag"><div>UI/UX design</div></div>',
+          '<div class="industry-case_tag"><div>Interaction design</div></div>',
+        )
+        .replace(
+          '<div class="industry-case_tag"><div>Website design</div></div>',
+          '<div class="industry-case_tag"><div>UX strategy</div></div><div class="industry-case_tag"><div>Product design</div></div>',
+        )
+        .replace(
+          /<div class="industry-case_tag is-flag"><img\b[^>]*><\/div>/,
+          '',
+        )
+        .replace('Results we helped QTalent achieve', 'Results &amp; impact')
+        .replace('45% increased popularity among recruiters', '+45% increased career exploration')
+        .replace('+52% professional community expansion', '+38% growth in internal job applications')
+        .replace('x2 talent base growth', '2.4× higher development plan adoption')
+        .replace('x3,5 traffic and engagement boost', '1.8× improved employee engagement');
+      branded = `${branded.slice(0, careerPlannerCaseCard.start)}${careerPlannerMarkup}${branded.slice(careerPlannerCaseCard.end)}`;
+    }
+
     const careerHubMarkerIndex = branded.indexOf('data-superthincr-career-hub-case');
     const careerHubCase = extractIndustryCaseAt(
       branded.lastIndexOf('<div class="industry_case"', careerHubMarkerIndex),
