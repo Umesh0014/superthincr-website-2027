@@ -51,7 +51,7 @@ const brandMarkup = `
   color: #fff;
   display: inline-flex;
   flex-direction: column;
-  font-size: 1.3rem;
+  font-size: 1.7rem;
   font-weight: 700;
   justify-content: center;
   letter-spacing: -0.04em;
@@ -60,7 +60,7 @@ const brandMarkup = `
   white-space: nowrap;
 }
 .superthincr-relevel-logo small {
-  font-size: 0.48rem;
+  font-size: 0.56rem;
   font-weight: 500;
   letter-spacing: 0;
   line-height: 1;
@@ -1482,13 +1482,10 @@ export function applyBranding(
       /<p class="industry-hero_text">[\s\S]*?<\/p>/,
       '<p class="industry-hero_text">We design connected HR experiences across applicant tracking, talent acquisition dashboards, AI recruiting, career planning, and internal mobility—helping recruiters, hiring teams, and employees make faster, more informed decisions.</p>',
     );
-    branded = branded
-      .replace(/<img\b(?=[^>]*\bdata-superthincr-hrtech-trusted-logo\b)[^>]*>\s*/gi, '')
-      .replace(/<span\b(?=[^>]*\bdata-superthincr-hrtech-trusted-logo\b)[^>]*>[\s\S]*?<\/span>\s*/gi, '')
-      .replace(
-        /(<img\b(?=[^>]*\bsrc="[^"]*6a996d7ffdf827744e5aac35_taskora\.avif")[^>]*>)/i,
-        `$1${hrTechAdditionalTrustedLogos}`,
-      );
+    branded = branded.replace(
+      /<div class="trusted_logos">[\s\S]*?<\/div>(?=\s*<\/fieldset>)/,
+      `<div class="trusted_logos">${hrTechAdditionalTrustedLogos}</div>`,
+    );
     branded = branded.replace(
       /<img\b(?=[^>]*\bsrc="[^"]*6a996122c78704f513271aa9_hrwc[^\"]*")[^>]*>/i,
       '<img loading="lazy" src="/assets/hrtech-hrwc-scale-mockup.png" alt="Eightfold HR platform displayed on a laptop" class="industry-case_image">',
