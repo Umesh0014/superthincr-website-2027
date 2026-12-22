@@ -1588,7 +1588,7 @@ export function applyBranding(
         .replace('x3,5 traffic and engagement boost', '1.8× improved employee engagement')
         .replace(
           /<img\b[^>]*\bclass="industry-case_image"[^>]*>/,
-          '<img loading="lazy" src="/assets/qtalent-career-planner-purple-4k.png?v=1" alt="Career Planner role details displayed on a laptop against a purple background" class="industry-case_image">',
+          '<img loading="lazy" src="/assets/qtalent-career-planner-purple-4k.png?v=2" alt="Career Planner role details displayed on a laptop against a purple background" class="industry-case_image">',
         );
       branded = `${branded.slice(0, careerPlannerCaseCard.start)}${careerPlannerMarkup}${branded.slice(careerPlannerCaseCard.end)}`;
     }
