@@ -1558,7 +1558,11 @@ export function applyBranding(
         .replace('35% improved customer reach', '60% reduced manual workload')
         .replace('5% user engagement rate', '40% faster hiring cycles')
         .replace('4% conversion rate', '35% lower recruitment costs')
-        .replace('80% user satisfaction rate', '50% faster interview coordination');
+        .replace('80% user satisfaction rate', '50% faster interview coordination')
+        .replace(
+          /<img\b[^>]*\bclass="industry-case_image"[^>]*>/,
+          '<img loading="lazy" src="/assets/gradwork-ai-recruiter-laptop-screen-mockup-v2.png?v=1" alt="Eightfold AI Recruiter interface displayed on a laptop" class="industry-case_image">',
+        );
       branded = `${branded.slice(0, aiRecruiterCase.start)}${aiRecruiterMarkup}${branded.slice(aiRecruiterCase.end)}`;
     }
 
