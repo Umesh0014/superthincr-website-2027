@@ -1475,6 +1475,22 @@ export function applyBranding(
         : extractIndustryCaseAt(branded.lastIndexOf('<div class="industry_case"', headingIndex));
     };
 
+    const applicantTrackingCase = extractIndustryCase(
+      '<h3>Eightfold Applicant Tracking System (ATS)</h3>',
+    );
+    if (applicantTrackingCase) {
+      const applicantTrackingMarkup = applicantTrackingCase.markup
+        .replace(
+          '<div class="industry-case_tag"><div>Branding</div></div>',
+          '<div class="industry-case_tag"><div>Product design</div></div>',
+        )
+        .replace(
+          /<div class="industry-case_tag is-flag"><img\b[^>]*><\/div>/,
+          '',
+        );
+      branded = `${branded.slice(0, applicantTrackingCase.start)}${applicantTrackingMarkup}${branded.slice(applicantTrackingCase.end)}`;
+    }
+
     const mvpCaseHeading = '<h3><em>MVP Design </em>for  an HR platform</h3>';
     const mvpCase = extractIndustryCase(mvpCaseHeading);
     const careerPlannerCase = extractIndustryCase('<h3>Eightfold Career Planner</h3>');
