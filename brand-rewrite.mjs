@@ -1593,7 +1593,23 @@ export function applyBranding(
       const careerHubMarkup = careerHubCase.markup
         .replace(mvpCaseHeading, '<h3>Eightfold Career Hub</h3>')
         .replace('<h3>Eightfold TA Dashboards</h3>', '<h3>Eightfold Career Hub</h3>')
-        .replaceAll('href="/case/ta-dashboards"', 'href="/case/sinta"');
+        .replaceAll('href="/case/ta-dashboards"', 'href="/case/sinta"')
+        .replace(
+          '<div class="industry-case_tag"><div>Website design</div></div>',
+          '',
+        )
+        .replace(
+          /<div class="industry-case_tag is-flag"><img\b[^>]*><\/div>/,
+          '',
+        )
+        .replace(
+          'Sinta&#x27;s business goals, which our solutions helped achieve',
+          'Results &amp; impact',
+        )
+        .replace('Unified user experience', '+42% higher onboarding completion')
+        .replace('Distinctive design', '+58% increased opportunity discovery')
+        .replace('Unique functionality', '2.5× growth in project participation')
+        .replace('Focus on usability', '1.8× higher employee engagement');
       branded = `${branded.slice(0, careerHubCase.start)}${careerHubMarkup}${branded.slice(careerHubCase.end)}`;
     }
   }
