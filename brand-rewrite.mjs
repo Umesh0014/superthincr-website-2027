@@ -1608,6 +1608,14 @@ export function applyBranding(
       '',
     );
     branded = branded.replace(
+      /<section\b[^>]*\bdata-wf--section-partners--variant="is-hr-tech"[^>]*>[\s\S]*?<\/section>/,
+      '',
+    );
+    branded = branded.replace(
+      /<section\b[^>]*>\s*<div\b[^>]*>\s*<div\s+class="industry-why_wrapper">[\s\S]*?<\/section>/,
+      '',
+    );
+    branded = branded.replace(
       /<section\b[^>]*\bdata-wf--section-results--variant="is-saas"[^>]*>[\s\S]*?<\/section>/,
       '',
     );
