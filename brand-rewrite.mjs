@@ -1615,6 +1615,12 @@ export function applyBranding(
       /<section\b[^>]*>\s*<div\b[^>]*>\s*<div\s+class="industry-why_wrapper">[\s\S]*?<\/section>/,
       '',
     );
+    branded = branded
+      .replace(
+        /<section\b[^>]*>\s*<div\b[^>]*>\s*<div\s+class="industry-process_main-wrapper">[\s\S]*?<\/section>/,
+        '',
+      )
+      .replace(/<!-- process section scroll animation -->\s*<script>[\s\S]*?<\/script>/, '');
     branded = branded.replace(
       /<section\b[^>]*\bdata-wf--section-results--variant="is-saas"[^>]*>[\s\S]*?<\/section>/,
       '',
