@@ -1604,6 +1604,10 @@ export function applyBranding(
 
   if (hrTechPage) {
     branded = branded.replace(
+      /<section\b[^>]*>\s*<div\b[^>]*\bclass="[^"]*\bindustry-reviews_container\b[^"]*"[^>]*>[\s\S]*?<\/section>/,
+      '',
+    );
+    branded = branded.replace(
       /<section\b[^>]*\bdata-wf--section-results--variant="is-saas"[^>]*>[\s\S]*?<\/section>/,
       '',
     );
