@@ -652,20 +652,6 @@ const hrTechProjectMetrics = [
     description: 'Consolidated five disconnected tools to bring recruiting, approvals, and offer generation into one place.',
   },
   {
-    name: 'Eightfold TA Dashboards',
-    href: '/case/ta-dashboards',
-    value: '4',
-    title: 'Role-based hiring dashboards',
-    description: 'Gave four hiring roles a tailored view of urgent tasks, recruiting bottlenecks, and the data behind them.',
-  },
-  {
-    name: 'Eightfold AI Recruiter',
-    href: '/case/gradwork',
-    value: '60%',
-    title: 'Potential reduction in manual workload',
-    description: 'Automating repetitive recruiting tasks could free up recruiters to spend more time with candidates.',
-  },
-  {
     name: 'Eightfold Career Planner',
     href: '/case/qtalent',
     value: '2.4×',
@@ -1621,7 +1607,12 @@ export function applyBranding(
       /<section\b[^>]*\bdata-wf--section-results--variant="is-saas"[^>]*>[\s\S]*?<\/section>/,
       '',
     );
-    if (!branded.includes('class="section superthincr-hr-metrics"')) {
+    if (branded.includes('class="section superthincr-hr-metrics"')) {
+      branded = branded.replace(
+        /<section class="section superthincr-hr-metrics"[^>]*>[\s\S]*?<\/section>/,
+        hrTechProjectMetricsMarkup.trim(),
+      );
+    } else {
       branded = branded.replace(
         /<section\b[^>]*>(?=<div class="w-layout-blockcontainer container-industry w-container"><div class="industry-works_wrapper">)/,
         (projectsSection) => `${hrTechProjectMetricsMarkup}${projectsSection}`,
