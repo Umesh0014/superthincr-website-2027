@@ -1670,6 +1670,7 @@ export function applyBranding(
 
   if (hrTechPage) {
     branded = removeElementWithClass(branded, 'div', 'footer_awards');
+    branded = removeElementWithClass(branded, 'div', 'footer_company-location');
     branded = branded.replace(
       /(<section\b[^>]*>\s*<div\b[^>]*>\s*<div class="industry-products_wrapper">)[\s\S]*?(<\/div><\/div><img\b[^>]*\bclass="industry-products_bg"[^>]*>\s*<\/section>)/,
       (_section, opening, closing) => `${opening}${hrTechProductsMarkup}${closing}`,
