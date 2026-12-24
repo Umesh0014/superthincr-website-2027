@@ -1475,6 +1475,10 @@ export function applyBranding(
 
   if (hrTechPage) {
     branded = branded.replace(
+      /<section\b[^>]*\bdata-wf--section-results--variant="is-saas"[^>]*>[\s\S]*?<\/section>/,
+      '',
+    );
+    branded = branded.replace(
       /<div class="industry-hero_tags">[\s\S]*?<\/div>(?=<div class="industry-h1-rich)/,
       '<div class="industry-hero_tags"><div class="industry-hero_tag">Applicant Tracking (ATS)</div><div class="industry-hero_tag">TA Dashboards</div><div class="industry-hero_tag">AI Recruiter</div><div class="industry-hero_tag">Career Planner &amp; Hub</div></div>',
     );
