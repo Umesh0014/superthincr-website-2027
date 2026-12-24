@@ -667,6 +667,72 @@ const hrTechProjectMetrics = [
   },
 ];
 
+const hrTechProducts = [
+  {
+    name: 'Eightfold Applicant Tracking System (ATS)',
+    href: '/works/hrworkcycles',
+    features: ['Candidate pipelines', 'Hiring approvals', 'Offer management'],
+  },
+  {
+    name: 'Eightfold TA Dashboards',
+    href: '/case/ta-dashboards',
+    features: ['Role-based dashboards', 'Hiring bottlenecks', 'Priority tasks', 'One-click data drill-downs'],
+  },
+  {
+    name: 'Eightfold AI Recruiter',
+    href: '/case/gradwork',
+    features: ['Candidate sourcing', 'Candidate screening', 'Interview scheduling', 'AI recruiting guardrails'],
+  },
+  {
+    name: 'Eightfold Career Planner',
+    href: '/case/qtalent',
+    features: ['Career paths', 'Role exploration', 'Skill insights', 'Mentorship'],
+  },
+  {
+    name: 'Eightfold Career Hub',
+    href: '/case/sinta',
+    features: ['Personalized homepage', 'Employee onboarding', 'Opportunity discovery', 'Internal project marketplace'],
+  },
+];
+
+const hrTechProductsMarkup = `
+  <div class="industry-h2-rich is-products w-richtext"><h2>HR tech products we <em>design</em></h2></div>
+  <div class="industry-products_grid">${hrTechProducts.map(({ name, href, features }) => `
+    <a class="industry-products_card" href="${href}" aria-label="View the ${name} case study">
+      <div class="industry-products_card-top">
+        <img loading="lazy" src="https://cdn.prod.website-files.com/65647bbe0d57c8abad78e939/6a2666c1a70270fa09f32130_arrow.svg" alt="" class="industry-products_card-arrow"/>
+        <h3 class="industry-products_card-heading">${name}</h3>
+      </div>
+      <div class="industry-products_card-tags">${features.map((feature) => `<div class="industry-products_card-tag">${feature}</div>`).join('')}</div>
+    </a>`).join('')}
+  </div>
+`;
+
+const hrTechProductsStyles = `
+<style data-superthincr-hr-products>
+.industry-products_grid .industry-products_card {
+  text-decoration: none;
+}
+.industry-products_card .industry-products_card-heading {
+  color: #fff;
+}
+.industry-products_grid .industry-products_card:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+@media (min-width: 992px) {
+  .industry-products_wrapper .industry-products_grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .industry-products_grid .industry-products_card {
+    grid-column: span 2;
+  }
+  .industry-products_grid .industry-products_card:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+}
+</style>`;
+
 const hrTechProjectMetricsMarkup = `
 <section class="section superthincr-hr-metrics" aria-label="HR Tech project metrics">
   <ul class="superthincr-hr-metrics-list" role="list">
@@ -1603,6 +1669,13 @@ export function applyBranding(
   branded = cleanFooter(branded);
 
   if (hrTechPage) {
+    branded = branded.replace(
+      /(<section\b[^>]*>\s*<div\b[^>]*>\s*<div class="industry-products_wrapper">)[\s\S]*?(<\/div><\/div><img\b[^>]*\bclass="industry-products_bg"[^>]*>\s*<\/section>)/,
+      (_section, opening, closing) => `${opening}${hrTechProductsMarkup}${closing}`,
+    );
+    if (!branded.includes('data-superthincr-hr-products')) {
+      branded = branded.replace('</head>', `${hrTechProductsStyles}\n</head>`);
+    }
     branded = branded.replace(
       /<section\b[^>]*>\s*<div\b[^>]*\bclass="[^"]*\bindustry-reviews_container\b[^"]*"[^>]*>[\s\S]*?<\/section>/,
       '',
