@@ -643,30 +643,6 @@ const hrTechAdditionalTrustedLogos = `
 <img data-superthincr-hrtech-trusted-logo loading="eager" src="/assets/amazon-white.svg" alt="Amazon logo" class="trusted_logo" style="height:28px;width:auto;max-width:150px;object-fit:contain">
 <span data-superthincr-hrtech-trusted-logo class="trusted_logo superthincr-discovery-logo" aria-label="Discovery Plus logo"><img loading="eager" src="/assets/discovery-white.svg" alt=""><b aria-hidden="true">+</b></span>`;
 
-const hrTechProjectMetrics = [
-  {
-    name: 'Eightfold ATS',
-    href: '/works/hrworkcycles',
-    value: '5 → 1',
-    title: 'One unified hiring platform',
-    description: 'Consolidated five disconnected tools to bring recruiting, approvals, and offer generation into one place.',
-  },
-  {
-    name: 'Eightfold Career Planner',
-    href: '/case/qtalent',
-    value: '2.4×',
-    title: 'Higher development plan adoption',
-    description: 'Personalized skill insights and learning recommendations helped employees build career development plans.',
-  },
-  {
-    name: 'Eightfold Career Hub',
-    href: '/case/sinta',
-    value: '2.5×',
-    title: 'Growth in internal project participation',
-    description: 'Skill-based matching and simpler applications helped employees join relevant internal projects.',
-  },
-];
-
 const hrTechProducts = [
   {
     name: 'Eightfold Applicant Tracking System (ATS)',
@@ -729,111 +705,6 @@ const hrTechProductsStyles = `
   }
   .industry-products_grid .industry-products_card:nth-child(4) {
     grid-column: 2 / span 2;
-  }
-}
-</style>`;
-
-const hrTechProjectMetricsMarkup = `
-<section class="section superthincr-hr-metrics" aria-label="HR Tech project metrics">
-  <ul class="superthincr-hr-metrics-list" role="list">
-${hrTechProjectMetrics.map(({ name, href, value, title, description }) => `
-    <li class="superthincr-hr-metric">
-      <a class="superthincr-hr-metric-badge" href="${href}">${name}</a>
-      <p class="superthincr-hr-metric-value">${value}</p>
-      <h2 class="superthincr-hr-metric-title">${title}</h2>
-      <p class="superthincr-hr-metric-description">${description}</p>
-    </li>`).join('')}
-  </ul>
-</section>
-`;
-
-const hrTechProjectMetricsStyles = `
-<style data-superthincr-hr-metrics>
-.superthincr-hr-metrics {
-  padding: clamp(64px, 7vw, 112px) 0;
-  background: radial-gradient(ellipse at 62% -28%, #322ac9 0%, transparent 66%),
-    radial-gradient(ellipse at 104% 78%, #142745 0%, transparent 50%), #0d0d0d;
-}
-.superthincr-hr-metrics-list {
-  --metric-column-gap: clamp(24px, 3vw, 48px);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 52px var(--metric-column-gap);
-  width: min(calc(100% - 64px), 1380px);
-  margin: 0 auto;
-  padding: 0;
-  list-style: none;
-}
-.superthincr-hr-metric {
-  flex: 0 0 calc((100% - 2 * var(--metric-column-gap)) / 3);
-  min-width: 0;
-}
-.superthincr-hr-metric-badge {
-  display: inline-block;
-  position: relative;
-  z-index: 1;
-  max-width: calc(100% - 20px);
-  margin-left: 20px;
-  padding: 10px 16px;
-  border-radius: 999px;
-  background: #292b59;
-  color: #fff;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.35;
-  text-decoration: none;
-  transform: rotate(-5deg);
-}
-.superthincr-hr-metric:first-child .superthincr-hr-metric-badge,
-.superthincr-hr-metric-badge:hover,
-.superthincr-hr-metric-badge:focus-visible {
-  background: #fff;
-  color: #0d0d0d;
-}
-.superthincr-hr-metric-badge:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 4px;
-}
-.superthincr-hr-metric-value {
-  margin: -8px 0 16px;
-  color: #b8b8c4;
-  font-size: clamp(72px, 8vw, 136px);
-  font-weight: 600;
-  letter-spacing: -0.075em;
-  line-height: 1;
-}
-.superthincr-hr-metric-title,
-.superthincr-hr-metric-description {
-  margin: 0;
-  font-size: 18px;
-  letter-spacing: normal;
-  line-height: 1.5;
-}
-.superthincr-hr-metric-title {
-  margin-bottom: 4px;
-  color: #fff;
-  font-weight: 600;
-}
-.superthincr-hr-metric-description {
-  color: #b6b6c2;
-}
-@media (max-width: 991px) {
-  .superthincr-hr-metric {
-    flex-basis: calc((100% - var(--metric-column-gap)) / 2);
-  }
-}
-@media (max-width: 575px) {
-  .superthincr-hr-metrics-list {
-    width: calc(100% - 40px);
-    row-gap: 44px;
-  }
-  .superthincr-hr-metric {
-    flex-basis: 100%;
-  }
-  .superthincr-hr-metric-title,
-  .superthincr-hr-metric-description {
-    font-size: 16px;
   }
 }
 </style>`;
@@ -1720,18 +1591,17 @@ export function applyBranding(
       /<section\b[^>]*\bdata-wf--section-results--variant="is-saas"[^>]*>[\s\S]*?<\/section>/,
       '',
     );
-    if (branded.includes('class="section superthincr-hr-metrics"')) {
-      branded = branded.replace(
-        /<section class="section superthincr-hr-metrics"[^>]*>[\s\S]*?<\/section>/,
-        hrTechProjectMetricsMarkup.trim(),
+    branded = branded
+      .replace(/<section class="section superthincr-hr-metrics"[^>]*>[\s\S]*?<\/section>/, '')
+      .replace(/<style data-superthincr-hr-metrics>[\s\S]*?<\/style>/, '')
+      .replace(
+        /(<div class="home-ready-to-scale__card-title[^"]*">)[^<]*<\/div>/,
+        '$1Make hiring easier for candidates and recruiters.</div>',
+      )
+      .replace(
+        /(<p class="home-ready-to-scale__card-text[^"]*">)[^<]*<\/p>/,
+        '$1Bring us a hiring step that slows your team down or makes candidates drop out. We’ll find where people get stuck and redesign that step with you. Try us free for 3 days.</p>',
       );
-    } else {
-      branded = branded.replace(
-        /<section\b[^>]*>(?=<div class="w-layout-blockcontainer container-industry w-container"><div class="industry-works_wrapper">)/,
-        (projectsSection) => `${hrTechProjectMetricsMarkup}${projectsSection}`,
-      );
-      branded = branded.replace('</head>', `${hrTechProjectMetricsStyles}\n</head>`);
-    }
     branded = branded.replace(
       /<div class="industry-hero_tags">[\s\S]*?<\/div>(?=<div class="industry-h1-rich)/,
       '<div class="industry-hero_tags"><div class="industry-hero_tag">Applicant Tracking (ATS)</div><div class="industry-hero_tag">TA Dashboards</div><div class="industry-hero_tag">AI Recruiter</div><div class="industry-hero_tag">Career Planner &amp; Hub</div></div>',
