@@ -1669,6 +1669,7 @@ export function applyBranding(
   branded = cleanFooter(branded);
 
   if (hrTechPage) {
+    branded = removeElementWithClass(branded, 'div', 'home-ready-to-scale__logos');
     branded = branded
       .replace(/<section\b[^>]*\bdata-wf--section-how--variant="base"[^>]*>[\s\S]*?<\/section>/, '')
       .replace(/<section class="section services-blog_section">[\s\S]*?<\/section>/, '');
