@@ -1680,7 +1680,11 @@ export function applyBranding(
         </a>
       </div><div class="ref-faq_banner-credentials">`)
       .replace('<div class="ref-faq_banner-name">Vladislav Gavriluk</div>', '<div class="ref-faq_banner-name">Umesh Dinde</div>')
-      .replace('<div class="ref-faq_banner-role">Founder &amp; CEO</div>', '<div class="ref-faq_banner-role">Founder</div>');
+      .replace('<div class="ref-faq_banner-role">Founder &amp; CEO</div>', '<div class="ref-faq_banner-role">Founder</div>')
+      .replace(
+        /<p class="ref-faq_text">[^<]*<\/p>/,
+        '<p class="ref-faq_text">“I’d love to hear where your users get stuck. Let’s talk about what they’re trying to do and how we can make it easier together.”</p>',
+      );
     branded = removeElementWithClass(branded, 'div', 'footer_awards');
     branded = removeElementWithClass(branded, 'div', 'footer_company-location');
     branded = branded.replace(
