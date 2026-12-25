@@ -1671,6 +1671,14 @@ export function applyBranding(
   if (hrTechPage) {
     branded = removeElementWithClass(branded, 'div', 'ref-faq_banner-avatar-wrapper');
     branded = branded
+      .replace('<div class="ref-faq_banner-credentials">', `<div class="ref-faq_banner-avatar-wrapper">
+        <a href="https://www.linkedin.com/in/umesh-d/" target="_blank" rel="noopener noreferrer" aria-label="Umesh Dinde on LinkedIn" class="contact-hero_person-card_component w-inline-block">
+          <div class="contact-hero_persone-card-image-wrapper">
+            <div class="contact-hero_persone-image-wrapper"><img src="/assets/umesh-dinde.png" loading="lazy" alt="Umesh Dinde" class="contact-hero_persone-image"/></div>
+            <div class="contact-hero_persone-link"><img src="https://cdn.prod.website-files.com/65647bbe0d57c8abad78e939/65c4a65ae8fbac9c303c40ce_contact-people-linkedin.svg" loading="lazy" alt="" class="contact-hero_people-link-icon"/></div>
+          </div>
+        </a>
+      </div><div class="ref-faq_banner-credentials">`)
       .replace('<div class="ref-faq_banner-name">Vladislav Gavriluk</div>', '<div class="ref-faq_banner-name">Umesh Dinde</div>')
       .replace('<div class="ref-faq_banner-role">Founder &amp; CEO</div>', '<div class="ref-faq_banner-role">Founder</div>');
     branded = removeElementWithClass(branded, 'div', 'footer_awards');
