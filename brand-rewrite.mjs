@@ -1669,6 +1669,10 @@ export function applyBranding(
   branded = cleanFooter(branded);
 
   if (hrTechPage) {
+    branded = removeElementWithClass(branded, 'div', 'ref-faq_banner-avatar-wrapper');
+    branded = branded
+      .replace('<div class="ref-faq_banner-name">Vladislav Gavriluk</div>', '<div class="ref-faq_banner-name">Umesh Dinde</div>')
+      .replace('<div class="ref-faq_banner-role">Founder &amp; CEO</div>', '<div class="ref-faq_banner-role">Founder</div>');
     branded = removeElementWithClass(branded, 'div', 'footer_awards');
     branded = removeElementWithClass(branded, 'div', 'footer_company-location');
     branded = branded.replace(
