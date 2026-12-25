@@ -1597,7 +1597,7 @@ export function applyBranding(
       .replace(/<style data-superthincr-hr-metrics>[\s\S]*?<\/style>/, '')
       .replace(
         /(<div class="home-ready-to-scale__card-title[^"]*">)[^<]*<\/div>/,
-        '$1Make hiring easier for candidates and recruiters.</div>',
+        '$1Hire one design partner who fixes complexity instead of managing around it.</div>',
       )
       .replace(
         /(<p class="home-ready-to-scale__card-text[^"]*">)[^<]*<\/p>/,
