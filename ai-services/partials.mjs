@@ -9,12 +9,14 @@ export const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l
 export const tick = '<i class="tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 6.2 5.2 8.4 9 4.4" /></svg></i>';
 export const cta = (label, href = '#book') =>
   `<a class="btn btn-lime" href="${href}"><span class="btn-ico">${arrow}</span><span class="btn-txt">${label}</span></a>`;
+export const eyebrow = (text) => `<p class="eyebrow">${text}</p>`;
+export const head = (label, title, cls = '') => `<div class="head ${cls}">${eyebrow(label)}<h2 class="h2">${title}</h2></div>`;
 export const checks = (items) => `<ul class="checks">${items.map((i) => `<li>${tick}${i}</li>`).join('')}</ul>`;
 export const status = (live) => `<span class="pill ${live ? 'pill-lime' : ''}">${live ? 'Available now' : 'Coming soon'}</span>`;
 
 export const faq = (title, items) => `
 <section class="wrap section faq" id="faq">
-  <h2 class="h2 center">${title}</h2>
+  ${head('FAQ', title)}
   <div class="faq-grid">
     <aside class="founder">
       <div class="founder-top"><img src="{{root}}assets/umesh.webp" width="64" height="64" alt="Umesh Dinde" loading="lazy" />
@@ -29,22 +31,20 @@ export const faq = (title, items) => `
 </section>`;
 
 export const book = ({ title, text, service }) => `
-<section class="wrap section" id="book">
+<section class="section glow-both" id="book">
   <div class="book">
-    <div>
-      <h2 class="book-h">${title}</h2>
-      <p>${text}</p>
-      ${checks(['Free audit', 'Stop at any stage'])}
-    </div>
+    ${checks(['Free audit', 'Stop at any stage'])}
+    <h2 class="book-h">${title}</h2>
+    <p>${text}</p>
     <form id="book-form">
       <label>Your name<input name="name" autocomplete="name" required /></label>
       <label>Work email<input name="email" type="email" autocomplete="email" required /></label>
-      <label>Service<select name="service">${services
+      <label class="full">Service<select name="service">${services
         .map((s) => `<option${s.id === service ? ' selected' : ''}>${s.name}${s.live ? '' : ' (coming soon)'}</option>`)
         .join('')}</select></label>
-      <label>What would you build first?<textarea name="idea" rows="3"></textarea></label>
-      <button class="btn btn-lime"><span class="btn-ico">${arrow}</span><span class="btn-txt">Write the email</span></button>
-      <small role="status">Opens your email app with a message to hello@superthincr.com.</small>
+      <label class="full">What would you build first?<textarea name="idea" rows="2"></textarea></label>
+      <div class="full form-end"><button class="btn btn-lime"><span class="btn-ico">${arrow}</span><span class="btn-txt">Write the email</span></button>
+      <small role="status">Opens your email app with a message to hello@superthincr.com.</small></div>
     </form>
   </div>
 </section>`;
@@ -67,11 +67,10 @@ export function layout({ path, title, description, body }) {
 <meta property="og:description" content="${description}" />
 <meta property="og:url" content="${url}" />
 <script>/* Relative links need the trailing slash. */ if (!/(\\/|\\.html)$/.test(location.pathname)) location.replace(location.pathname + '/' + location.search + location.hash);</script>
-<link rel="preload" href="{{root}}assets/figtree.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="{{root}}assets/site.css" />
 <script type="module" src="{{root}}assets/site.js"></script>
 </head>
-<body>
+<body class="${path ? 'page' : 'home'}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <a class="brand" href="{{root}}">superthincr</a>
@@ -85,7 +84,7 @@ export function layout({ path, title, description, body }) {
     <a href="{{root}}anyone-can-code/#pricing">Pricing</a>
     <a href="#faq">FAQ</a>
   </nav>
-  <a class="nav-cta" href="#book">Book a free audit</a>
+  <a class="nav-cta" href="#book">Book a free audit<i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" /></svg></i></a>
   <button class="burger" aria-controls="menu" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
 </header>
 <main id="main">
@@ -93,10 +92,10 @@ ${body}
 </main>
 <footer class="footer">
   <div class="wrap footer-grid">
-    <div><a class="brand" href="{{root}}">superthincr</a><p class="footer-line">Experience <em class="serif">abundance.</em></p></div>
+    <div><a class="brand" href="{{root}}">superthincr</a><p class="footer-line">Experience <em class="serif">abundance</em></p><h3>Drop us a line</h3><a class="mail" href="mailto:hello@superthincr.com">hello@superthincr.com</a></div>
     <nav aria-label="Services"><h3>Services</h3>${services.map((s) => `<a href="${serviceHref(s)}">${s.name}</a>`).join('')}</nav>
     <nav aria-label="Get started"><h3>Get started</h3><a href="{{root}}anyone-can-code/#how">How it works</a><a href="{{root}}anyone-can-code/#pricing">Pricing</a><a href="#book">Book a free audit</a></nav>
-    <nav aria-label="Contact"><h3>Contact</h3><a href="mailto:hello@superthincr.com">hello@superthincr.com</a><a href="https://superthincr.com/">Design and development ↗</a></nav>
+    <nav aria-label="Superthincr"><h3>Superthincr</h3><a href="https://superthincr.com/">Design and development ↗</a></nav>
   </div>
   <div class="wrap footer-end">© 2026 Superthincr</div>
 </footer>

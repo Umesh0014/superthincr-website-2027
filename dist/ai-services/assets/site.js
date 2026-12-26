@@ -37,46 +37,18 @@ if (lit && !still) {
   update();
 }
 
-/* Home hero: one lime tile multiplies until it fills the page. */
-const canvas = $('#abundance');
-if (canvas) {
-  const ctx = canvas.getContext('2d');
-  let w, h, tiles, start, frame, visible = true;
-  const STEP = 46;
-  const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
-  const build = () => {
-    const dpr = Math.min(devicePixelRatio, 2);
-    w = canvas.clientWidth; h = canvas.clientHeight;
-    canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const wide = w > 1000, sx = Math.round((w * (wide ? 0.7 : 0.6)) / STEP), sy = Math.round((h * (wide ? 0.3 : 0.24)) / STEP);
-    tiles = [];
-    for (let x = 0; x <= w / STEP; x++) for (let y = 0; y <= h / STEP; y++) {
-      const d = Math.hypot(x - sx, y - sy), r = hash(x, y);
-      // Keep the lower half quiet, where the headline and buttons sit.
-      const calm = 1 - Math.min(1, Math.max(0, (y * STEP - h * (wide ? 0.4 : 0.3)) / (h * 0.24))) * 0.95;
-      const fade = Math.max(0, 1 - d / (wide ? 21 : 13)) * calm;
-      if (fade > 0.015) tiles.push({ x: x * STEP + 4, y: y * STEP + 4, d, r, fade, seed: d === 0 });
-    }
+/* Steps: a line follows the scroll and lights each step it reaches. */
+const steps = $('.steps');
+if (steps && !still) {
+  steps.classList.add('on');
+  const items = $$('li', steps);
+  const follow = () => {
+    const line = innerHeight * 0.6, r = steps.getBoundingClientRect();
+    steps.style.setProperty('--p', Math.max(0, Math.min(1, (line - r.top) / r.height)));
+    items.forEach((li) => li.classList.toggle('lit', li.getBoundingClientRect().top < line));
   };
-  const draw = (now) => {
-    start ??= now;
-    const t = still ? 60 : (now - start) / 1000;
-    ctx.clearRect(0, 0, w, h);
-    for (const k of tiles) {
-      const age = t - 0.35 - k.d * 0.11 - k.r * 0.5;
-      if (age < 0 && !k.seed) continue;
-      const grow = k.seed ? 1 : 1 - Math.pow(1 - Math.min(1, age / 0.6), 3);
-      const wave = still ? 0.4 : Math.pow(Math.max(0, Math.sin(t * 0.9 - k.d * 0.42 + k.r)), 3);
-      const size = (STEP - 8) * grow * (0.86 + 0.14 * wave);
-      const o = (STEP - 8 - size) / 2;
-      ctx.globalAlpha = k.seed ? 1 : k.fade * (0.32 + 0.68 * wave) * (0.45 + 0.55 * k.r);
-      ctx.fillStyle = k.seed || k.r > 0.965 ? '#d0f601' : k.r > 0.7 ? '#93a3ff' : k.r > 0.35 ? '#5a61ff' : '#3a3ec9';
-      ctx.beginPath(); ctx.roundRect(k.x + o, k.y + o, size, size, 9); ctx.fill();
-    }
-    frame = !still && visible ? requestAnimationFrame(draw) : 0;
-  };
-  new ResizeObserver(() => { build(); if (!frame) frame = requestAnimationFrame(draw); }).observe(canvas);
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !frame && tiles) frame = requestAnimationFrame(draw); }).observe(canvas);
+  addEventListener('scroll', follow, { passive: true });
+  follow();
 }
 
 /* Demo */

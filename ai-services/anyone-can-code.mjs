@@ -1,8 +1,8 @@
-import { book, checks, cta, faq, tick } from './partials.mjs';
+import { book, checks, cta, eyebrow, faq, head, tick } from './partials.mjs';
 
 const demo = `
 <section class="wrap section" id="demo">
-  <h2 class="h2 center">Pick a person. <em class="serif">Watch them build.</em></h2>
+  ${head('Try it', 'Pick a person. <em class="serif">Watch them build.</em>')}
   <p class="lead center">Then switch the guardrails off to see what the same prompt does without a system.</p>
   <div class="studio" id="studio">
     <div class="studio-side">
@@ -28,8 +28,8 @@ const demo = `
   </div>
 </section>`;
 
-const step = (when, price, title, text, get, stop) => `
-<li><div class="step-top"><span class="pill">${when}</span><span class="step-price">${price}</span></div>
+const step = (n, when, price, title, text, get, stop) => `
+<li><b class="step-n">${n}</b><div class="step-top"><span class="pill">${when}</span><span class="step-price">${price}</span></div>
 <h3>${title}</h3><p>${text}</p><p class="get"><b>You get:</b> ${get}</p>${stop ? `<p class="stop">${stop}</p>` : ''}</li>`;
 
 const body = `
@@ -64,32 +64,47 @@ const body = `
 
 ${demo}
 
-<section class="wrap section">
-  <h2 class="h2">Your AI tools don’t know<br /><em class="serif">what good looks like</em></h2>
-  <p class="lead">Everyone prompts in their own way, so the code comes back in different formats. The tool can’t tell your standard from a one-off.</p>
+<section class="wrap section glow-r">
+  ${head('Sound familiar?', 'Your AI tools don’t know <em class="serif">what good looks like</em>')}
   <div class="drift">
-    <div><span class="d-btn d1">Save</span><h3>It looks different</h3><p>New colors, new spacing, a new button on every screen.</p></div>
-    <div><span class="d-btn d2">Submit!</span><h3>It behaves differently</h3><p>One form saves as you type. The next one needs a click.</p></div>
-    <div><span class="d-btn d3">&lt;SaveBtn2 /&gt;</span><h3>It’s written differently</h3><p>Engineers rebuild it, so the time you saved is gone.</p></div>
-    <div class="is-good"><span class="d-btn d4">Save</span><h3>We write down the standard</h3><p>What is good, what is bad and what has to stick becomes rules every prompt follows.</p></div>
+    <div><h3>It <em class="serif">looks</em> different<br />every time.</h3><span class="d-row"><span class="d-btn d1">Save</span><span class="d-btn d2">Submit!</span><span class="d-btn d4">Save</span></span><p>Everyone prompts in their own way, so every screen gets new colors, new spacing and a new button.</p></div>
+    <div><h3>It <em class="serif">behaves</em> differently<br />too.</h3><span class="d-row"><span class="d-btn d5">Saved as you type</span><span class="d-btn d5">Click to save</span></span><p>One form saves as you type. The next one needs a click. Your customers notice.</p></div>
+    <div><h3>AI wrote it.<br />Engineering <em class="serif">rebuilds it.</em></h3><span class="d-row"><span class="d-btn d3">&lt;SaveBtn2 /&gt;</span><span class="d-btn d3">.btn-final-new</span></span><p>The code comes back in a different format each time, so the time you saved is gone.</p></div>
+    <div><h3>Nobody wrote down<br /><em class="serif">the standard.</em></h3><span class="d-row"><span class="d-btn d5">Good</span><span class="d-btn d5">Bad</span><span class="d-btn d5">Has to stick</span></span><p>The tool can’t tell your standard from a one-off. We turn yours into rules every prompt follows.</p></div>
+  </div>
+</section>
+
+<section class="wrap section gain glow-l">
+  <div>${eyebrow('What you win')}<h2 class="h2">More ideas shipped, with <em class="serif">the team you have</em></h2></div>
+  <div>
+    <p class="gain-lead">Fewer people to wait for and fewer meetings to explain it. Your customers get what they asked for sooner.</p>
+    <dl class="stats">
+      <div><dt>1</dt><dd><b>Handoff</b>Straight to the back-end engineer.</dd></div>
+      <div><dt>1</dt><dd><b>Month</b>Audit, code base, instructions and training.</dd></div>
+      <div><dt>0</dt><dd><b>New styles</b>Every prompt uses your own components.</dd></div>
+      <div class="acc"><dt>10×</dt><dd><b>Up to 10 times faster</b>When nobody waits for a free designer or front-end engineer.</dd></div>
+    </dl>
   </div>
 </section>
 
 <section class="wrap section split" id="how">
   <div class="split-side">
-    <h2 class="h2">One month, <em class="serif">start to finish</em></h2>
+    ${eyebrow('How it works')}
+    <h2 class="h2-sm">One month from first call<br />to a team that builds</h2>
     <p class="lead">Audit, code base, instructions and training. You can stop at any stage.</p>
+    ${checks(['Free audit', 'Stop at any stage', 'Hosted mocks', 'Training included'])}
     ${cta('Book a free audit')}
   </div>
   <ol class="steps">
-    ${step('Week 1', 'Free', 'Audit', 'We look at your product, code and the way ideas become features today.', 'a clear view of what has to change, and what your team could build first.', 'Not convinced? Stop here and pay nothing. You can come back later.')}
-    ${step('Week 2', '$3,250', 'Proof sprint', 'We take one real idea from your team and build it the new way, in your product’s own style.', 'a working mock your whole company can open.', 'Still not sure? Stop here. You’ve only paid for the sprint.')}
-    ${step('Week 3', '', 'Build', 'We create the code base: your components, your rules, instructions for people and agents, and a place to host mocks.', 'a system that keeps every prompt on standard.')}
-    ${step('Week 4', '$21,600 for weeks 3 and 4', 'Training', 'We train your people on it, whatever their job is, and show your engineers how to take the code in.', 'a team that builds without us.')}
+    ${step('01', 'Week 1', 'Free', 'Audit', 'We look at your product, code and the way ideas become features today.', 'a clear view of what has to change, and what your team could build first.', 'Not convinced? Stop here and pay nothing. You can come back later.')}
+    ${step('02', 'Week 2', '$3,250', 'Proof sprint', 'We take one real idea from your team and build it the new way, in your product’s own style.', 'a working mock your whole company can open.', 'Still not sure? Stop here. You’ve only paid for the sprint.')}
+    ${step('03', 'Week 3', '', 'Build', 'We create the code base: your components, your rules, instructions for people and agents, and a place to host mocks.', 'a system that keeps every prompt on standard.')}
+    ${step('04', 'Week 4', '$21,600 for weeks 3 and 4', 'Training', 'We train your people on it, whatever their job is, and show your engineers how to take the code in.', 'a team that builds without us.')}
   </ol>
 </section>
 
 <section class="wrap section">
+  ${head('Hosted mocks', 'Show the idea, <em class="serif">not a document</em>')}
   <div class="share-card">
     <div><h2>Every mock gets a link<br />your company can open</h2><p>Send it to a colleague or a customer. They click through the real thing, so feedback arrives before engineering starts.</p></div>
     <div class="share-vis" aria-hidden="true">
@@ -102,7 +117,7 @@ ${demo}
 </section>
 
 <section class="wrap section">
-  <h2 class="h2 center">Compare the <em class="serif">three ways to build</em></h2>
+  ${head('Compare', 'Anyone can code vs. <em class="serif">the usual team</em>')}
   <div class="table-scroll" tabindex="0" role="region" aria-label="Comparison"><table class="compare">
     <thead><tr><td></td><th scope="col">Anyone can code</th><th scope="col">The usual team</th><th scope="col">AI tools on their own</th></tr></thead>
     <tbody>
@@ -115,7 +130,7 @@ ${demo}
 </section>
 
 <section class="wrap section" id="pricing">
-  <h2 class="h2 center">Pay as you’re <em class="serif">convinced</em></h2>
+  ${head('Pricing', 'Pay as you’re <em class="serif">convinced</em>')}
   <div class="prices">
     <div class="price"><h3>Audit</h3><b>$0</b><p>See where ideas get stuck and what your team could build first.</p><span>Week 1</span></div>
     <div class="price"><h3>Proof sprint</h3><b>$3,250</b><p>One real idea from your team, built and hosted.</p><span>Week 2</span></div>
@@ -125,7 +140,7 @@ ${demo}
 </section>
 
 <section class="wrap section">
-  <h2 class="h2">The companies <em class="serif">behind this</em></h2>
+  ${head('Proof', 'The companies <em class="serif">behind this</em>', 'left')}
   <dl class="proof">
     <div><dt>Raapid</dt><dd>We’re setting it up for their team now.</dd></div>
     <div><dt>Sparsa</dt><dd>We’ve implemented the system in their company.</dd></div>

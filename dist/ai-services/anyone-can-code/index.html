@@ -11,11 +11,10 @@
 <meta property="og:description" content="Let anyone in your company turn an idea into front-end code your engineers can ship. Set up in 1 month, starting with a free audit." />
 <meta property="og:url" content="https://services.superthincr.com/anyone-can-code/" />
 <script>/* Relative links need the trailing slash. */ if (!/(\/|\.html)$/.test(location.pathname)) location.replace(location.pathname + '/' + location.search + location.hash);</script>
-<link rel="preload" href="../assets/figtree.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="../assets/site.css" />
 <script type="module" src="../assets/site.js"></script>
 </head>
-<body>
+<body class="page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <a class="brand" href="../">superthincr</a>
@@ -30,7 +29,7 @@
     <a href="../anyone-can-code/#pricing">Pricing</a>
     <a href="#faq">FAQ</a>
   </nav>
-  <a class="nav-cta" href="#book">Book a free audit</a>
+  <a class="nav-cta" href="#book">Book a free audit<i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" /></svg></i></a>
   <button class="burger" aria-controls="menu" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
 </header>
 <main id="main">
@@ -66,7 +65,7 @@
 
 
 <section class="wrap section" id="demo">
-  <h2 class="h2 center">Pick a person. <em class="serif">Watch them build.</em></h2>
+  <div class="head "><p class="eyebrow">Try it</p><h2 class="h2">Pick a person. <em class="serif">Watch them build.</em></h2></div>
   <p class="lead center">Then switch the guardrails off to see what the same prompt does without a system.</p>
   <div class="studio" id="studio">
     <div class="studio-side">
@@ -92,40 +91,55 @@
   </div>
 </section>
 
-<section class="wrap section">
-  <h2 class="h2">Your AI tools don’t know<br /><em class="serif">what good looks like</em></h2>
-  <p class="lead">Everyone prompts in their own way, so the code comes back in different formats. The tool can’t tell your standard from a one-off.</p>
+<section class="wrap section glow-r">
+  <div class="head "><p class="eyebrow">Sound familiar?</p><h2 class="h2">Your AI tools don’t know <em class="serif">what good looks like</em></h2></div>
   <div class="drift">
-    <div><span class="d-btn d1">Save</span><h3>It looks different</h3><p>New colors, new spacing, a new button on every screen.</p></div>
-    <div><span class="d-btn d2">Submit!</span><h3>It behaves differently</h3><p>One form saves as you type. The next one needs a click.</p></div>
-    <div><span class="d-btn d3">&lt;SaveBtn2 /&gt;</span><h3>It’s written differently</h3><p>Engineers rebuild it, so the time you saved is gone.</p></div>
-    <div class="is-good"><span class="d-btn d4">Save</span><h3>We write down the standard</h3><p>What is good, what is bad and what has to stick becomes rules every prompt follows.</p></div>
+    <div><h3>It <em class="serif">looks</em> different<br />every time.</h3><span class="d-row"><span class="d-btn d1">Save</span><span class="d-btn d2">Submit!</span><span class="d-btn d4">Save</span></span><p>Everyone prompts in their own way, so every screen gets new colors, new spacing and a new button.</p></div>
+    <div><h3>It <em class="serif">behaves</em> differently<br />too.</h3><span class="d-row"><span class="d-btn d5">Saved as you type</span><span class="d-btn d5">Click to save</span></span><p>One form saves as you type. The next one needs a click. Your customers notice.</p></div>
+    <div><h3>AI wrote it.<br />Engineering <em class="serif">rebuilds it.</em></h3><span class="d-row"><span class="d-btn d3">&lt;SaveBtn2 /&gt;</span><span class="d-btn d3">.btn-final-new</span></span><p>The code comes back in a different format each time, so the time you saved is gone.</p></div>
+    <div><h3>Nobody wrote down<br /><em class="serif">the standard.</em></h3><span class="d-row"><span class="d-btn d5">Good</span><span class="d-btn d5">Bad</span><span class="d-btn d5">Has to stick</span></span><p>The tool can’t tell your standard from a one-off. We turn yours into rules every prompt follows.</p></div>
+  </div>
+</section>
+
+<section class="wrap section gain glow-l">
+  <div><p class="eyebrow">What you win</p><h2 class="h2">More ideas shipped, with <em class="serif">the team you have</em></h2></div>
+  <div>
+    <p class="gain-lead">Fewer people to wait for and fewer meetings to explain it. Your customers get what they asked for sooner.</p>
+    <dl class="stats">
+      <div><dt>1</dt><dd><b>Handoff</b>Straight to the back-end engineer.</dd></div>
+      <div><dt>1</dt><dd><b>Month</b>Audit, code base, instructions and training.</dd></div>
+      <div><dt>0</dt><dd><b>New styles</b>Every prompt uses your own components.</dd></div>
+      <div class="acc"><dt>10×</dt><dd><b>Up to 10 times faster</b>When nobody waits for a free designer or front-end engineer.</dd></div>
+    </dl>
   </div>
 </section>
 
 <section class="wrap section split" id="how">
   <div class="split-side">
-    <h2 class="h2">One month, <em class="serif">start to finish</em></h2>
+    <p class="eyebrow">How it works</p>
+    <h2 class="h2-sm">One month from first call<br />to a team that builds</h2>
     <p class="lead">Audit, code base, instructions and training. You can stop at any stage.</p>
+    <ul class="checks"><li><i class="tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 6.2 5.2 8.4 9 4.4" /></svg></i>Free audit</li><li><i class="tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 6.2 5.2 8.4 9 4.4" /></svg></i>Stop at any stage</li><li><i class="tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 6.2 5.2 8.4 9 4.4" /></svg></i>Hosted mocks</li><li><i class="tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 6.2 5.2 8.4 9 4.4" /></svg></i>Training included</li></ul>
     <a class="btn btn-lime" href="#book"><span class="btn-ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 4.5V13H4.5" /></svg></span><span class="btn-txt">Book a free audit</span></a>
   </div>
   <ol class="steps">
     
-<li><div class="step-top"><span class="pill">Week 1</span><span class="step-price">Free</span></div>
+<li><b class="step-n">01</b><div class="step-top"><span class="pill">Week 1</span><span class="step-price">Free</span></div>
 <h3>Audit</h3><p>We look at your product, code and the way ideas become features today.</p><p class="get"><b>You get:</b> a clear view of what has to change, and what your team could build first.</p><p class="stop">Not convinced? Stop here and pay nothing. You can come back later.</p></li>
     
-<li><div class="step-top"><span class="pill">Week 2</span><span class="step-price">$3,250</span></div>
+<li><b class="step-n">02</b><div class="step-top"><span class="pill">Week 2</span><span class="step-price">$3,250</span></div>
 <h3>Proof sprint</h3><p>We take one real idea from your team and build it the new way, in your product’s own style.</p><p class="get"><b>You get:</b> a working mock your whole company can open.</p><p class="stop">Still not sure? Stop here. You’ve only paid for the sprint.</p></li>
     
-<li><div class="step-top"><span class="pill">Week 3</span><span class="step-price"></span></div>
+<li><b class="step-n">03</b><div class="step-top"><span class="pill">Week 3</span><span class="step-price"></span></div>
 <h3>Build</h3><p>We create the code base: your components, your rules, instructions for people and agents, and a place to host mocks.</p><p class="get"><b>You get:</b> a system that keeps every prompt on standard.</p></li>
     
-<li><div class="step-top"><span class="pill">Week 4</span><span class="step-price">$21,600 for weeks 3 and 4</span></div>
+<li><b class="step-n">04</b><div class="step-top"><span class="pill">Week 4</span><span class="step-price">$21,600 for weeks 3 and 4</span></div>
 <h3>Training</h3><p>We train your people on it, whatever their job is, and show your engineers how to take the code in.</p><p class="get"><b>You get:</b> a team that builds without us.</p></li>
   </ol>
 </section>
 
 <section class="wrap section">
+  <div class="head "><p class="eyebrow">Hosted mocks</p><h2 class="h2">Show the idea, <em class="serif">not a document</em></h2></div>
   <div class="share-card">
     <div><h2>Every mock gets a link<br />your company can open</h2><p>Send it to a colleague or a customer. They click through the real thing, so feedback arrives before engineering starts.</p></div>
     <div class="share-vis" aria-hidden="true">
@@ -138,7 +152,7 @@
 </section>
 
 <section class="wrap section">
-  <h2 class="h2 center">Compare the <em class="serif">three ways to build</em></h2>
+  <div class="head "><p class="eyebrow">Compare</p><h2 class="h2">Anyone can code vs. <em class="serif">the usual team</em></h2></div>
   <div class="table-scroll" tabindex="0" role="region" aria-label="Comparison"><table class="compare">
     <thead><tr><td></td><th scope="col">Anyone can code</th><th scope="col">The usual team</th><th scope="col">AI tools on their own</th></tr></thead>
     <tbody>
@@ -151,7 +165,7 @@
 </section>
 
 <section class="wrap section" id="pricing">
-  <h2 class="h2 center">Pay as you’re <em class="serif">convinced</em></h2>
+  <div class="head "><p class="eyebrow">Pricing</p><h2 class="h2">Pay as you’re <em class="serif">convinced</em></h2></div>
   <div class="prices">
     <div class="price"><h3>Audit</h3><b>$0</b><p>See where ideas get stuck and what your team could build first.</p><span>Week 1</span></div>
     <div class="price"><h3>Proof sprint</h3><b>$3,250</b><p>One real idea from your team, built and hosted.</p><span>Week 2</span></div>
@@ -161,7 +175,7 @@
 </section>
 
 <section class="wrap section">
-  <h2 class="h2">The companies <em class="serif">behind this</em></h2>
+  <div class="head left"><p class="eyebrow">Proof</p><h2 class="h2">The companies <em class="serif">behind this</em></h2></div>
   <dl class="proof">
     <div><dt>Raapid</dt><dd>We’re setting it up for their team now.</dd></div>
     <div><dt>Sparsa</dt><dd>We’ve implemented the system in their company.</dd></div>
@@ -170,26 +184,24 @@
 </section>
 
 
-<section class="wrap section" id="book">
+<section class="section glow-both" id="book">
   <div class="book">
-    <div>
-      <h2 class="book-h">Which idea has <em class="serif">waited longest?</em></h2>
-      <p>Bring it to the audit. We’ll show you how someone on your team could build it.</p>
-      <ul class="checks"><li><i class="tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 6.2 5.2 8.4 9 4.4" /></svg></i>Free audit</li><li><i class="tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 6.2 5.2 8.4 9 4.4" /></svg></i>Stop at any stage</li></ul>
-    </div>
+    <ul class="checks"><li><i class="tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 6.2 5.2 8.4 9 4.4" /></svg></i>Free audit</li><li><i class="tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 6.2 5.2 8.4 9 4.4" /></svg></i>Stop at any stage</li></ul>
+    <h2 class="book-h">Which idea has <em class="serif">waited longest?</em></h2>
+    <p>Bring it to the audit. We’ll show you how someone on your team could build it.</p>
     <form id="book-form">
       <label>Your name<input name="name" autocomplete="name" required /></label>
       <label>Work email<input name="email" type="email" autocomplete="email" required /></label>
-      <label>Service<select name="service"><option selected>Anyone can code</option><option>Lead generation</option><option>Video ads (coming soon)</option><option>Business intelligence (coming soon)</option></select></label>
-      <label>What would you build first?<textarea name="idea" rows="3"></textarea></label>
-      <button class="btn btn-lime"><span class="btn-ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 4.5V13H4.5" /></svg></span><span class="btn-txt">Write the email</span></button>
-      <small role="status">Opens your email app with a message to hello@superthincr.com.</small>
+      <label class="full">Service<select name="service"><option selected>Anyone can code</option><option>Lead generation</option><option>Video ads (coming soon)</option><option>Business intelligence (coming soon)</option></select></label>
+      <label class="full">What would you build first?<textarea name="idea" rows="2"></textarea></label>
+      <div class="full form-end"><button class="btn btn-lime"><span class="btn-ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 4.5V13H4.5" /></svg></span><span class="btn-txt">Write the email</span></button>
+      <small role="status">Opens your email app with a message to hello@superthincr.com.</small></div>
     </form>
   </div>
 </section>
 
 <section class="wrap section faq" id="faq">
-  <h2 class="h2 center">Questions about <em class="serif">anyone can code</em></h2>
+  <div class="head "><p class="eyebrow">FAQ</p><h2 class="h2">Questions about <em class="serif">anyone can code</em></h2></div>
   <div class="faq-grid">
     <aside class="founder">
       <div class="founder-top"><img src="../assets/umesh.webp" width="64" height="64" alt="Umesh Dinde" loading="lazy" />
@@ -209,10 +221,10 @@
 </main>
 <footer class="footer">
   <div class="wrap footer-grid">
-    <div><a class="brand" href="../">superthincr</a><p class="footer-line">Experience <em class="serif">abundance.</em></p></div>
+    <div><a class="brand" href="../">superthincr</a><p class="footer-line">Experience <em class="serif">abundance</em></p><h3>Drop us a line</h3><a class="mail" href="mailto:hello@superthincr.com">hello@superthincr.com</a></div>
     <nav aria-label="Services"><h3>Services</h3><a href="../anyone-can-code/">Anyone can code</a><a href="../#lead-generation">Lead generation</a><a href="../#video-ads">Video ads</a><a href="../#business-intelligence">Business intelligence</a></nav>
     <nav aria-label="Get started"><h3>Get started</h3><a href="../anyone-can-code/#how">How it works</a><a href="../anyone-can-code/#pricing">Pricing</a><a href="#book">Book a free audit</a></nav>
-    <nav aria-label="Contact"><h3>Contact</h3><a href="mailto:hello@superthincr.com">hello@superthincr.com</a><a href="https://superthincr.com/">Design and development ↗</a></nav>
+    <nav aria-label="Superthincr"><h3>Superthincr</h3><a href="https://superthincr.com/">Design and development ↗</a></nav>
   </div>
   <div class="wrap footer-end">© 2026 Superthincr</div>
 </footer>
