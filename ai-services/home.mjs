@@ -88,7 +88,7 @@ const body = `
   ${row({
     id: 'lead-generation', live: true, name: 'Lead generation', visual: leadVisual,
     text: 'We find the companies you should target. Give us permission to make first contact, and we send each one a video sales letter: your avatar, explaining your value to them.',
-    points: ['10% of contacted leads respond within 6 months, or your money back', 'A curated video for your value proposition', 'Sent on WhatsApp, email, Instagram and X', '$5,870 per month'],
+    points: ['When we contact leads our way, 10% respond within 6 months or you get your money back', 'A curated video for your value proposition', 'Sent on WhatsApp, email, Instagram and X', '$5,870 per month'],
     action: `<a class="btn btn-white" href="#book" data-service="Lead generation">Ask about leads</a>`,
   })}
   ${row({
@@ -126,7 +126,7 @@ const body = `
 ${book({ title: 'What would you make <em class="serif">if nobody had to wait?</em>', text: 'Tell us one idea. We’ll audit how your company builds today and show you what’s possible.', service: 'anyone-can-code' })}
 ${faq('Before you <em class="serif">book</em>', [
   ['Where should we start?', 'With “Anyone can code”. The audit is free, and you decide what happens next once you’ve seen the result.'],
-  ['How does the 10% guarantee work?', 'It applies when you give us permission to make first contact. A conversion is a lead we contacted who responds. If fewer than 10% respond within 6 months, you get your money back.'],
+  ['How does the 10% guarantee work?', 'It applies only when we contact the leads ourselves, using our video sales letter method. If your team contacts them another way, the guarantee doesn’t apply. A conversion is a lead we contacted who responds. If fewer than 10% respond within 6 months, you get your money back.'],
   ['How much does lead generation cost?', '$5,870 per month.'],
   ['What is a video sales letter?', 'A short video that explains your value proposition to one kind of customer. We make it with an avatar of you, so nobody on your team has to film anything.'],
   ['When do video ads and reports open?', 'Both are coming soon. Ask for early access and we’ll contact you when they’re ready.'],
