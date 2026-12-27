@@ -2111,6 +2111,13 @@ export function applyBranding(
   }
 
   if (taDashboardsCasePage) {
+    if (!branded.includes('data-superthincr-ta-title')) {
+      branded = branded.replace('</head>', `<style data-superthincr-ta-title>
+.cs_section-hero .cs_hero-content .heading-style-h1 {
+  color: #fff !important;
+}
+</style>\n</head>`);
+    }
     branded = branded.replace(
       /<img\b(?=[^>]*\bclass="cs_subhero-banner")[^>]*>/i,
       '<img src="/assets/ta-dashboards-dark-laptop-card-v2.png?v=1" loading="eager" fetchpriority="high" alt="Eightfold talent acquisition dashboard displayed on a dark laptop mockup" class="cs_subhero-banner">',
