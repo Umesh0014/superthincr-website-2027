@@ -2122,6 +2122,13 @@ export function applyBranding(
   }
 
   if (taDashboardsCasePage) {
+    branded = branded.replace(
+      /<a href="[^"]+"[^>]*class="(?:button-primary [^"]*|regular-text-link)">[\s\S]*?<\/a>/g,
+      (link) => {
+        if (!/>(?:Book a Call|Learn more)<\/div><\/div><\/a>$|>UI\/UX design<\/a>$/.test(link)) return link;
+        return link.replace(/^<a href="[^"]+"/, '<a inert aria-disabled="true" style="pointer-events: none;"');
+      },
+    );
     branded = removeElementWithClass(branded, 'div', 'footer_awards');
     branded = removeElementWithClass(branded, 'div', 'footer_company-location');
     const dashboardServices = ['UI/UX Design', 'Dashboard Design', 'Data Visualization'];
