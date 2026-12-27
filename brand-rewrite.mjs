@@ -714,6 +714,19 @@ const hrWorkCyclesOriginalHero =
 
 const hrWorkCyclesAboutPanelStyles = `
 <style data-superthincr-eightfold-panel>
+.cs-hero-badges-list.ats-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: none;
+}
+.ats-badges .collection-item-3 {
+  width: auto;
+  min-width: 150px;
+  padding-inline: 20px;
+}
 .new-case-hero-container:has(.ats-cover) .cs-hero-title-new_rich-text,
 .new-case-hero-container:has(.ats-cover) .cs-hero-badges-list,
 .cs-hero-image.ats-cover {
@@ -2527,6 +2540,13 @@ export function applyBranding(
   }
 
   if (hrWorkCyclesPage) {
+    const atsServices = ['UI/UX Design', 'Workflow Design', 'Dashboard Design'];
+    branded = branded.replace(
+      /<div class="cs-hero-badges-list [^"]*">[\s\S]*?(?=<div class="cs_hero-bottom">)/,
+      `<div class="cs-hero-badges-list ats-badges" role="list">${atsServices.map(service =>
+        `<div role="listitem" class="collection-item-3 w-inline-block"><p class="paragraph-3">${service}</p></div>`,
+      ).join('')}</div>`,
+    );
     branded = removeElementWithClass(branded, 'div', 'cs_hero-bottom-left');
     branded = branded.replace(
       /<img\b(?=[^>]*\bclass="[^"]*\bcs-hero-image\b[^"]*")[^>]*>/i,
