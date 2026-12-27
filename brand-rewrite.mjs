@@ -2122,6 +2122,8 @@ export function applyBranding(
   }
 
   if (taDashboardsCasePage) {
+    branded = removeElementWithClass(branded, 'div', 'footer_awards');
+    branded = removeElementWithClass(branded, 'div', 'footer_company-location');
     const dashboardServices = ['UI/UX Design', 'Dashboard Design', 'Data Visualization'];
     branded = branded.replace(
       /<div class="cs_hero-tags (?:w-dyn-list|ta-services)"[^>]*>[\s\S]*?(?=<\/div><\/div><\/section>)/,
