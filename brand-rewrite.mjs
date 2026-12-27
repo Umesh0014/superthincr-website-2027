@@ -1540,6 +1540,10 @@ export function applyBranding(
   branded = cleanFooter(branded);
 
   if (hrTechPage) {
+    branded = branded.replace(
+      '<div class="industry-hero_testimonials">',
+      '<div class="industry-hero_testimonials" inert style="visibility: hidden !important;">',
+    );
     branded = removeElementWithClassContainingText(branded, 'div', 'hero_social-proof-bottom', '80+ reviews on');
     branded = removeElementWithClass(branded, 'div', 'home-ready-to-scale__logos');
     branded = branded
