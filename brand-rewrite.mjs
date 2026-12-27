@@ -1545,8 +1545,12 @@ export function applyBranding(
       (link) => link.replace(/href="[^"]+"(?: aria-current="page")?/, 'inert aria-disabled="true" style="pointer-events: none;"'),
     );
     branded = branded.replace(
-      /<a href="\/works#cases"(?=[^>]*>[\s\S]*?Explore all HR Tech Cases<\/div><\/div><\/a>)/,
-      '<a inert aria-disabled="true" style="pointer-events: none;"',
+      /<a\b[^>]*class="button-primary [^"]*"[^>]*>[\s\S]*?<\/a>/g,
+      (button) => {
+        const label = button.match(/<div class="button-primary_text[^"]*">([^<]+)<\/div>/)?.[1].trim();
+        if (!['Book a Call', 'Check Portfolio', 'Discuss partnership', 'Explore all HR Tech Cases'].includes(label)) return button;
+        return button.replace(/^<a href="[^"]+"/, '<a inert aria-disabled="true" style="pointer-events: none;"');
+      },
     );
     if (!branded.includes('data-superthincr-ta-cover')) {
       branded = branded.replace('</head>', `<style data-superthincr-ta-cover>
