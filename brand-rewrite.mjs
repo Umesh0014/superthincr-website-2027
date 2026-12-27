@@ -2124,7 +2124,16 @@ export function applyBranding(
   if (taDashboardsCasePage) {
     const taHeroStyles = `<style data-superthincr-ta-hero>
 .superthincr-sinta-case .cs_section-hero {
-  background: #0c0c0c url("https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/66f3bee8a172955eee933520_1%20section.avif") center / cover no-repeat;
+  background: #09090b;
+}
+.cs_section-hero .ta-beams {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  pointer-events: none;
+  filter: blur(clamp(18px, 3vw, 50px));
+  opacity: 0.85;
 }
 .superthincr-sinta-case .cs_section-hero :is(.heading-style-h1, .breadcrumbs_link, .breadcrumbs_text, .cs_case-tag),
 .superthincr-sinta-case .navbar .nabar_logo-white::after,
@@ -2171,6 +2180,12 @@ export function applyBranding(
     branded = branded
       .replace(/<style data-superthincr-ta-cover>[\s\S]*?<\/style>\n?/, '')
       .replace(/<script [^>]*data-superthincr-sinta-shader[^>]*><\/script>/, '');
+    if (!branded.includes('data-ta-beams')) {
+      branded = branded.replace(
+        /<section class="cs_section-hero">(?:<img [^>]*class="cs_section-hero-bg"[^>]*>)?/,
+        '<section class="cs_section-hero"><canvas class="ta-beams" aria-hidden="true"></canvas><script defer data-ta-beams src="/assets/ta-beams.js"></script>',
+      );
+    }
     branded = branded.replace(/<style data-superthincr-ta-(?:title|hero)>[\s\S]*?<\/style>\n?/, '')
       .replace('</head>', `${taHeroStyles}\n</head>`);
     branded = branded.replace(
