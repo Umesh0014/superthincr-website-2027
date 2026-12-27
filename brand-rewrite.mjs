@@ -1609,7 +1609,7 @@ export function applyBranding(
     );
     branded = branded.replace(
       /<p class="industry-hero_text">[\s\S]*?<\/p>/,
-      '<p class="industry-hero_text">We design connected HR experiences across applicant tracking, talent acquisition dashboards, AI recruiting, career planning, and internal mobility—helping recruiters, hiring teams, and employees make faster, more informed decisions.</p>',
+      '<p class="industry-hero_text">We design connected HR experiences across applicant tracking, talent acquisition dashboards, AI recruiting, career planning, and internal mobility, helping recruiters, hiring teams, and employees make faster, more informed decisions.</p>',
     );
     branded = branded.replace(
       /<div class="trusted_logos">[\s\S]*?<\/div>(?=\s*<\/fieldset>)/,
