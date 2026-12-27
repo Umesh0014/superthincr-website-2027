@@ -2122,7 +2122,28 @@ export function applyBranding(
   }
 
   if (taDashboardsCasePage) {
+    const dashboardServices = ['UI/UX Design', 'Dashboard Design', 'Data Visualization'];
+    branded = branded.replace(
+      /<div class="cs_hero-tags (?:w-dyn-list|ta-services)"[^>]*>[\s\S]*?(?=<\/div><\/div><\/section>)/,
+      `<div class="cs_hero-tags ta-services" role="list">${dashboardServices.map(service =>
+        `<span class="cs_case-tag" role="listitem">${service}</span>`,
+      ).join('')}</div>`,
+    );
     const taHeroStyles = `<style data-superthincr-ta-hero>
+.cs_hero-content .ta-services {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px;
+}
+.cs_hero-content .ta-services .cs_case-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 20px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
 .superthincr-sinta-case .cs_section-hero {
   background: #09090b;
 }
