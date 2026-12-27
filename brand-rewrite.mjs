@@ -714,8 +714,12 @@ const hrWorkCyclesOriginalHero =
 
 const hrWorkCyclesAboutPanelStyles = `
 <style data-superthincr-eightfold-panel>
+.new-case-hero-container:has(.ats-cover) .cs-hero-title-new_rich-text,
+.new-case-hero-container:has(.ats-cover) .cs-hero-badges-list,
 .cs-hero-image.ats-cover {
-  margin-left: auto;
+  margin-inline: auto;
+}
+.cs-hero-image.ats-cover {
   aspect-ratio: 16 / 9;
   min-height: 0;
   height: auto;
