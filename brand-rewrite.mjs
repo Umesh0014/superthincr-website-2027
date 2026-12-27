@@ -1169,6 +1169,13 @@ function removeElementWithClassContainingText(html, tagName, className, text) {
   return html;
 }
 
+export function disableFooterNavigation(html) {
+  return html.replace(
+    /<a\b(?=[^>]*class="footer_link )[^>]*href="\/(?:solutions|services|industries)\/[^"]+"[^>]*>/g,
+    (link) => link.replace(/href="[^"]+"(?: aria-current="page")?/, 'inert aria-disabled="true" style="pointer-events: none;"'),
+  );
+}
+
 function cleanFooter(html) {
   let cleaned = removeElementWithClassContainingText(
     html,
@@ -1605,13 +1612,9 @@ export function applyBranding(
     return `${attribute}=${quote}${value.replace(/arounda/gi, 'superthincr')}${quote}`;
   });
 
-  branded = cleanFooter(branded);
+  branded = disableFooterNavigation(cleanFooter(branded));
 
   if (hrTechPage) {
-    branded = branded.replace(
-      /<a\b(?=[^>]*class="footer_link )[^>]*href="\/(?:solutions|services|industries)\/[^"]+"[^>]*>/g,
-      (link) => link.replace(/href="[^"]+"(?: aria-current="page")?/, 'inert aria-disabled="true" style="pointer-events: none;"'),
-    );
     branded = branded.replace(
       /<a\b[^>]*class="button-primary [^"]*"[^>]*>[\s\S]*?<\/a>/g,
       (button) => {
