@@ -1217,6 +1217,51 @@ function removeLandingPageSections(html) {
   );
 }
 
+const atsRelatedCases = [
+  {
+    name: 'Eightfold TA Dashboards',
+    href: '/case/ta-dashboards',
+    cover: 'ta-dashboards-dark-laptop-card-v2.png?v=1',
+    description: 'Four role-based dashboards help hiring teams spot delays and prioritize tasks.',
+  },
+  {
+    name: 'Eightfold AI Recruiter',
+    href: '/case/gradwork',
+    cover: 'gradwork-ai-recruiter-laptop-screen-mockup-v2.png?v=1',
+    description: 'Recruiters use AI to source candidates, screen applications and schedule interviews.',
+  },
+  {
+    name: 'Eightfold Career Planner',
+    href: '/case/qtalent',
+    cover: 'qtalent-career-planner-purple-4k.png?v=2',
+    description: 'Employees explore career paths and see which skills they need for their next role.',
+  },
+  {
+    name: 'Eightfold Career Hub',
+    href: '/case/sinta',
+    cover: 'sinta-career-hub-laptop-mockup-4k.png?v=2',
+    description: 'Employees find internal jobs and projects that match their skills and interests.',
+  },
+];
+
+const atsRelatedSlides = atsRelatedCases.map(({ name, href, cover, description }) => `
+  <div role="listitem" class="works-feed_cms-item swiper-slide w-dyn-item">
+    <div class="works-feed_cms-item-link">
+      <div class="works-feed_item-images is-case-page"><img loading="lazy" alt="" src="/assets/${cover}" class="works-feed_item-image is-case"/></div>
+      <div class="works-feed_item-info">
+        <div class="works-feed_item-info-main">
+          <h3 class="works-feed_item-title">${name}</h3>
+          <p class="works-feed_item-details">${description}</p>
+        </div>
+        <div class="works-feed_item-tags">
+          <div class="works-feed_item-tag"><div class="works-feed_item-tag-text">HR Tech</div></div>
+          <div class="works-feed_item-tag"><div class="works-feed_item-tag-text">UI/UX Design</div></div>
+        </div>
+      </div>
+      <a aria-label="View ${name} case study" href="${href}" class="works-feed_cms-item-link-overlay w-inline-block"></a>
+    </div>
+  </div>`).join('');
+
 function removeHrWorkCyclesSections(html) {
   const targets = [
     ['div', 'summarise-ai-buttons-wrapper'],
@@ -2676,6 +2721,10 @@ export function applyBranding(
         '/assets/eightfold-ui-positions.png',
       );
     branded = removeHrWorkCyclesSections(branded);
+    branded = branded.replace(
+      /(<div role="list" class="works-feed_cms-list is-case swiper-wrapper w-dyn-items">)[\s\S]*?(?=<\/div><\/div><div class="services-blog_nav-wrapper">)/,
+      (_list, opening) => opening + atsRelatedSlides,
+    );
   }
 
   if (landingPage) {
