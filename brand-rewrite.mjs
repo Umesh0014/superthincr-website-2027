@@ -1564,6 +1564,12 @@ function markNavbarIndustryMenus(html) {
   );
 }
 
+export function applyCaseHeroTypography(html) {
+  const stylesheet = '<link rel="stylesheet" href="/assets/case-hero-title.css">';
+  if (html.includes(stylesheet) || !/class="(?:cs_hero-content|cs-hero-title-new_rich-text)\b/.test(html)) return html;
+  return html.replace('</head>', stylesheet + '\n</head>');
+}
+
 export function applyBranding(
   html,
   {
@@ -2840,7 +2846,7 @@ export function applyBranding(
     return removeLandingPageSections(branded);
   }
 
-  return branded;
+  return applyCaseHeroTypography(branded);
 }
 
 function rewriteDirectory(directory, rootDirectory = directory) {

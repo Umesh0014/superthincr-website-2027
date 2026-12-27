@@ -1,0 +1,17 @@
+@media (min-width: 992px) {
+  .new-case-hero-container:has(.ats-cover) .cs-hero-title-new_rich-text {
+    max-width: 1080px;
+    width: 100%;
+  }
+  .cs_hero-content h1,
+  .cs-hero-title-new_rich-text h1 {
+    font-size: 80px !important;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  .cs_hero-content h1 :is(strong, em, .word),
+  .cs-hero-title-new_rich-text h1 :is(strong, em, .word) {
+    font-size: inherit !important;
+    line-height: inherit !important;
+  }
+}
