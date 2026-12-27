@@ -2111,13 +2111,26 @@ export function applyBranding(
   }
 
   if (taDashboardsCasePage) {
-    if (!branded.includes('data-superthincr-ta-title')) {
-      branded = branded.replace('</head>', `<style data-superthincr-ta-title>
-.cs_section-hero .cs_hero-content .heading-style-h1 {
+    const taHeroStyles = `<style data-superthincr-ta-hero>
+.superthincr-sinta-case .cs_section-hero :is(.heading-style-h1, .breadcrumbs_link, .breadcrumbs_text, .cs_case-tag),
+.superthincr-sinta-case .navbar .nabar_logo-white::after,
+.superthincr-sinta-case .navbar .navbar_links-desktop .navbar_link-title:not(.is-green),
+.superthincr-sinta-case .navbar .navbar_dropdown-toggle-icon {
   color: #fff !important;
 }
-</style>\n</head>`);
-    }
+.superthincr-sinta-case .navbar .navbar_dropdown-toggle-icon svg path {
+  stroke: #fff !important;
+}
+.superthincr-sinta-case .cs_hero-content :is(.breadcrumbs, .cs_case-tag) {
+  background: #ffffff1a;
+  border: 1px solid #ffffff40;
+}
+.superthincr-sinta-case .cs_hero-content .breadcrumbs .breadcrumbs_link {
+  opacity: 1;
+}
+</style>`;
+    branded = branded.replace(/<style data-superthincr-ta-(?:title|hero)>[\s\S]*?<\/style>\n?/, '')
+      .replace('</head>', `${taHeroStyles}\n</head>`);
     branded = branded.replace(
       /<img\b(?=[^>]*\bclass="cs_subhero-banner")[^>]*>/i,
       '<img src="/assets/ta-dashboards-dark-laptop-card-v2.png?v=1" loading="eager" fetchpriority="high" alt="Eightfold talent acquisition dashboard displayed on a dark laptop mockup" class="cs_subhero-banner">',
