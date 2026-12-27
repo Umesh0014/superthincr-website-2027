@@ -1540,6 +1540,20 @@ export function applyBranding(
   branded = cleanFooter(branded);
 
   if (hrTechPage) {
+    if (!branded.includes('data-superthincr-ats-cover')) {
+      branded = branded.replace('</head>', `<style data-superthincr-ats-cover>
+.industry-case_image-wrapper:has(> img[src="/assets/eightfold-ats-laptop-cover.png"]) {
+  max-height: none;
+  aspect-ratio: 16 / 9;
+}
+.industry-case_image[src="/assets/eightfold-ats-laptop-cover.png"] {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: 1.022;
+}
+</style>\n</head>`);
+    }
     if (!branded.includes('data-superthincr-hr-intro')) {
       branded = branded.replace('</head>', `<style data-superthincr-hr-intro>
 @media (min-width: 992px) {
