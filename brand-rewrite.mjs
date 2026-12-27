@@ -752,16 +752,6 @@ const hrWorkCyclesAboutPanelStyles = `
 .cs-about-card .cs_subhero-card-value-new {
   font-size: 24px !important;
 }
-.superthincr-related-cases-dimmed {
-  opacity: 0.2 !important;
-  pointer-events: none !important;
-  user-select: none !important;
-}
-.superthincr-related-cases-dimmed a,
-.superthincr-related-cases-dimmed button,
-.superthincr-related-cases-dimmed [role="button"] {
-  cursor: default !important;
-}
 .cs_about-gallery figure:first-child > div {
   position: relative;
 }
@@ -1416,17 +1406,10 @@ function removeHrWorkCyclesSections(html) {
       `${hrWorkCyclesResultsSection}<section class="cs-section is-dark`,
     );
   }
-  updated = updated
-    .replace(
-      /class="cs-section is-dark superthincr-related-cases-dimmed"(?:\s+inert)?(?:\s+aria-disabled="true")?/,
-      'class="cs-section is-dark"',
-    )
-    .replace(
-      '<section class="cs-section is-dark"><div class="w-layout-blockcontainer cs-container-new w-container"><h2 class="heading-style-h2 is-cs-cases">',
-      '<section class="cs-section is-dark superthincr-related-cases-dimmed" inert aria-disabled="true"><div class="w-layout-blockcontainer cs-container-new w-container"><h2 class="heading-style-h2 is-cs-cases">',
-    );
-
-  return updated;
+  return updated.replace(
+    /class="cs-section is-dark superthincr-related-cases-dimmed"(?:\s+inert)?(?:\s+aria-disabled="true")?/,
+    'class="cs-section is-dark"',
+  );
 }
 
 function disableLandingPageServiceLinks(html) {
