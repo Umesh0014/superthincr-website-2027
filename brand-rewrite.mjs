@@ -1631,10 +1631,6 @@ export function applyBranding(
       `<div class="trusted_logos">${hrTechAdditionalTrustedLogos}</div>`,
     );
     branded = branded.replace(
-      /<img\b(?=[^>]*\bsrc="[^"]*6a996122c78704f513271aa9_hrwc[^\"]*")[^>]*>/i,
-      '<img loading="lazy" src="/assets/hrtech-hrwc-scale-mockup.png" alt="Eightfold HR platform displayed on a laptop" class="industry-case_image">',
-    );
-    branded = branded.replace(
       '<h3><em>UI/UX Design and Branding</em> for HR Platform</h3>',
       '<h3>Eightfold Applicant Tracking System (ATS)</h3>',
     );
@@ -1695,6 +1691,10 @@ export function applyBranding(
     );
     if (applicantTrackingCase) {
       const applicantTrackingMarkup = applicantTrackingCase.markup
+        .replace(
+          /<img\b[^>]*class="industry-case_image"[^>]*>/,
+          '<img loading="lazy" src="/assets/eightfold-ats-laptop-cover.png" alt="Eightfold ATS position creation screen on a laptop" class="industry-case_image">',
+        )
         .replace(
           '<div class="industry-case_tag"><div>Branding</div></div>',
           '<div class="industry-case_tag"><div>Product design</div></div>',
