@@ -715,6 +715,7 @@ const hrWorkCyclesOriginalHero =
 const hrWorkCyclesAboutPanelStyles = `
 <style data-superthincr-eightfold-panel>
 .cs-hero-image.ats-cover {
+  margin-left: auto;
   aspect-ratio: 16 / 9;
   min-height: 0;
   height: auto;
@@ -2522,16 +2523,7 @@ export function applyBranding(
   }
 
   if (hrWorkCyclesPage) {
-    branded = branded.replace(
-      '<h2><em>People-first</em> HR experience</h2>',
-      '<h2><em>Seamless</em> hiring experience</h2>',
-    );
-    if (!branded.includes('<div class="cs_hero-bottom-left">')) {
-      branded = branded.replace(
-        '<div class="cs_hero-bottom">',
-        '<div class="cs_hero-bottom"><div class="cs_hero-bottom-left"><div class="cs-hero-sub-title_rich-text w-richtext"><h2><em>Seamless</em> hiring experience</h2></div></div>',
-      );
-    }
+    branded = removeElementWithClass(branded, 'div', 'cs_hero-bottom-left');
     branded = branded.replace(
       /<img\b(?=[^>]*\bclass="[^"]*\bcs-hero-image\b[^"]*")[^>]*>/i,
       '<div class="cs-hero-image ats-cover"><img src="/assets/eightfold-ats-laptop-cover.png" loading="eager" fetchpriority="high" alt="Eightfold ATS position creation screen on a laptop"></div>',
