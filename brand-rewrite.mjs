@@ -1623,15 +1623,19 @@ export function applyBranding(
         return button.replace(/^<a href="[^"]+"/, '<a inert aria-disabled="true" style="pointer-events: none;"');
       },
     );
-    if (!branded.includes('data-superthincr-ta-cover')) {
+  }
+  if ((hrTechPage || taDashboardsCasePage) && !branded.includes('data-superthincr-ta-cover')) {
       branded = branded.replace('</head>', `<style data-superthincr-ta-cover>
+.cs_subhero-content .cs_subhero-banner:has(> .ta-laptop),
 .industry-case_image-wrapper:has(> .ta-laptop) {
   max-height: none;
   aspect-ratio: 1.42;
   overflow: hidden;
   align-items: flex-start;
 }
+.cs_subhero-banner .ta-laptop,
 .industry-case_image-wrapper .ta-laptop {
+  display: block;
   position: relative;
   container-type: inline-size;
   width: 100%;
@@ -1663,6 +1667,7 @@ export function applyBranding(
 }
 </style>\n</head>`);
     }
+  if (hrTechPage) {
     if (!branded.includes('data-superthincr-ats-cover')) {
       branded = branded.replace('</head>', `<style data-superthincr-ats-cover>
 .industry-case_image-wrapper:has(> img[src="/assets/eightfold-ats-laptop-cover.png"]) {
@@ -2133,7 +2138,7 @@ export function applyBranding(
       .replace('</head>', `${taHeroStyles}\n</head>`);
     branded = branded.replace(
       /<img\b(?=[^>]*\bclass="cs_subhero-banner")[^>]*>/i,
-      '<img src="/assets/ta-dashboards-dark-laptop-card-v2.png?v=1" loading="eager" fetchpriority="high" alt="Eightfold talent acquisition dashboard displayed on a dark laptop mockup" class="cs_subhero-banner">',
+      '<div class="cs_subhero-banner"><div class="ta-laptop"><img src="/assets/ta-dashboards-dark-laptop-card-v2.png?v=1" loading="eager" fetchpriority="high" alt="Eightfold talent acquisition dashboard displayed on a dark laptop mockup"></div></div>',
     );
   }
 
