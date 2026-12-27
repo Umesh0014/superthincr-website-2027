@@ -2133,9 +2133,6 @@ export function applyBranding(
 .superthincr-sinta-case .cs_hero-content .breadcrumbs .breadcrumbs_link {
   opacity: 1;
 }
-.cs_subhero-banner .ta-laptop > img {
-  filter: brightness(1.6) contrast(0.94);
-}
 </style>`;
     branded = branded.replace(/<style data-superthincr-ta-(?:title|hero)>[\s\S]*?<\/style>\n?/, '')
       .replace('</head>', `${taHeroStyles}\n</head>`);
