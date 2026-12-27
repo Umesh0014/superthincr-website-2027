@@ -1624,7 +1624,7 @@ export function applyBranding(
       },
     );
   }
-  if ((hrTechPage || taDashboardsCasePage) && !branded.includes('data-superthincr-ta-cover')) {
+  if (hrTechPage && !branded.includes('data-superthincr-ta-cover')) {
       branded = branded.replace('</head>', `<style data-superthincr-ta-cover>
 .cs_subhero-content .cs_subhero-banner:has(> .ta-laptop),
 .industry-case_image-wrapper:has(> .ta-laptop) {
@@ -2117,6 +2117,9 @@ export function applyBranding(
 
   if (taDashboardsCasePage) {
     const taHeroStyles = `<style data-superthincr-ta-hero>
+.superthincr-sinta-case .cs_section-hero {
+  background: #0c0c0c url("https://cdn.prod.website-files.com/658162679bc86c0ec2f2732b/66f3bee8a172955eee933520_1%20section.avif") center / cover no-repeat;
+}
 .superthincr-sinta-case .cs_section-hero :is(.heading-style-h1, .breadcrumbs_link, .breadcrumbs_text, .cs_case-tag),
 .superthincr-sinta-case .navbar .nabar_logo-white::after,
 .superthincr-sinta-case .navbar .navbar_links-desktop .navbar_link-title:not(.is-green),
@@ -2133,12 +2136,40 @@ export function applyBranding(
 .superthincr-sinta-case .cs_hero-content .breadcrumbs .breadcrumbs_link {
   opacity: 1;
 }
+.superthincr-sinta-case .cs_subhero-content .ta-dashboard-hero {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3120 / 1760;
+  overflow: hidden;
+  background: url("/assets/gradwork-dashboard-laptop-mockup.png") center / cover no-repeat;
+}
+/* Fit the Eightfold screen to the angled display above the keyboard. */
+.ta-dashboard-hero::after {
+  content: "";
+  position: absolute;
+  inset: 26.65% auto auto 30.58%;
+  width: 100%;
+  height: 100%;
+  background: url("/assets/sinta-eightfold-dashboard-mockup-readable.png") 50% 44.72% / 186.6% 163% no-repeat;
+  clip-path: polygon(0 0, 44% 0, 44% 4%, 62% 4%, 62% 0, 100% 0, 100% 100%, 86% 100%, 54% 88%, 0 89%);
+  transform-origin: top left;
+  transform: perspective(100cqw) matrix3d(
+    .39517, -.05104, .07328, 0,
+    0, .5524, 0, 0,
+    0, 0, 1, 0,
+    0, 0, 0, 1);
+}
 </style>`;
+    branded = branded
+      .replace(/<style data-superthincr-ta-cover>[\s\S]*?<\/style>\n?/, '')
+      .replace(/<script [^>]*data-superthincr-sinta-shader[^>]*><\/script>/, '');
     branded = branded.replace(/<style data-superthincr-ta-(?:title|hero)>[\s\S]*?<\/style>\n?/, '')
       .replace('</head>', `${taHeroStyles}\n</head>`);
     branded = branded.replace(
-      /<img\b(?=[^>]*\bclass="cs_subhero-banner")[^>]*>/i,
-      '<div class="cs_subhero-banner"><div class="ta-laptop"><img src="/assets/ta-dashboards-dark-laptop-card-v2.png?v=1" loading="eager" fetchpriority="high" alt="Eightfold talent acquisition dashboard displayed on a dark laptop mockup"></div></div>',
+      /<img\b(?=[^>]*\bclass="cs_subhero-banner")[^>]*>|<div class="cs_subhero-banner"><div class="ta-laptop"><img[^>]*><\/div><\/div>/i,
+      '<div class="cs_subhero-banner ta-dashboard-hero" role="img" aria-label="Eightfold TA Dashboards on an angled laptop"></div>',
     );
   }
 
