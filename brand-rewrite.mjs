@@ -1540,6 +1540,17 @@ export function applyBranding(
   branded = cleanFooter(branded);
 
   if (hrTechPage) {
+    if (!branded.includes('data-superthincr-hr-intro')) {
+      branded = branded.replace('</head>', `<style data-superthincr-hr-intro>
+@media (min-width: 992px) {
+  .industry-hero_lb .industry-hero_text {
+    width: 43em;
+    max-width: calc(100vw - 128px);
+    text-wrap: balance;
+  }
+}
+</style>\n</head>`);
+    }
     branded = branded.replace(
       '<div class="industry-hero_testimonials">',
       '<div class="industry-hero_testimonials" inert style="visibility: hidden !important;">',
