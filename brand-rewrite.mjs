@@ -1540,6 +1540,46 @@ export function applyBranding(
   branded = cleanFooter(branded);
 
   if (hrTechPage) {
+    if (!branded.includes('data-superthincr-ta-cover')) {
+      branded = branded.replace('</head>', `<style data-superthincr-ta-cover>
+.industry-case_image-wrapper:has(> .ta-laptop) {
+  max-height: none;
+  aspect-ratio: 1.42;
+  overflow: hidden;
+  align-items: flex-start;
+}
+.industry-case_image-wrapper .ta-laptop {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1308 / 1202;
+  flex: none;
+  scale: 1.1;
+  transform-origin: 50% 12%;
+}
+.ta-laptop > img {
+  display: block;
+  width: 100%;
+}
+/* Match the dashboard to the four corners of the angled display. */
+.ta-laptop::after {
+  content: "";
+  position: absolute;
+  inset: 27.62% auto auto 10.24%;
+  width: 100%;
+  height: 100%;
+  background: url("/assets/sinta-eightfold-dashboard-mockup-readable.png") 50% 44.72% / 186.6% 163% no-repeat;
+  clip-path: polygon(0 3%, 1% 0, 45% 0, 45% 3.6%, 57% 3.6%, 57% 0, 99% 0, 100% 2%, 100% 100%, 0 100%);
+  transform-origin: top left;
+  transform: perspective(100cqw) matrix3d(
+    .589064, -.167145, -.06129, 0,
+    .111011, .422532, -.03742, 0,
+    0, 0, 1, 0,
+    0, 0, 0, 1);
+}
+</style>\n</head>`);
+    }
     if (!branded.includes('data-superthincr-ats-cover')) {
       branded = branded.replace('</head>', `<style data-superthincr-ats-cover>
 .industry-case_image-wrapper:has(> img[src="/assets/eightfold-ats-laptop-cover.png"]) {
@@ -1767,7 +1807,7 @@ export function applyBranding(
         .replace('Focus on usability', '24-week customer-validated redesign')
         .replace(
           /<img\b[^>]*\bclass="industry-case_image"[^>]*>/,
-          '<img loading="lazy" src="/assets/ta-dashboards-dark-laptop-card-v2.png?v=1" alt="Eightfold talent acquisition dashboard displayed on a dark laptop mockup" class="industry-case_image">',
+          '<span class="industry-case_image ta-laptop"><img loading="lazy" src="/assets/ta-dashboards-dark-laptop-card-v2.png?v=1" alt="Eightfold talent acquisition dashboard displayed on a dark laptop mockup"></span>',
         );
       branded = `${branded.slice(0, normalizedTaDashboardsCase.start)}${normalizedTaDashboardsMarkup}${branded.slice(normalizedTaDashboardsCase.end)}`;
     }
