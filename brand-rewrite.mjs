@@ -1217,7 +1217,13 @@ function removeLandingPageSections(html) {
   );
 }
 
-const atsRelatedCases = [
+const hrRelatedCases = [
+  {
+    name: 'Eightfold Applicant Tracking System (ATS)',
+    href: '/works/hrworkcycles',
+    cover: 'eightfold-ats-laptop-cover.png',
+    description: 'Hiring teams manage candidates, approvals and offers in one place.',
+  },
   {
     name: 'Eightfold TA Dashboards',
     href: '/case/ta-dashboards',
@@ -1244,7 +1250,8 @@ const atsRelatedCases = [
   },
 ];
 
-const atsRelatedSlides = atsRelatedCases.map(({ name, href, cover, description }) => `
+function relatedHrSlides(currentPath) {
+  return hrRelatedCases.filter(project => project.href !== currentPath).map(({ name, href, cover, description }) => `
   <div role="listitem" class="works-feed_cms-item swiper-slide w-dyn-item">
     <div class="works-feed_cms-item-link">
       <div class="works-feed_item-images is-case-page"><img loading="lazy" alt="" src="/assets/${cover}" class="works-feed_item-image is-case"/></div>
@@ -1261,6 +1268,8 @@ const atsRelatedSlides = atsRelatedCases.map(({ name, href, cover, description }
       <a aria-label="View ${name} case study" href="${href}" class="works-feed_cms-item-link-overlay w-inline-block"></a>
     </div>
   </div>`).join('');
+
+}
 
 function removeHrWorkCyclesSections(html) {
   const targets = [
@@ -2721,9 +2730,19 @@ export function applyBranding(
         '/assets/eightfold-ui-positions.png',
       );
     branded = removeHrWorkCyclesSections(branded);
+  }
+
+  const currentHrCase = [
+    [hrWorkCyclesPage, '/works/hrworkcycles'],
+    [taDashboardsCasePage, '/case/ta-dashboards'],
+    [gradworkCasePage, '/case/gradwork'],
+    [qtalentCasePage, '/case/qtalent'],
+    [sintaCasePage, '/case/sinta'],
+  ].find(([active]) => active);
+  if (currentHrCase) {
     branded = branded.replace(
       /(<div role="list" class="works-feed_cms-list is-case swiper-wrapper w-dyn-items">)[\s\S]*?(?=<\/div><\/div><div class="services-blog_nav-wrapper">)/,
-      (_list, opening) => opening + atsRelatedSlides,
+      (_list, opening) => opening + relatedHrSlides(currentHrCase[1]),
     );
   }
 
