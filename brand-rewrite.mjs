@@ -1541,6 +1541,10 @@ export function applyBranding(
 
   if (hrTechPage) {
     branded = branded.replace(
+      /<a\b(?=[^>]*class="footer_link )[^>]*href="\/(?:solutions|services|industries)\/[^"]+"[^>]*>/g,
+      (link) => link.replace(/href="[^"]+"(?: aria-current="page")?/, 'inert aria-disabled="true" style="pointer-events: none;"'),
+    );
+    branded = branded.replace(
       /<a href="\/works#cases"(?=[^>]*>[\s\S]*?Explore all HR Tech Cases<\/div><\/div><\/a>)/,
       '<a inert aria-disabled="true" style="pointer-events: none;"',
     );
