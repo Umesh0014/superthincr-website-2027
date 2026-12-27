@@ -714,6 +714,19 @@ const hrWorkCyclesOriginalHero =
 
 const hrWorkCyclesAboutPanelStyles = `
 <style data-superthincr-eightfold-panel>
+.cs-hero-image.ats-cover {
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+  height: auto;
+  overflow: hidden;
+}
+.ats-cover > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: 1.022;
+}
 .cs-about-card .cs_subhero-label-new,
 .cs-about-card .cs_subhero-card-value-new {
   text-transform: none !important;
@@ -2521,7 +2534,7 @@ export function applyBranding(
     }
     branded = branded.replace(
       /<img\b(?=[^>]*\bclass="[^"]*\bcs-hero-image\b[^"]*")[^>]*>/i,
-      '<img src="/assets/eightfold-hero-logo.png" loading="eager" fetchpriority="high" alt="Eightfold applicant tracking system interface on a laptop" class="cs-hero-image">',
+      '<div class="cs-hero-image ats-cover"><img src="/assets/eightfold-ats-laptop-cover.png" loading="eager" fetchpriority="high" alt="Eightfold ATS position creation screen on a laptop"></div>',
     );
     branded = branded.replace(
       /(?:<h1><strong><em>HRWorkCycles:\s*<\/em>UI\/UX Design and Branding for\s*<em>HR Platform<\/em><\/strong><\/h1>|<h1><strong>Eightfold Applicant Tracking System \(ATS\)<\/strong><\/h1>)/i,
