@@ -1540,6 +1540,10 @@ export function applyBranding(
   branded = cleanFooter(branded);
 
   if (hrTechPage) {
+    branded = branded.replace(
+      /<a href="\/works#cases"(?=[^>]*>[\s\S]*?Explore all HR Tech Cases<\/div><\/div><\/a>)/,
+      '<a inert aria-disabled="true" style="pointer-events: none;"',
+    );
     if (!branded.includes('data-superthincr-ta-cover')) {
       branded = branded.replace('</head>', `<style data-superthincr-ta-cover>
 .industry-case_image-wrapper:has(> .ta-laptop) {
