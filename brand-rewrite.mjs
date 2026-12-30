@@ -2701,7 +2701,7 @@ export function applyBranding(
       );
   }
 
-  if (gradworkCasePage || qtalentCasePage) {
+  if (gradworkCasePage || qtalentCasePage || sintaCasePage) {
     branded = branded.replace(
       /<a\b[^>]*class="(?:button-primary |button-cta |regular-text-link")[^>]*>/g,
       tag => tag.replace(/ href="[^"]*"/, ' inert aria-disabled="true" style="pointer-events: none;"'),
