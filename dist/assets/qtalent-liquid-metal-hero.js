@@ -70,10 +70,10 @@
     '  p += (delta / distanceFromPointer) * pointerFalloff * u_distortion * 0.16 * u_pointer_strength;',
     '  float field = liquidField(p, u_time);',
     '  float shadow = smoothstep(0.18, 0.42, field);',
-    '  float silver = smoothstep(0.38, 0.64, field);',
+    '  float sheen = smoothstep(0.38, 0.64, field);',
     '  float specular = smoothstep(0.60, 0.82, field);',
     '  vec3 color = mix(vec3(0.0), u_base, shadow);',
-    '  color = mix(color, u_metal, silver * 0.88);',
+    '  color = mix(color, u_metal, sheen * 0.88);',
     '  color = mix(color, u_highlight, specular * 0.94);',
     '  float softReflection = smoothstep(0.0, 0.13, 0.13 - abs(field - 0.51));',
     '  color = mix(color, u_highlight, softReflection * 0.12);',
@@ -138,7 +138,6 @@
     var program = gl && createProgram(gl);
     var buffer = gl && gl.createBuffer();
     if (!gl || !program || !buffer) {
-      hero.style.background = '#1a1a1a';
       canvas.remove();
       return;
     }
@@ -201,9 +200,9 @@
       gl.uniform1f(uniforms.time, elapsed);
       gl.uniform1f(uniforms.distortion, 0.6);
       gl.uniform1f(uniforms.scale, 0.92);
-      gl.uniform3fv(uniforms.base, [26 / 255, 26 / 255, 26 / 255]);
-      gl.uniform3fv(uniforms.metal, [204 / 255, 208 / 255, 226 / 255]);
-      gl.uniform3fv(uniforms.highlight, [1, 1, 1]);
+      gl.uniform3fv(uniforms.base, [33 / 255, 16 / 255, 71 / 255]);
+      gl.uniform3fv(uniforms.metal, [99 / 255, 84 / 255, 130 / 255]);
+      gl.uniform3fv(uniforms.highlight, [147 / 255, 123 / 255, 195 / 255]);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
 
       if (visible && !reducedMotion) animationFrame = window.requestAnimationFrame(draw);
@@ -240,7 +239,7 @@
     function handleContextLost(event) {
       event.preventDefault();
       stop();
-      hero.style.background = '#1a1a1a';
+      canvas.style.display = "none";
     }
 
     var resizeObserver = new ResizeObserver(invalidate);

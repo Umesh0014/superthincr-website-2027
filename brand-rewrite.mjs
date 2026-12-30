@@ -452,7 +452,7 @@ document.addEventListener('DOMContentLoaded',function(){
 const qtalentLiquidMetalRuntimeMarkup = `
 <style data-superthincr-qtalent-liquid-metal-runtime>
 .superthincr-qtalent-case .cs_section-hero {
-  background: #1a1a1a;
+  background: linear-gradient(175deg, #211047, #635482 55%, #211047);
   isolation: isolate;
   overflow: hidden;
   position: relative;
@@ -481,7 +481,7 @@ const qtalentLiquidMetalRuntimeMarkup = `
   }
 }
 </style>
-<script src="/assets/qtalent-liquid-metal-hero.js?v=1" defer data-superthincr-qtalent-liquid-metal-runtime></script>`;
+<script src="/assets/qtalent-liquid-metal-hero.js?v=2" defer data-superthincr-qtalent-liquid-metal-runtime></script>`;
 
 const gradworkCaseGradientStyles = `
 <style data-superthincr-gradwork-gradient>
