@@ -2551,6 +2551,10 @@ export function applyBranding(
   }
 
   if (gradworkCasePage) {
+    branded = branded.replace(
+      /<a\b[^>]*class="(?:button-primary |button-cta |regular-text-link")[^>]*>/g,
+      tag => tag.replace(/ href="[^"]*"/, ' inert aria-disabled="true" style="pointer-events: none;"'),
+    );
     branded = removeElementWithClass(branded, 'div', 'footer_awards');
     branded = removeElementWithClass(branded, 'div', 'footer_company-location');
     if (branded.includes('data-superthincr-gradwork-gradient')) {
