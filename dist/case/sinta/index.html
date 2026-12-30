@@ -1819,6 +1819,50 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 </script>
 <style data-superthincr-sinta-runtime>
+.superthincr-sinta-case {
+  --case-section-gap: 120px;
+  --hero-overlap: clamp(8rem, 12vw, 13rem);
+}
+.superthincr-sinta-case .cs_section-hero {
+  min-height: 0;
+  padding-bottom: calc(var(--case-section-gap) + var(--hero-overlap));
+}
+.superthincr-sinta-case .cs_section-subhero .cs_subhero-banner {
+  margin-top: calc(-1 * var(--hero-overlap));
+}
+.superthincr-sinta-case .cs_subhero-content > .cs_subhero-cards,
+.superthincr-sinta-case .cs_subhero-content > .cs_subhero-about,
+.superthincr-sinta-case .cs_rich-text-1024 > h2 {
+  margin-top: var(--case-section-gap);
+}
+.superthincr-sinta-case .cs_subhero-content > .cs_subhero-about {
+  padding-block: 0;
+}
+.superthincr-sinta-case .cs_section-subhero {
+  padding-bottom: var(--case-section-gap);
+}
+.superthincr-sinta-case .cs_fs-results-block {
+  padding-block: var(--case-section-gap);
+}
+.superthincr-sinta-case .cs_page-main > .cs-section.is-dark {
+  padding-block: 0;
+}
+.superthincr-sinta-case .cs_page-main > .section-separator {
+  height: var(--case-section-gap);
+}
+.superthincr-sinta-case .cs_page-main > .section_services-page-contact.is-cs-page,
+.superthincr-sinta-case .footer {
+  padding-top: 0;
+}
+@media (max-width: 767px) {
+  .superthincr-sinta-case {
+    --hero-overlap: 6rem;
+  }
+  .superthincr-sinta-case .cs_ba-main > .cs_ba-content {
+    margin-top: 0;
+  }
+}
+
 /* Reuse the original screen artwork for both modals, scoped to onboarding. */
 .superthincr-sinta-case .cs_section-rich-content figure > div:has(> img[src*="sinta-career-hub-mist-blue"]) {
   --onboarding-art: url('/assets/sinta-career-hub-mist-blue-4k.png?v=1');
