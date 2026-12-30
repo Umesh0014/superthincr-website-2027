@@ -114,8 +114,15 @@
     margin-top: 0;
   }
 }
-.superthincr-gradwork-case .cs_page-main {
+.superthincr-gradwork-case {
   --case-section-gap: 120px;
+  --hero-overlap: clamp(8rem, 12vw, 13rem);
+}
+.superthincr-gradwork-case .cs_subhero-cards {
+  margin-top: var(--case-section-gap);
+}
+.superthincr-gradwork-case .footer {
+  padding-top: 0;
 }
 .superthincr-gradwork-case .cs_subhero-about,
 .superthincr-gradwork-case .cs_rich-text-1024 h2 {
@@ -139,7 +146,8 @@
 .superthincr-gradwork-case .cs_section-hero {
   background: #050505;
   isolation: isolate;
-  min-height: clamp(38rem, 48vw, 42rem);
+  min-height: 0;
+  padding-bottom: calc(var(--case-section-gap) + var(--hero-overlap));
   overflow: hidden;
   position: relative;
 }
@@ -171,18 +179,15 @@
 .superthincr-gradwork-case .cs_section-subhero .cs_subhero-banner {
   border-radius: 20px;
   display: block !important;
-  margin-top: clamp(-13rem, -12vw, -8rem) !important;
+  margin-top: calc(-1 * var(--hero-overlap)) !important;
   position: relative;
   transform: none !important;
   width: 100%;
   z-index: 2;
 }
 @media (max-width: 767px) {
-  .superthincr-gradwork-case .cs_section-hero {
-    min-height: 34rem;
-  }
-  .superthincr-gradwork-case .cs_section-subhero .cs_subhero-banner {
-    margin-top: -6rem !important;
+  .superthincr-gradwork-case {
+    --hero-overlap: 6rem;
   }
 }
 .superthincr-gradwork-case .cs_ba-main {
