@@ -1749,7 +1749,59 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 </script>
 <style data-superthincr-qtalent-liquid-metal-runtime>
+.superthincr-qtalent-case .cs_page-main > .section_services-page-contact.is-cs-page {
+  padding-top: 0;
+}
+@media (max-width: 767px) {
+  .superthincr-qtalent-case .cs_ba-main > .cs_ba-content {
+    margin-top: 0;
+  }
+}
+.superthincr-qtalent-case {
+  --case-section-gap: 120px;
+  --hero-overlap: clamp(8rem, 12vw, 13rem);
+}
+.superthincr-qtalent-case .cs_subhero-cards {
+  margin-top: var(--case-section-gap);
+}
+.superthincr-qtalent-case .footer {
+  padding-top: 0;
+}
+.superthincr-qtalent-case .cs_subhero-about,
+.superthincr-qtalent-case .cs_rich-text-1024 h2 {
+  margin-top: var(--case-section-gap);
+}
+.superthincr-qtalent-case .cs_section-subhero {
+  padding-bottom: var(--case-section-gap);
+}
+.superthincr-qtalent-case .cs_subhero-about {
+  padding-bottom: var(--case-section-gap);
+}
+.superthincr-qtalent-case .cs_fs-components .cs_fs-app-flow-768,
+.superthincr-qtalent-case .cs_fs-components .cs_fs-app-flow-375,
+.superthincr-qtalent-case .cs_fs-components .cs_fs-competitors-375 {
+  display: none;
+}
+.superthincr-qtalent-case .cs_fs-results-block {
+  padding-block: var(--case-section-gap);
+}
+.superthincr-qtalent-case .cs_page-main > .cs-section.is-dark {
+  padding-block: 0;
+}
+.superthincr-qtalent-case .cs_page-main > .section-separator {
+  height: var(--case-section-gap);
+}
+.superthincr-qtalent-case .cs_section-subhero .cs_subhero-banner {
+  margin-top: calc(-1 * var(--hero-overlap));
+}
+@media (max-width: 767px) {
+  .superthincr-qtalent-case {
+    --hero-overlap: 6rem;
+  }
+}
 .superthincr-qtalent-case .cs_section-hero {
+  min-height: 0;
+  padding-bottom: calc(var(--case-section-gap) + var(--hero-overlap));
   background: linear-gradient(175deg, #211047, #635482 55%, #211047);
   isolation: isolate;
   overflow: hidden;
