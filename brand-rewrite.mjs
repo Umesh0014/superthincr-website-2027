@@ -2551,6 +2551,8 @@ export function applyBranding(
   }
 
   if (gradworkCasePage) {
+    branded = removeElementWithClass(branded, 'div', 'footer_awards');
+    branded = removeElementWithClass(branded, 'div', 'footer_company-location');
     if (branded.includes('data-superthincr-gradwork-gradient')) {
       branded = branded.replace(
         /<style data-superthincr-gradwork-gradient>[\s\S]*?<\/style>/,
