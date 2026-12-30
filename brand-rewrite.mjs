@@ -139,7 +139,7 @@ document.addEventListener('DOMContentLoaded',function(){
 const sintaCasePolishStyles = `
 <style data-superthincr-sinta-polish>
 .superthincr-sinta-case .cs_section-hero {
-  background: linear-gradient(125deg, #08080b, #353640 55%, #111116);
+  background: #07030d;
   color: #fff;
   isolation: isolate;
   overflow: hidden;
@@ -541,7 +541,7 @@ document.addEventListener('DOMContentLoaded',function(){
   }
 });
 </script>
-<script src="/assets/sinta-hero-shader.js?v=4" defer data-superthincr-sinta-shader></script>`;
+<script src="/assets/sinta-hero-shader.js?v=3" defer data-superthincr-sinta-shader></script>`;
 
 const qtalentLiquidMetalRuntimeMarkup = `
 <style data-superthincr-qtalent-liquid-metal-runtime>

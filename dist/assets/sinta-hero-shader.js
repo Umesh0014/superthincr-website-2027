@@ -57,7 +57,7 @@
     '    q = q.yx * vec2(-1.08, 1.04);',
     '  }',
     '  float glow = 1.0 - exp(-field * (0.018 + u_paramA * 0.04));',
-    '  return palette(sqrt(clamp(glow, 0.0, 1.0)));',
+    '  return palette(clamp(glow, 0.0, 1.0));',
     '}',
     'void main() {',
     '  vec2 p = (gl_FragCoord.xy - 0.5 * u_resolution.xy)',
@@ -65,22 +65,18 @@
     '  p *= u_scale;',
     '  vec3 color = shade(p, u_time);',
     '  color = (color - 0.5) * u_contrast + 0.5;',
-    '  float edge = smoothstep(0.3, 0.5, abs(gl_FragCoord.x / u_resolution.x - 0.5));',
-    '  float limit = mix(0.42, 0.78, edge * (1.0 - smoothstep(0.65, 0.9, gl_FragCoord.y / u_resolution.y)));',
-    '  color *= min(1.0, limit / max(color.b, 0.001));',
     '  color += (grainHash(gl_FragCoord.xy + vec2(u_seed * 17.0, u_seed * 31.0)) - 0.5) * u_grain;',
     '  gl_FragColor = vec4(clamp(color, 0.0, 1.0), 1.0);',
     '}',
   ].join('\n');
 
   var SETTINGS = {
-    // Charcoal shadows and cool silver reflections from the Career Hub laptop.
     colors: [
-      7, 7, 10,
-      49, 50, 60,
-      143, 146, 165,
-      218, 220, 232,
-    ].map(function (channel) { return channel / 255; }),
+      0.02745098, 0.01176471, 0.05098039,
+      0.16470588, 0.03921569, 0.28235294,
+      0.83921569, 0.16078431, 0.46274510,
+      1.0, 0.85490196, 0.47450980,
+    ],
     colorCount: 4,
     contrast: 1.005,
     grain: 0.042,
