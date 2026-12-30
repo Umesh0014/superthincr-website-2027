@@ -1819,6 +1819,49 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 </script>
 <style data-superthincr-sinta-runtime>
+/* Reuse the original screen artwork for both modals, scoped to onboarding. */
+.superthincr-sinta-case .cs_section-rich-content figure > div:has(> img[src*="sinta-career-hub-mist-blue"]) {
+  --onboarding-art: url('/assets/sinta-career-hub-mist-blue-4k.png?v=1');
+  position: relative;
+  background: #e8f0f6;
+}
+.superthincr-sinta-case .cs_section-rich-content figure > div > img[src*="sinta-career-hub-mist-blue"] {
+  opacity: 0;
+}
+.sinta-onboarding-browser {
+  width: 67.1% !important;
+  height: 92.2% !important;
+  position: absolute;
+  inset: 3.2% 2.9% 4.6% 30%;
+  border-radius: 2% / 2.6%;
+  box-shadow: 0 4px 16px #10244240;
+  background: linear-gradient(90deg, #204c76, #59b1c2) bottom / 100% 92% no-repeat,
+    var(--onboarding-art) 91.2% 40.9% / 149.03% auto no-repeat;
+}
+.sinta-onboarding-browser::before,
+.sinta-onboarding-browser::after {
+  content: "";
+  position: absolute;
+  background-image: var(--onboarding-art);
+  box-shadow: 0 6px 18px #122b4740;
+}
+.sinta-onboarding-browser::before {
+  inset: 10% auto auto -39.6%;
+  width: 56.6%;
+  height: 82.2%;
+  background-size: 335.3% auto;
+  background-position: 69.27% 51.4%;
+  border-radius: 2.4% / 2.15%;
+}
+.sinta-onboarding-browser::after {
+  inset: 19.1% auto auto 27.8%;
+  width: 44.4%;
+  height: 64.5%;
+  background-size: 263.3% auto;
+  background-position: 5.54% 50.4%;
+  border-radius: 2.4% / 2.15%;
+}
+
 .cs_ba-content > div:first-child .cs_ba-content-block {
   background-color: #FCFEEB !important;
 }
@@ -1963,6 +2006,13 @@ document.addEventListener('DOMContentLoaded',function(){
     if(homepageCollage){
       homepageCollage.src='/assets/sinta-career-hub-lavender-4k.png?v=1';
       homepageCollage.alt='Career Hub internal project marketplace interface collage on a lavender background';
+    }
+    var onboardingImage=onboardingSection.querySelector('img[src*="sinta-career-hub-mist-blue"]');
+    if(onboardingImage && !onboardingImage.parentElement.querySelector('.sinta-onboarding-browser')){
+      var browserFrame=document.createElement('span');
+      browserFrame.className='sinta-onboarding-browser';
+      browserFrame.setAttribute('aria-hidden','true');
+      onboardingImage.parentElement.appendChild(browserFrame);
     }
     var onboardingCollage=onboardingSection.querySelector('img[alt="Sinta talent acquisition interface collage"]');
     if(onboardingCollage){
