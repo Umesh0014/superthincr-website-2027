@@ -933,6 +933,9 @@ const hrWorkCyclesAboutPanelStyles = `
 .cs-about-card .cs_subhero-card-value-new {
   font-size: 24px !important;
 }
+.cs-challenges-item-text {
+  font-weight: 500 !important;
+}
 .cs_about-gallery figure:first-child > div {
   position: relative;
 }
